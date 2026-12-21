@@ -1,36 +1,35 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Web World Studio
 
-## Getting Started
+Production multi-page agency & software-house website built with **Next.js 16 (App Router)**, **TypeScript**, **Tailwind CSS v4**, and **lucide-react**, configured for **Vercel** deployment via GitHub.
 
-First, run the development server:
+## Routes
 
-```bash
+- `/` — Home (Hero, Software House & Paid Media Stack Card, Trust Bar, Top 6 Divisions Overview, Mid-Page WebGL LeanStrip, 5-Step Process)
+- `/services` — Interactive WebGL ArcGallery + Search & Category Tabs across all **12 Divisions** and **138 Capabilities**
+- `/work` — Case Studies `CS-01` to `CS-04` (`Kreative.pk`, International E-Commerce & Payment Gateways, China Sourcing & Private Label, AI & SaaS Workflow Automation)
+- `/pricing` — 25% Below Market Rates Comparison Table
+- `/about` — Header WebGL LeanStrip, Biggest Flagship Projects, 6-Partner Leadership & Specialist Delivery Pods (US, Canada, Malaysia, Japan, Pakistan, India), and Web3Forms Contact Form (`#contact`)
+
+## Local Development
+
+```powershell
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Environment Variables (Vercel & Local)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Copy `.env.example` to `.env.local` for local testing and add these in **Vercel → Project Settings → Environment Variables**:
 
-## Learn More
+```env
+NEXT_PUBLIC_WEB3FORMS_KEY=your_actual_access_key
+NEXT_PUBLIC_SITE_URL=https://your-vercel-domain.vercel.app
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Vercel + GitHub Deployment
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Push to GitHub (`main` branch).
+2. Connect the repository in **Vercel** (`Framework Preset: Next.js`, default build command `npm run build`).
+3. Set `NEXT_PUBLIC_WEB3FORMS_KEY` and `NEXT_PUBLIC_SITE_URL` in Vercel Environment Variables and trigger deployment.
