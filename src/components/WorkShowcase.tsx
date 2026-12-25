@@ -1,136 +1,229 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Monitor } from "lucide-react";
-import {
-  CASE_STUDIES,
-  WORK_CATEGORIES,
-  type CaseStudyItem,
-  type WorkCategory,
-} from "@/data/agency";
+import { motion } from "framer-motion";
+import { ArrowRight, ArrowUpRight, Play } from "lucide-react";
+import { CaseStudyModal } from "@/components/CaseStudyModal";
+import { CASE_STUDIES } from "@/data/studio";
+import type { CaseStudy } from "@/types/studio";
 
-export function CaseStudyCard({ study }: { study: CaseStudyItem }) {
+interface WorkCardProps {
+  study: CaseStudy;
+  index: number;
+  onSelect: (s: CaseStudy) => void;
+}
+
+function WorkCard({ study, index, onSelect }: WorkCardProps) {
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const [hovered, setHovered] = useState(false);
+
+  const handleEnter = () => {
+    setHovered(true);
+    if (videoRef.current) {
+      videoRef.current.play().catch(() => {});
+    }
+  };
+
+  const handleLeave = () => {
+    setHovered(false);
+    if (videoRef.current) {
+      videoRef.current.pause();
+    }
+  };
+
+  const isWide = study.layout === "wide";
+
   return (
-    <article className="group flex flex-col overflow-hidden rounded-3xl border border-[#E5E7EB] bg-white transition-all duration-300 hover:-translate-y-1 hover:border-[#1E3A8A]/35 hover:shadow-xl hover:shadow-slate-900/[0.06]">
-      {/* Framed Device / Case Study Screenshot Placeholder */}
-      <div className="relative border-b border-[#E5E7EB] bg-[#F3F4F6] p-6">
-        <div className="flex items-center justify-between">
-          <span className="rounded-full bg-[#111827] px-3 py-1 text-[11px] font-semibold tracking-wide text-white uppercase">
-            {study.category}
-          </span>
-          <span className="text-xs font-medium text-[#4B5563]">
-            {study.market}
-          </span>
-        </div>
+    <motion.button
+      type="button"
+      initial={{ opacity: 0, y: 26 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{
+        duration: 0.6,
+        delay: (index % 2) * 0.08,
+        ease: [0.22, 1, 0.36, 1],
+      }}
+      onMouseEnter={handleEnter}
+      onMouseLeave={handleLeave}
+      onClick={() => onSelect(study)}
+      className={`group relative text-left overflow-hidden rounded-2xl border border-white/10 bg-[#111114] cursor-pointer focus-visible:outline-[#3B82F6] ${
+        isWide
+          ? "lg:col-span-8 aspect-[16/10] sm:aspect-[16/9] lg:aspect-auto lg:h-[520px]"
+          : "lg:col-span-4 aspect-[4/5] sm:aspect-[4/4] lg:aspect-auto lg:h-[520px]"
+      }`}
+    >
+      {/* Background Photo */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={study.media.image}
+        alt={study.media.alt}
+        loading="lazy"
+        className={`absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out ${
+          hovered ? "scale-105" : "scale-100"
+        }`}
+      />
 
-        <div className="mt-5 overflow-hidden rounded-2xl border border-[#E5E7EB] bg-white shadow-sm">
-          <div className="flex items-center gap-1.5 border-b border-[#E5E7EB] bg-[#F9FAFB] px-3.5 py-2.5">
-            <span className="h-2 w-2 rounded-full bg-slate-300" />
-            <span className="h-2 w-2 rounded-full bg-slate-300" />
-            <span className="h-2 w-2 rounded-full bg-slate-300" />
-            <span className="ml-2 text-[11px] font-medium text-slate-400">
-              {study.id} &middot; Preview Frame
-            </span>
-          </div>
-          <div className="flex aspect-[16/10] flex-col items-center justify-center bg-gradient-to-br from-[#0A0D14] via-[#111827] to-[#1E3A8A] p-6 text-center text-white">
-            <Monitor className="h-7 w-7 text-blue-300/80" strokeWidth={1.5} />
-            <p className="mt-3 max-w-xs text-xs font-medium tracking-wide text-slate-200">
-              {study.slotLabel}
-            </p>
-            <div className="mt-4 rounded-xl border border-white/15 bg-white/[0.06] px-4 py-2">
-              <span className="display-tight block text-2xl font-bold text-white">
-                {study.metricValue}
-              </span>
-              <span className="block text-[11px] text-slate-300">
-                {study.metricLabel}
-              </span>
-            </div>
-          </div>
-        </div>
-      </div>
+      {/* Hover-to-play looping video */}
+      {study.media.video && (
+        <video
+          ref={videoRef}
+          src={study.media.video}
+          muted
+          loop
+          playsInline
+          preload="none"
+          aria-hidden="true"
+          className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ${
+            hovered ? "opacity-90" : "opacity-0"
+          }`}
+        />
+      )}
 
-      {/* Body */}
-      <div className="flex flex-1 flex-col justify-between p-6 lg:p-7">
-        <div>
-          <h3 className="display-tight text-xl font-semibold text-[#111827] transition-colors group-hover:text-[#1E3A8A]">
-            {study.title}
-          </h3>
-          <p className="mt-2.5 text-sm leading-relaxed text-[#4B5563]">
-            {study.summary}
-          </p>
-          <div className="mt-4 flex flex-wrap gap-2">
-            {study.scopeTags.map((tag) => (
+      {/* Dark gradient scrim */}
+      <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/35 to-black/25 transition-opacity duration-500 group-hover:via-black/25" />
+
+      {/* Top metadata row */}
+      <div className="relative z-10 h-full flex flex-col justify-between p-6 sm:p-8">
+        <div className="flex items-start justify-between gap-4">
+          <div className="flex flex-wrap gap-2">
+            {study.categories.slice(0, 2).map((cat) => (
               <span
-                key={tag}
-                className="rounded-full border border-[#E5E7EB] bg-[#F3F4F6] px-2.5 py-1 text-xs font-medium text-[#1F2937]"
+                key={cat}
+                className="rounded-full border border-white/20 bg-black/50 backdrop-blur-md px-3 py-1 text-[11px] font-medium uppercase tracking-[0.12em] text-white/95"
               >
-                {tag}
+                {cat}
               </span>
             ))}
           </div>
+
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#3B82F6]/40 bg-black/70 backdrop-blur-md px-3 py-1 text-xs font-mono font-medium text-white shrink-0">
+            {study.media.video && (
+              <Play
+                className={`w-2.5 h-2.5 transition-colors ${
+                  hovered
+                    ? "fill-[#3B82F6] text-[#3B82F6]"
+                    : "fill-white/70 text-white/70"
+                }`}
+              />
+            )}
+            <span>{study.metric}</span>
+          </span>
         </div>
 
-        <div className="mt-6 flex items-center justify-between border-t border-[#E5E7EB] pt-4">
-          <span className="text-xs font-medium text-[#4B5563]">
-            {study.secondaryMetric}
+        {/* Bottom title row */}
+        <div className="flex items-end justify-between gap-4">
+          <div className="space-y-2 max-w-xl">
+            <p className="text-[11px] uppercase tracking-[0.16em] text-[#D1D1D6]/80">
+              {study.market} • {study.year}
+            </p>
+            <h3 className="font-display font-bold text-2xl sm:text-3xl text-white tracking-tight leading-tight group-hover:text-white">
+              {study.title}
+            </h3>
+            <p className="text-sm text-[#D1D1D6]/85 line-clamp-2 hidden sm:block">
+              {study.summary}
+            </p>
+          </div>
+
+          <span className="shrink-0 w-11 h-11 rounded-full border border-white/25 bg-black/50 backdrop-blur-md group-hover:bg-[#3B82F6] group-hover:border-[#3B82F6] flex items-center justify-center transition-all">
+            <ArrowUpRight className="w-5 h-5 text-white transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </span>
-          <Link
-            href="/quote"
-            className="inline-flex items-center gap-1 text-sm font-semibold text-[#1E3A8A] transition-colors hover:text-[#2563EB]"
-          >
-            Request Similar Scope
-            <ArrowUpRight className="h-4 w-4" />
-          </Link>
         </div>
       </div>
-    </article>
+    </motion.button>
   );
 }
 
-export function WorkShowcase() {
-  const [selected, setSelected] = useState<WorkCategory>("All");
+interface WorkShowcaseProps {
+  showHeader?: boolean;
+  showFilters?: boolean;
+}
+
+export function WorkShowcase({
+  showHeader = true,
+  showFilters = false,
+}: WorkShowcaseProps) {
+  const [selected, setSelected] = useState<CaseStudy | null>(null);
+  const [activeFilter, setActiveFilter] = useState<string>("All");
+
+  const filterTags = [
+    "All",
+    "Performance Ads",
+    "Shopify E-Commerce",
+    "Custom Web App",
+    "UI/UX",
+    "AI Automation",
+  ];
 
   const filtered =
-    selected === "All"
+    activeFilter === "All"
       ? CASE_STUDIES
-      : CASE_STUDIES.filter((study) => study.category === selected);
+      : CASE_STUDIES.filter((cs) =>
+          cs.categories.some((c) =>
+            c.toLowerCase().includes(activeFilter.split(" ")[0].toLowerCase())
+          )
+        );
 
   return (
-    <div>
-      {/* Filter Pills */}
-      <div
-        role="tablist"
-        aria-label="Filter case studies by discipline"
-        className="flex flex-wrap items-center gap-2.5"
-      >
-        {WORK_CATEGORIES.map((category) => {
-          const active = selected === category;
-          return (
-            <button
-              key={category}
-              type="button"
-              role="tab"
-              aria-selected={active}
-              onClick={() => setSelected(category)}
-              className={`rounded-full px-5 py-2 text-sm font-medium transition-all ${
-                active
-                  ? "bg-[#1E3A8A] text-white shadow-sm"
-                  : "border border-[#E5E7EB] bg-white text-[#4B5563] hover:border-[#1E3A8A]/40 hover:text-[#111827]"
-              }`}
+    <section className="bg-black hairline-t py-24 sm:py-32">
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 space-y-12">
+        {showHeader && (
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+            <div className="space-y-3">
+              <p className="micro-label">Selected Work</p>
+              <h2
+                className="font-display font-bold tracking-[-0.03em] text-white leading-[1.02]"
+                style={{ fontSize: "clamp(2.2rem, 5vw, 4.2rem)" }}
+              >
+                Proof engineered
+                <br className="hidden sm:inline" /> for conversion.
+              </h2>
+            </div>
+
+            <Link
+              href="/work"
+              className="group inline-flex items-center gap-2 rounded-full border border-white/20 hover:border-[#3B82F6] hover:bg-white/5 px-5 py-2.5 text-sm font-medium text-white transition-colors self-start sm:self-end"
             >
-              {category}
-            </button>
-          );
-        })}
+              <span>View All Work</span>
+              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+            </Link>
+          </div>
+        )}
+
+        {showFilters && (
+          <div className="flex flex-wrap gap-2">
+            {filterTags.map((tag) => (
+              <button
+                key={tag}
+                type="button"
+                onClick={() => setActiveFilter(tag)}
+                className={`rounded-full px-4 py-2 text-xs font-medium uppercase tracking-[0.1em] transition-colors cursor-pointer ${
+                  activeFilter === tag
+                    ? "bg-white text-black"
+                    : "border border-white/15 bg-[#0B0B0D] text-[#D1D1D6] hover:border-white/40 hover:text-white"
+                }`}
+              >
+                {tag}
+              </button>
+            ))}
+          </div>
+        )}
+
+        {/* Asymmetrical 12-col monks-style editorial grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6">
+          {filtered.map((study, idx) => (
+            <WorkCard
+              key={study.id}
+              study={study}
+              index={idx}
+              onSelect={setSelected}
+            />
+          ))}
+        </div>
       </div>
 
-      {/* Grid */}
-      <div className="mt-10 grid gap-8 md:grid-cols-2">
-        {filtered.map((study) => (
-          <CaseStudyCard key={study.id} study={study} />
-        ))}
-      </div>
-    </div>
+      <CaseStudyModal study={selected} onClose={() => setSelected(null)} />
+    </section>
   );
 }

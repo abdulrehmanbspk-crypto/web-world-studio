@@ -1,35 +1,37 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 
 export default function NotFound() {
   return (
-    <section className="bg-hero-glow flex min-h-[70vh] items-center justify-center px-6 py-24 text-center text-white">
-      <div className="max-w-lg">
-        <p className="text-xs font-semibold tracking-widest text-blue-400 uppercase">
-          404 &middot; Page Not Found
+    <div className="min-h-screen bg-black flex items-center justify-center px-5 py-32">
+      <div className="max-w-xl text-center space-y-6">
+        <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#60A5FA]">
+          404 / Route Not Found
         </p>
-        <h1 className="display-tight mt-3 text-4xl font-bold text-white sm:text-5xl">
-          This route does not exist.
+        <h1 className="font-display font-extrabold text-5xl sm:text-7xl tracking-tight text-white">
+          Off the grid.
         </h1>
-        <p className="mt-4 text-base text-slate-300">
-          Return to the Web Word Studio homepage or submit a project brief through our proposal desk.
+        <p className="text-sm sm:text-base text-[#8E8E93] leading-relaxed">
+          The page you are looking for doesn&apos;t exist or moved. Jump back to
+          the studio home or browse our Launch price services.
         </p>
-        <div className="mt-8 flex flex-wrap justify-center gap-4">
+        <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 rounded-full bg-[#1E3A8A] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#2563EB]"
+            className="inline-flex items-center gap-2 rounded-full bg-white text-black hover:bg-[#3B82F6] hover:text-white px-6 py-3 text-xs font-semibold uppercase tracking-[0.1em] transition-colors"
           >
-            Back to Home
-            <ArrowRight className="h-4 w-4" />
+            <ArrowLeft className="w-3.5 h-3.5" />
+            <span>Back Home</span>
           </Link>
           <Link
-            href="/quote"
-            className="rounded-full border border-white/20 bg-white/[0.04] px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/[0.08]"
+            href="/services"
+            className="inline-flex items-center gap-2 rounded-full border border-white/20 hover:border-[#3B82F6] px-6 py-3 text-xs font-semibold uppercase tracking-[0.1em] text-white transition-colors"
           >
-            Request a Proposal
+            <span>Services &amp; Prices</span>
+            <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>
       </div>
-    </section>
+    </div>
   );
 }

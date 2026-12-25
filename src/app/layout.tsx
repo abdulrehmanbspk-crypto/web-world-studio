@@ -1,39 +1,45 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
-import "./globals.css";
-import { Navbar } from "@/components/Navbar";
+import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import { CartProvider } from "@/components/CartContext";
+import { CartDrawer } from "@/components/CartDrawer";
 import { Footer } from "@/components/Footer";
+import { Header } from "@/components/Header";
+import "./globals.css";
 
 const inter = Inter({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800"],
-  display: "swap",
   variable: "--font-inter",
+  subsets: ["latin"],
+  display: "swap",
 });
 
-const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://webwordstudio.com";
+const plusJakarta = Plus_Jakarta_Sans({
+  variable: "--font-jakarta",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-jetbrains",
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  display: "swap",
+});
 
 export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Web Word Studio | Engineering Digital Success",
-    template: "%s | Web Word Studio",
+    default: "Web World Studio — Engineering Digital Success",
+    template: "%s | Web World Studio",
   },
   description:
-    "Full-service digital agency partnering with ambitious brands across the UK and UAE. We design, code, advertise, and configure global payment infrastructure built to scale.",
+    "A global digital studio uniting high-converting web engineering, Shopify e-commerce, brand UI/UX, AI automation, and performance media buying across UK, UAE, US, and Pakistan.",
+  metadataBase: new URL("https://webworldstudio.com"),
   openGraph: {
+    title: "Web World Studio — Engineering Digital Success",
+    description:
+      "High-converting web engineering and performance media buying under one roof. Transparent PKR / USD Launch prices.",
+    siteName: "Web World Studio",
     type: "website",
-    siteName: "Web Word Studio",
-    title: "Web Word Studio | Engineering Digital Success",
-    description:
-      "Full-service digital agency across the UK and UAE: Meta Ads, Landing Page Optimization, UI/UX Design, Custom Coding, Media Buying, Email Marketing, and Global Payments.",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Web Word Studio | Engineering Digital Success",
-    description:
-      "Digital design, custom coding, paid acquisition, and international payment infrastructure for UK & UAE brands.",
   },
 };
 
@@ -43,19 +49,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} h-full antialiased`}>
-      <body className="flex min-h-full flex-col bg-[#0A0D14] text-[#111827] selection:bg-[#2563EB] selection:text-white">
-        <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-[#2563EB] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
-        >
-          Skip to main content
-        </a>
-        <Navbar />
-        <main id="main-content" className="flex-1">
-          {children}
-        </main>
-        <Footer />
+    <html
+      lang="en"
+      className={`${inter.variable} ${plusJakarta.variable} ${jetbrainsMono.variable} h-full`}
+    >
+      <body className="min-h-full flex flex-col bg-black text-[#D1D1D6] antialiased">
+        <CartProvider>
+          <Header />
+          <main className="flex-1 w-full">{children}</main>
+          <Footer />
+          <CartDrawer />
+        </CartProvider>
       </body>
     </html>
   );
