@@ -2,8 +2,7 @@ import { ImageResponse } from "next/og";
 
 export const dynamic = "force-static";
 
-export const alt =
-  "Web World Studio — Software House, Shopify & Performance Media Agency";
+export const alt = "Web Word Studio — Engineering Digital Success.";
 export const size = {
   width: 1200,
   height: 630,
@@ -20,10 +19,9 @@ export default function OpenGraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          backgroundColor: "#F8F9FA",
-          color: "#202124",
+          backgroundColor: "#0A0D14",
+          color: "#FFFFFF",
           padding: "64px",
-          border: "2px solid #DADCE0",
           fontFamily: "sans-serif",
         }}
       >
@@ -34,69 +32,62 @@ export default function OpenGraphImage() {
             justifyContent: "space-between",
           }}
         >
-          <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
             <div
               style={{
-                width: "16px",
-                height: "16px",
-                backgroundColor: "#1A73E8",
-                borderRadius: "4px",
-              }}
-            />
-            <div
-              style={{
+                width: "40px",
+                height: "40px",
+                borderRadius: "10px",
+                backgroundColor: "#1E3A8A",
                 display: "flex",
-                gap: "8px",
-                fontSize: "28px",
-                fontWeight: 700,
-                letterSpacing: "-0.02em",
+                alignItems: "center",
+                justifyContent: "center",
+                fontSize: "16px",
+                fontWeight: 800,
+                color: "#FFFFFF",
               }}
             >
-              <span>WEB WORLD</span>
-              <span style={{ color: "#1A73E8" }}>STUDIO</span>
+              WWS
             </div>
+            <span style={{ fontSize: "26px", fontWeight: 700 }}>
+              Web Word Studio
+            </span>
           </div>
           <div
             style={{
               display: "flex",
               fontSize: "18px",
-              color: "#1A73E8",
-              border: "1px solid #DADCE0",
-              backgroundColor: "#FFFFFF",
-              padding: "8px 18px",
+              color: "#CBD5E1",
+              border: "1px solid rgba(255,255,255,0.14)",
               borderRadius: "999px",
+              padding: "8px 20px",
             }}
           >
-            Software House &amp; Paid Media Agency
+            UK &amp; UAE Digital Agency
           </div>
         </div>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
           <div
             style={{
               display: "flex",
-              flexDirection: "column",
-              fontSize: "58px",
-              fontWeight: 700,
-              lineHeight: 1.08,
+              fontSize: "68px",
+              fontWeight: 800,
+              lineHeight: 1.04,
               letterSpacing: "-0.03em",
             }}
           >
-            <span>Media Buying, Full-Stack Coding</span>
-            <div style={{ display: "flex", gap: "14px" }}>
-              <span>&amp; Global Commerce—</span>
-              <span style={{ color: "#1A73E8" }}>Engineered.</span>
-            </div>
+            Engineering Digital Success.
           </div>
           <div
             style={{
               display: "flex",
-              fontSize: "24px",
-              color: "#5F6368",
+              fontSize: "25px",
+              color: "#9CA3AF",
               lineHeight: 1.4,
             }}
           >
-            Meta / Google / TikTok Ads • Next.js &amp; Shopify • SaaS &amp; AI • China Sourcing
+            Design • Custom Coding • Paid Ads • Media Buying • Global Payments
           </div>
         </div>
 
@@ -105,15 +96,15 @@ export default function OpenGraphImage() {
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
-            borderTop: "1px solid #DADCE0",
+            borderTop: "1px solid rgba(255,255,255,0.12)",
             paddingTop: "24px",
             fontSize: "20px",
-            color: "#3C4043",
+            color: "#CBD5E1",
           }}
         >
-          <span>US • Canada • Malaysia • Japan • Pakistan • India</span>
-          <span style={{ color: "#188038", fontWeight: 600 }}>
-            25% Below Market • 12 Specialized Divisions
+          <span>webwordstudio.com</span>
+          <span style={{ color: "#F97316", fontWeight: 600 }}>
+            7 Specialized Services • $90–$1.2K Scopes
           </span>
         </div>
       </div>

@@ -1,14 +1,21 @@
-# Web World Studio
+# Web Word Studio (`webwordstudio.com`)
 
-Production multi-page agency & software-house website built with **Next.js 16 (App Router)**, **TypeScript**, **Tailwind CSS v4**, and **lucide-react**, configured for **Vercel** deployment via GitHub.
+Production-ready multi-page digital agency website built with **Next.js 16 (App Router)**, **TypeScript**, **Tailwind CSS v4**, **Framer Motion**, and **Lucide React**.
+
+## Design & Architecture
+
+- **Alternating Editorial Rhythm:** High-contrast `#0A0D14` dark sections with subtle `#1E3A8A` Royal Blue and `#F97316` ambient radial glows, alternating with crisp `#FFFFFF` light canvases and `#F3F4F6` neutral surfaces.
+- **Typography:** Google Font `Inter` (`300`–`800`) with tight `-0.03em` tracking on display headings.
+- **Lead Funnel:** All conversion CTAs route to the split-screen `/quote` proposal intake workflow with `?service=<slug>` pre-selection (zero public email addresses or phone numbers exposed).
 
 ## Routes
 
-- `/` — Home (Hero, Software House & Paid Media Stack Card, Trust Bar, Top 6 Divisions Overview, Mid-Page WebGL LeanStrip, 5-Step Process)
-- `/services` — Interactive WebGL ArcGallery + Search & Category Tabs across all **12 Divisions** and **138 Capabilities**
-- `/work` — Case Studies `CS-01` to `CS-04` (`Kreative.pk`, International E-Commerce & Payment Gateways, China Sourcing & Private Label, AI & SaaS Workflow Automation)
-- `/pricing` — 25% Below Market Rates Comparison Table
-- `/about` — Header WebGL LeanStrip, Biggest Flagship Projects, 6-Partner Leadership & Specialist Delivery Pods (US, Canada, Malaysia, Japan, Pakistan, India), and Web3Forms Contact Form (`#contact`)
+- `/` — Editorial homepage (Hero + Marquee + 4 Stats, "0 to 1" vs "Scale & Grow" Split Cards, 7-Service Grid, WWS Growth System Framework, Culture & UK/UAE Focus, Work Preview, Testimonials, Closing CTA)
+- `/services` — All 7 specialized divisions across `#fixed` and `#retainers` scopes with transparent pricing and `Request Quote` links
+- `/work` — Filterable case study showcase (`All`, `Paid Ads`, `UI/UX`, `Custom Dev`, `Payments`)
+- `/about` — Agency story, 5 core capabilities, UK & UAE regional focus, and role-based specialist team cards
+- `/insights` — Filterable editorial resources (`Strategy`, `Paid Ads`, `Design`, `Engineering`, `Payments`)
+- `/quote` — Split-layout proposal intake form with client-side confirmation state
 
 ## Local Development
 
@@ -17,19 +24,4 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000.
-
-## Environment Variables (Vercel & Local)
-
-Copy `.env.example` to `.env.local` for local testing and add these in **Vercel → Project Settings → Environment Variables**:
-
-```env
-NEXT_PUBLIC_WEB3FORMS_KEY=your_actual_access_key
-NEXT_PUBLIC_SITE_URL=https://your-vercel-domain.vercel.app
-```
-
-## Vercel + GitHub Deployment
-
-1. Push to GitHub (`main` branch).
-2. Connect the repository in **Vercel** (`Framework Preset: Next.js`, default build command `npm run build`).
-3. Set `NEXT_PUBLIC_WEB3FORMS_KEY` and `NEXT_PUBLIC_SITE_URL` in Vercel Environment Variables and trigger deployment.
+Open `http://localhost:3000`.

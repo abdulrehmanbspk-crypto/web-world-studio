@@ -1,43 +1,35 @@
 import {
-  Bot,
-  Building2,
   Code2,
-  Cpu,
-  CreditCard,
-  Package,
+  Globe,
+  LayoutTemplate,
+  Mail,
+  Megaphone,
   Palette,
-  PenTool,
-  ShieldCheck,
-  ShoppingBag,
   TrendingUp,
-  Video,
 } from "lucide-react";
-import type { ServiceIconKey } from "@/data/agency";
-
-interface ServiceIconProps {
-  name: ServiceIconKey;
-  className?: string;
-}
-
-const ICONS = {
-  trending: TrendingUp,
-  code: Code2,
-  cpu: Cpu,
-  shopping: ShoppingBag,
-  package: Package,
-  bot: Bot,
-  palette: Palette,
-  video: Video,
-  penTool: PenTool,
-  creditCard: CreditCard,
-  building: Building2,
-  shield: ShieldCheck,
-} as const;
+import type { ServiceIconKey } from "@/data/services";
 
 export function ServiceIcon({
   name,
-  className = "h-5 w-5 text-[#1A73E8]",
-}: ServiceIconProps) {
-  const Icon = ICONS[name];
-  return <Icon className={className} strokeWidth={1.5} aria-hidden="true" />;
+  className = "h-5 w-5",
+}: {
+  name: ServiceIconKey;
+  className?: string;
+}) {
+  switch (name) {
+    case "megaphone":
+      return <Megaphone className={className} strokeWidth={1.6} aria-hidden="true" />;
+    case "layout":
+      return <LayoutTemplate className={className} strokeWidth={1.6} aria-hidden="true" />;
+    case "palette":
+      return <Palette className={className} strokeWidth={1.6} aria-hidden="true" />;
+    case "code":
+      return <Code2 className={className} strokeWidth={1.6} aria-hidden="true" />;
+    case "trending":
+      return <TrendingUp className={className} strokeWidth={1.6} aria-hidden="true" />;
+    case "mail":
+      return <Mail className={className} strokeWidth={1.6} aria-hidden="true" />;
+    case "globe":
+      return <Globe className={className} strokeWidth={1.6} aria-hidden="true" />;
+  }
 }

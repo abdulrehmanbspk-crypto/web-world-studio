@@ -1,52 +1,39 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import { Inter } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 
 const inter = Inter({
   subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700", "800"],
   display: "swap",
   variable: "--font-inter",
 });
 
-const plusJakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
-  display: "swap",
-  variable: "--font-jakarta",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  display: "swap",
-  variable: "--font-mono",
-});
-
 const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL || "https://webworldstudio.com";
+  process.env.NEXT_PUBLIC_SITE_URL || "https://webwordstudio.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Web World Studio | Software House, Shopify & Performance Media Agency",
-    template: "%s | Web World Studio",
+    default: "Web Word Studio | Engineering Digital Success",
+    template: "%s | Web Word Studio",
   },
   description:
-    "Google-grade international software house and growth agency operating across US, Canada, Malaysia, Japan, Pakistan, and India—delivering Performance Media Buying, Full-Stack Coding & Shopify, SaaS, AI Automation, and China Sourcing at 25% below market rates.",
+    "Full-service digital agency partnering with ambitious brands across the UK and UAE. We design, code, advertise, and configure global payment infrastructure built to scale.",
   openGraph: {
     type: "website",
-    siteName: "Web World Studio",
-    title: "Web World Studio | Software House, Shopify & Performance Media Agency",
+    siteName: "Web Word Studio",
+    title: "Web Word Studio | Engineering Digital Success",
     description:
-      "12 specialized divisions led by Performance Media Buying, Web & Shopify Engineering, SaaS, AI Agents, and China Sourcing at 25% below market rates.",
+      "Full-service digital agency across the UK and UAE: Meta Ads, Landing Page Optimization, UI/UX Design, Custom Coding, Media Buying, Email Marketing, and Global Payments.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Web World Studio | Software House, Shopify & Performance Media Agency",
+    title: "Web Word Studio | Engineering Digital Success",
     description:
-      "6-partner international software house and digital growth agency serving US, Canada, Malaysia, Japan, Pakistan, and India.",
+      "Digital design, custom coding, paid acquisition, and international payment infrastructure for UK & UAE brands.",
   },
 };
 
@@ -56,14 +43,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${inter.variable} ${plusJakarta.variable} ${jetbrainsMono.variable} h-full antialiased`}
-    >
-      <body className="flex min-h-full flex-col bg-white text-[#202124] selection:bg-[#1A73E8] selection:text-white">
+    <html lang="en" className={`${inter.variable} h-full antialiased`}>
+      <body className="flex min-h-full flex-col bg-[#0A0D14] text-[#111827] selection:bg-[#2563EB] selection:text-white">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-[#1A73E8] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-[#2563EB] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
         >
           Skip to main content
         </a>
