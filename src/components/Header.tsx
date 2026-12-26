@@ -126,8 +126,8 @@ export function Header() {
             })}
           </nav>
 
-          {/* Right Controls: Theme Toggle (Dark/White), Get a Quote (/quote), Cart (/cart), Menu */}
-          <div className="flex items-center gap-2 shrink-0">
+          {/* Right Controls: Theme Toggle, Quote (sm+), Cart (/cart), Menu */}
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <button
               type="button"
               onClick={toggleTheme}
@@ -135,16 +135,16 @@ export function Header() {
                 isLight ? "Switch to dark theme" : "Switch to white theme"
               }
               title={isLight ? "Switch to dark theme" : "Switch to white theme"}
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/20 px-3 py-2 text-[11px] font-medium uppercase tracking-[0.12em] text-[#EAE8E4] hover:border-white hover:text-white transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center gap-1.5 rounded-full border border-white/20 w-9 h-9 md:w-auto md:px-3 text-[11px] font-medium uppercase tracking-[0.12em] text-[#EAE8E4] hover:border-white hover:text-white transition-colors cursor-pointer"
             >
               {isLight ? (
                 <>
-                  <Moon className="w-3.5 h-3.5" />
+                  <Moon className="w-3.5 h-3.5 shrink-0" />
                   <span className="hidden md:inline">Dark</span>
                 </>
               ) : (
                 <>
-                  <Sun className="w-3.5 h-3.5" />
+                  <Sun className="w-3.5 h-3.5 shrink-0" />
                   <span className="hidden md:inline">White</span>
                 </>
               )}
@@ -152,7 +152,7 @@ export function Header() {
 
             <Link
               href="/quote"
-              className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-[11px] font-medium uppercase tracking-[0.12em] transition-colors ${
+              className={`hidden sm:inline-flex items-center gap-1.5 rounded-full border px-3.5 h-9 text-[11px] font-medium uppercase tracking-[0.12em] transition-colors ${
                 pathname === "/quote"
                   ? "border-white bg-[#EAE8E4] text-[#191715]"
                   : "border-white/20 text-[#EAE8E4] hover:border-white hover:text-white"
@@ -164,14 +164,14 @@ export function Header() {
 
             <Link
               href="/cart"
-              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-2 text-[11px] font-medium uppercase tracking-[0.12em] transition-colors ${
+              className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 sm:px-3 h-9 text-[11px] font-medium uppercase tracking-[0.12em] transition-colors ${
                 pathname === "/cart"
                   ? "border-white bg-[#EAE8E4] text-[#191715]"
                   : "border-white/20 text-[#EAE8E4] hover:border-white hover:text-white"
               }`}
               aria-label={`Shopping cart (${itemCount} items)`}
             >
-              <ShoppingCart className="w-3.5 h-3.5" />
+              <ShoppingCart className="w-3.5 h-3.5 shrink-0" />
               <span className="hidden sm:inline">Cart</span>
               <span className="font-mono text-[11px] opacity-80">
                 ({itemCount})
@@ -181,7 +181,7 @@ export function Header() {
             <button
               type="button"
               onClick={() => setMenuOpen((v) => !v)}
-              className="inline-flex items-center gap-1.5 rounded-full bg-[#EAE8E4] text-[#191715] hover:bg-white px-3.5 sm:px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#EAE8E4] text-[#191715] hover:bg-white px-3.5 sm:px-4 h-9 text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors cursor-pointer"
               aria-expanded={menuOpen}
               aria-controls="wws-mega-menu"
               aria-label={menuOpen ? "Close menu" : "Open full-screen menu"}
@@ -300,12 +300,31 @@ export function Header() {
               </div>
 
               <div className="hairline-t pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-[#9E988F]">
-                <a
-                  href={`mailto:${CONTACT_CONFIG.email}`}
-                  className="text-white hover:underline underline-offset-4 font-medium"
-                >
-                  {CONTACT_CONFIG.email}
-                </a>
+                <div className="flex flex-wrap items-center gap-4">
+                  <a
+                    href={`mailto:${CONTACT_CONFIG.email}`}
+                    className="text-white hover:underline underline-offset-4 font-medium"
+                  >
+                    {CONTACT_CONFIG.email}
+                  </a>
+                  <button
+                    type="button"
+                    onClick={toggleTheme}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-white/20 px-3 py-1.5 text-[11px] uppercase tracking-[0.12em] text-white hover:border-white cursor-pointer"
+                  >
+                    {isLight ? (
+                      <>
+                        <Moon className="w-3 h-3" />
+                        <span>Switch to Dark</span>
+                      </>
+                    ) : (
+                      <>
+                        <Sun className="w-3 h-3" />
+                        <span>Switch to White</span>
+                      </>
+                    )}
+                  </button>
+                </div>
                 <div className="flex flex-wrap items-center gap-5">
                   {CONTACT_CONFIG.socials.map((s) => (
                     <a

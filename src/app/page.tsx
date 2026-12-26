@@ -5,6 +5,7 @@ import { InsightsSection } from "@/components/InsightsSection";
 import { LaunchPricingTeaser } from "@/components/LaunchPricingTeaser";
 import { PreFooterCTA } from "@/components/PreFooterCTA";
 import { ProcessSection } from "@/components/ProcessSection";
+import { ShowreelCinemaBand } from "@/components/ShowreelCinemaBand";
 import { StatementSection } from "@/components/StatementSection";
 import { TestimonialsFaqSection } from "@/components/TestimonialsFaqSection";
 import { WorkShowcase } from "@/components/WorkShowcase";
@@ -15,6 +16,7 @@ export default function HomePage() {
       <HeroSection />
       <StatementSection />
       <WorkShowcase showHeader showFilters />
+      <ShowreelCinemaBand />
       <CapabilitiesAccordion />
       <ImpactStrip />
       <ProcessSection />

@@ -107,7 +107,8 @@ body {
   border-bottom: 1px solid rgba(25, 23, 21, 0.16);
 }
 
-/* Translucent global layering so GlobalCodeBackground shines visibly across ALL pages */
+/* Translucent global layering so GlobalCodeBackground shines visibly across ALL pages
+   while keeping all isolated media/video stages 100% rich and un-muddied. */
 main > div.bg-\[\#0A0908\],
 main > div.bg-black {
   background-color: transparent;
@@ -115,11 +116,11 @@ main > div.bg-black {
 
 main section.bg-\[\#0A0908\],
 main section.bg-black {
-  background-color: rgba(10, 9, 8, 0.56);
+  background-color: rgba(10, 9, 8, 0.5);
 }
 
 main section.bg-\[\#191715\] {
-  background-color: rgba(25, 23, 21, 0.62);
+  background-color: rgba(25, 23, 21, 0.56);
 }
 
 main section.light-dark-band {
@@ -131,11 +132,17 @@ footer.bg-\[\#0A0908\] {
 }
 
 main .bg-\[\#141311\] {
-  background-color: rgba(20, 19, 17, 0.72);
+  background-color: rgba(20, 19, 17, 0.76);
 }
 
 main .bg-\[\#191715\]:not(section) {
-  background-color: rgba(25, 23, 21, 0.74);
+  background-color: rgba(25, 23, 21, 0.78);
+}
+
+/* Keep explicit cinema/video stages 100% vivid and crisp */
+main section.isolate.bg-black,
+main .isolate.bg-black {
+  background-color: #000000 !important;
 }
 
 /* White / Light Mode adaptive surface & text mappings */
@@ -146,15 +153,23 @@ main .bg-\[\#191715\]:not(section) {
 
 [data-theme="light"] main section.bg-\[\#0A0908\],
 [data-theme="light"] main section.bg-black {
-  background-color: rgba(255, 255, 255, 0.6);
+  background-color: rgba(255, 255, 255, 0.56);
 }
 
 [data-theme="light"] main section.bg-\[\#191715\] {
-  background-color: rgba(244, 243, 239, 0.68);
+  background-color: rgba(244, 243, 239, 0.62);
 }
 
 [data-theme="light"] footer.bg-\[\#0A0908\] {
   background-color: rgba(255, 255, 255, 0.78);
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 [data-theme="light"] .bg-\[\#0A0908\],

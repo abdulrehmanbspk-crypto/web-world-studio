@@ -1191,8 +1191,8 @@ export function ServicesClient() {
 
       {/* Sticky Bottom Quick-Cart Bar when user has items (positioned left so FloatingWhatsApp never collides) */}
       {hydrated && totals.totalItems > 0 && (
-        <div className="fixed bottom-6 left-4 right-20 sm:left-8 sm:right-auto z-30 pointer-events-none">
-          <div className="pointer-events-auto w-full sm:w-auto sm:min-w-[420px] max-w-xl rounded-full border border-white/20 bg-[#0A0908]/95 backdrop-blur-xl shadow-2xl px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
+        <div className="fixed bottom-6 left-3 right-20 max-w-[calc(100vw-6rem)] sm:left-8 sm:right-auto sm:max-w-xl z-30 pointer-events-none">
+          <div className="pointer-events-auto w-full sm:w-auto sm:min-w-[420px] rounded-full border border-white/20 bg-[#0A0908]/95 backdrop-blur-xl shadow-2xl px-3.5 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between gap-3 sm:gap-4">
             <div className="min-w-0">
               <p className="text-xs font-semibold text-white truncate">
                 {totals.totalItems}{" "}

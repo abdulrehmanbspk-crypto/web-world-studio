@@ -47,7 +47,7 @@ export function Footer() {
 
   return (
     <footer className="relative z-10 bg-[#0A0908] hairline-t text-[#EAE8E4]">
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 py-16 lg:py-24">
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 pt-16 lg:pt-24 pb-28 sm:pb-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-8">
           {/* Brand & Real Contact Column */}
           <div className="lg:col-span-4 space-y-5">
@@ -197,8 +197,18 @@ export function Footer() {
           </div>
         </div>
 
+        {/* Signature monumental agency wordmark */}
+        <div className="mt-16 pt-10 hairline-t overflow-hidden select-none">
+          <p
+            className="font-display font-extrabold uppercase tracking-[-0.045em] leading-[0.88] text-white/90"
+            style={{ fontSize: "clamp(2.2rem, 8.8vw, 8.2rem)" }}
+          >
+            Web World Studio
+          </p>
+        </div>
+
         {/* Bottom legal & social bar */}
-        <div className="mt-16 pt-8 hairline-t flex flex-col lg:flex-row lg:items-center justify-between gap-5 text-xs text-[#9E988F]">
+        <div className="mt-10 pt-8 hairline-t flex flex-col lg:flex-row lg:items-center justify-between gap-5 text-xs text-[#9E988F]">
           <p>{BRAND.copyright}</p>
 
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">

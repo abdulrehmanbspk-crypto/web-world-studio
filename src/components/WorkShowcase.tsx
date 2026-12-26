@@ -212,13 +212,13 @@ export function WorkShowcase({
         )}
 
         {showFilters && (
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-nowrap overflow-x-auto sm:flex-wrap gap-2 pb-1 no-scrollbar">
             {PORTFOLIO_FILTERS.map((tag) => (
               <button
                 key={tag}
                 type="button"
                 onClick={() => setActiveFilter(tag)}
-                className={`rounded-full px-4 py-2 text-xs font-medium uppercase tracking-[0.12em] transition-colors cursor-pointer ${
+                className={`shrink-0 rounded-full px-4 py-2 text-xs font-medium uppercase tracking-[0.12em] transition-colors cursor-pointer ${
                   activeFilter === tag
                     ? "bg-[#EAE8E4] text-[#191715]"
                     : "border border-white/15 bg-[#141311] text-[#EAE8E4]/80 hover:border-white/40 hover:text-white"

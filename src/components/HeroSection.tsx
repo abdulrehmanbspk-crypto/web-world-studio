@@ -4,14 +4,15 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowDown, ArrowRight, Play, X } from "lucide-react";
-import { useTheme } from "@/components/ThemeContext";
 import { MEDIA } from "@/data/media";
 import { BRAND } from "@/data/studio";
 
+/**
+ * Hero combines the live global CodeBackground (clean & unobstructed behind copy/margins)
+ * with a crisp, 100%-vivid front cinema video showcase (isolated so video never muddies).
+ */
 export function HeroSection() {
   const [showreelOpen, setShowreelOpen] = useState(false);
-  const { theme, hydrated } = useTheme();
-  const isLight = hydrated && theme === "light";
 
   useEffect(() => {
     if (!showreelOpen) return;
@@ -29,77 +30,43 @@ export function HeroSection() {
 
   return (
     <>
-      <section className="relative min-h-screen w-full overflow-hidden bg-transparent flex flex-col justify-end">
-        {/* Front landing page looping studio video blended smoothly over the global CodeBackground */}
-        <div
-          className="absolute inset-0 z-0 pointer-events-none"
-          aria-hidden="true"
-        >
-          <video
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            poster={MEDIA.hero.image}
-            className={`w-full h-full object-cover transition-opacity duration-500 ${
-              isLight ? "opacity-[0.14]" : "opacity-[0.36]"
-            }`}
-          >
-            <source src={MEDIA.hero.video} type="video/mp4" />
-          </video>
-          <div
-            className={`absolute inset-0 transition-opacity duration-500 ${
-              isLight
-                ? "bg-gradient-to-t from-white/80 via-white/25 to-white/45"
-                : "bg-gradient-to-t from-[#0A0908]/78 via-[#0A0908]/20 to-[#0A0908]/40"
-            }`}
-          />
-          <div
-            className={`absolute inset-0 transition-opacity duration-500 ${
-              isLight
-                ? "bg-gradient-to-r from-white/75 via-white/25 to-transparent"
-                : "bg-gradient-to-r from-[#0A0908]/75 via-[#0A0908]/20 to-transparent"
-            }`}
-          />
-        </div>
-
-        {/* Main Hero Content */}
-        <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12 pt-36 pb-12 sm:pb-16">
+      <section className="relative min-h-[100svh] w-full bg-transparent pt-28 sm:pt-36 pb-14 sm:pb-20 flex flex-col justify-between gap-10 sm:gap-12">
+        {/* Top Editorial Hero Copy — floats cleanly over GlobalCodeBackground */}
+        <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12 space-y-6 sm:space-y-8">
           <motion.p
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="micro-label mb-6"
+            transition={{ duration: 0.45 }}
+            className="micro-label"
           >
             Web World Studio — {BRAND.statusBadge}
           </motion.p>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
-            className="font-display font-bold text-white tracking-[-0.035em] leading-[0.95] max-w-[15ch]"
-            style={{ fontSize: "clamp(3rem, 7.6vw, 7rem)" }}
-          >
-            Transforming brands for the digital economy.
-          </motion.h1>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end">
+            <motion.h1
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.65, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
+              className="lg:col-span-8 font-display font-bold text-white tracking-[-0.038em] leading-[0.96]"
+              style={{ fontSize: "clamp(2.45rem, 6.4vw, 6rem)" }}
+            >
+              Transforming brands for the digital economy.
+            </motion.h1>
 
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-10 sm:mt-12 pt-8 hairline-t flex flex-col lg:flex-row lg:items-end justify-between gap-8"
-          >
-            <div className="max-w-xl space-y-7">
-              <p className="text-base sm:text-lg text-[#EAE8E4]/90 leading-relaxed">
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
+              className="lg:col-span-4 space-y-5"
+            >
+              <p className="text-sm sm:text-base text-[#EAE8E4]/90 leading-relaxed">
                 {BRAND.subheadline}
               </p>
 
-              <div className="flex flex-wrap items-center gap-3 sm:gap-4">
+              <div className="flex flex-wrap items-center gap-3">
                 <Link
                   href="/contact"
-                  className="group inline-flex items-center gap-2.5 rounded-full bg-[#EAE8E4] text-[#191715] hover:bg-white px-7 py-3.5 text-sm font-semibold transition-colors"
+                  className="group inline-flex items-center gap-2 rounded-full bg-[#EAE8E4] text-[#191715] hover:bg-white px-6 py-3 text-xs sm:text-sm font-semibold transition-colors"
                 >
                   <span>Start a Project</span>
                   <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
@@ -108,35 +75,74 @@ export function HeroSection() {
                 <button
                   type="button"
                   onClick={() => setShowreelOpen(true)}
-                  className="group inline-flex items-center gap-3 rounded-full border border-white/25 hover:border-white text-white px-6 py-3.5 text-sm font-medium transition-colors cursor-pointer"
+                  className="group inline-flex items-center gap-2 rounded-full border border-white/25 hover:border-white px-5 py-3 text-xs sm:text-sm font-medium text-white transition-colors cursor-pointer"
                 >
                   <Play className="w-3.5 h-3.5 fill-current" />
-                  <span>Watch Studio Reel</span>
+                  <span>Watch Reel</span>
                 </button>
+              </div>
+            </motion.div>
+          </div>
+        </div>
 
-                <Link
-                  href="/services"
-                  className="text-sm font-medium text-[#EAE8E4] hover:text-white underline underline-offset-4 decoration-current/30 hover:decoration-current transition-colors px-2 py-2"
+        {/* Big Video Showcase #1 — 100% crisp, vivid front cinema reel stage */}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.75, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+          className="mx-auto w-full max-w-[1440px] px-4 sm:px-8 lg:px-12"
+        >
+          <div className="relative isolate rounded-lg sm:rounded-xl overflow-hidden border border-white/15 bg-black aspect-[16/10] sm:aspect-[21/9] shadow-2xl on-dark-media group">
+            <video
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              poster={MEDIA.hero.image}
+              className="w-full h-full object-cover opacity-95 transition-transform duration-1000 ease-out group-hover:scale-[1.02]"
+              aria-hidden="true"
+            >
+              <source src={MEDIA.hero.video} type="video/mp4" />
+            </video>
+
+            {/* Crisp bottom strip only — center of the cinema video stays 100% vivid */}
+            <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black/80 via-black/30 to-transparent pointer-events-none" />
+
+            <div className="absolute inset-x-0 bottom-0 p-4 sm:p-7 flex items-end justify-between gap-4">
+              <div className="space-y-1">
+                <p className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-white/80">
+                  Featured Reel • 2026
+                </p>
+                <p className="font-display font-semibold text-sm sm:text-xl text-white">
+                  Web Engineering, E-Commerce &amp; Performance Media
+                </p>
+              </div>
+
+              <div className="flex items-center gap-3 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => setShowreelOpen(true)}
+                  className="inline-flex items-center gap-2 rounded-full bg-white text-[#191715] hover:bg-[#EAE8E4] px-4 sm:px-5 py-2 sm:py-2.5 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.12em] transition-colors cursor-pointer"
                 >
-                  View Services &amp; Launch Prices
-                </Link>
+                  <Play className="w-3 h-3 fill-current" />
+                  <span className="hidden sm:inline">Play Full Reel</span>
+                  <span className="sm:hidden">Play</span>
+                </button>
+                <a
+                  href="#positioning"
+                  aria-label="Scroll down"
+                  className="hidden sm:flex w-9 h-9 rounded-full border border-white/35 bg-black/40 backdrop-blur-sm hover:border-white items-center justify-center text-white transition-colors"
+                >
+                  <ArrowDown className="w-3.5 h-3.5" />
+                </a>
               </div>
             </div>
-
-            <a
-              href="#positioning"
-              className="group inline-flex items-center gap-3 text-[11px] uppercase tracking-[0.16em] text-[#9E988F] hover:text-white transition-colors self-start lg:self-end"
-            >
-              <span>Scroll</span>
-              <span className="w-9 h-9 rounded-full border border-white/20 group-hover:border-white flex items-center justify-center transition-colors">
-                <ArrowDown className="w-3.5 h-3.5" />
-              </span>
-            </a>
-          </motion.div>
-        </div>
+          </div>
+        </motion.div>
       </section>
 
-      {/* Studio Reel Modal */}
+      {/* Fullscreen Studio Reel Modal */}
       <AnimatePresence>
         {showreelOpen && (
           <motion.div
@@ -146,7 +152,7 @@ export function HeroSection() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4 sm:p-8 on-dark-media"
+            className="fixed inset-0 z-50 bg-black/95 backdrop-blur-md flex items-center justify-center p-4 sm:p-8 on-dark-media"
             onClick={() => setShowreelOpen(false)}
           >
             <motion.div
@@ -155,7 +161,7 @@ export function HeroSection() {
               exit={{ scale: 0.96, opacity: 0 }}
               transition={{ duration: 0.25 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-5xl rounded-lg overflow-hidden border border-white/15 bg-[#141311]"
+              className="relative w-full max-w-6xl rounded-lg overflow-hidden border border-white/20 bg-black"
             >
               <div className="flex items-center justify-between px-5 py-3.5 border-b border-white/15">
                 <span className="text-xs font-medium uppercase tracking-[0.16em] text-white">
@@ -164,7 +170,7 @@ export function HeroSection() {
                 <button
                   type="button"
                   onClick={() => setShowreelOpen(false)}
-                  className="p-2 rounded-full border border-white/20 hover:border-white text-white transition-colors cursor-pointer"
+                  className="p-2 rounded-full border border-white/25 hover:border-white text-white transition-colors cursor-pointer"
                   aria-label="Close showreel"
                 >
                   <X className="w-4 h-4" />
