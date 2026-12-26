@@ -34,7 +34,7 @@ export function TestimonialsFaqSection() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pt-8 hairline-t">
             {AGENCY_TRUST_STANDARDS.map((item) => (
               <div key={item.index} className="space-y-3.5">
-                <span className="font-mono text-xs text-[#9E988F]">
+                <span className="font-mono text-xs text-[var(--accent)]">
                   {item.index}
                 </span>
                 <h3 className="font-display font-bold text-xl text-white leading-snug">

@@ -58,8 +58,8 @@ export function CapabilitiesAccordion() {
                       <span
                         className={`font-mono text-xs tracking-[0.14em] transition-colors shrink-0 ${
                           isOpen
-                            ? "text-[#EAE8E4]"
-                            : "text-[#9E988F] group-hover:text-white"
+                            ? "text-[var(--accent)]"
+                            : "text-[#9E988F] group-hover:text-[var(--accent)]"
                         }`}
                       >
                         {pillar.index}
@@ -83,8 +83,8 @@ export function CapabilitiesAccordion() {
                     <span
                       className={`mt-1 shrink-0 w-9 h-9 rounded-full border flex items-center justify-center transition-all duration-300 ${
                         isOpen
-                          ? "border-[#EAE8E4] bg-[#EAE8E4] text-[#191715] rotate-45"
-                          : "border-white/20 text-white/70 group-hover:border-white"
+                          ? "border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-ink)] rotate-45"
+                          : "border-white/20 text-white/70 group-hover:border-[var(--accent-border)]"
                       }`}
                     >
                       <Plus className="w-4 h-4" />
@@ -108,7 +108,7 @@ export function CapabilitiesAccordion() {
                           <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm text-[#EAE8E4]/85">
                             {pillar.highlights.map((h) => (
                               <li key={h} className="flex items-start gap-2">
-                                <span className="w-1 h-1 rounded-full bg-[#EAE8E4] mt-2 shrink-0" />
+                                <span className="w-1.5 h-1.5 rotate-45 bg-[var(--accent)] mt-1.5 shrink-0" />
                                 <span>{h}</span>
                               </li>
                             ))}
@@ -173,7 +173,7 @@ export function CapabilitiesAccordion() {
               </AnimatePresence>
 
               <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8 space-y-4 on-dark-media">
-                <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#EAE8E4]/80">
+                <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-accent-force">
                   Discipline {activePillar.index}
                 </span>
                 <p className="font-display font-bold text-2xl text-white tracking-tight">

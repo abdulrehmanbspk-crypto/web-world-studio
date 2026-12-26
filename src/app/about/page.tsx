@@ -10,6 +10,7 @@ import {
 import { ImpactStrip } from "@/components/ImpactStrip";
 import { LiveGlobalClocks } from "@/components/LiveGlobalClocks";
 import { PreFooterCTA } from "@/components/PreFooterCTA";
+import { StudioMark } from "@/components/StudioLogo";
 import { CONTACT_CONFIG } from "@/config/contact";
 import {
   CORE_TEAM,
@@ -102,8 +103,14 @@ export default function AboutPage() {
   return (
     <div className="bg-[#0A0908] min-h-screen">
       {/* Studio Monograph Hero */}
-      <section className="pt-32 sm:pt-40 pb-16 sm:pb-24">
-        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 space-y-12">
+      <section className="relative overflow-hidden pt-32 sm:pt-40 pb-16 sm:pb-24">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none hidden lg:block absolute -right-24 top-20 opacity-[0.06] text-white"
+        >
+          <StudioMark size={420} staticMode />
+        </div>
+        <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 space-y-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
             <div className="lg:col-span-8 space-y-5">
               <p className="micro-label text-[#EAE8E4]">
@@ -231,7 +238,7 @@ export default function AboutPage() {
               </h2>
             </div>
             <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.12em] text-[#EAE8E4]">
-              <ShieldCheck className="w-4 h-4 text-[#2861C5]" />
+              <ShieldCheck className="w-4 h-4 text-[var(--accent)]" />
               <span>Written scope on every sprint</span>
             </div>
           </div>
@@ -240,9 +247,9 @@ export default function AboutPage() {
             {OPERATING_PRINCIPLES.map((item) => (
               <div
                 key={item.index}
-                className="rounded-lg border border-white/10 bg-[#141311] p-6 space-y-4 hover:border-white/25 transition-colors"
+                className="rounded-lg border border-white/10 bg-[#141311] p-6 space-y-4 hover:border-[var(--accent-border)] transition-colors"
               >
-                <span className="font-mono text-xs text-[#2861C5] tracking-[0.12em]">
+                <span className="font-mono text-xs text-[var(--accent)] tracking-[0.12em]">
                   {item.index}
                 </span>
                 <h3 className="font-display font-bold text-xl text-white tracking-tight">
@@ -300,8 +307,8 @@ export default function AboutPage() {
             </div>
 
             <div className="lg:col-span-8 space-y-6">
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/[0.06] px-3.5 py-1 text-[11px] font-mono uppercase tracking-[0.14em] text-[#EAE8E4]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#2861C5]" />
+              <span className="inline-flex items-center gap-2 rounded-full border border-[var(--accent-border)] bg-[var(--accent-tint)] px-3.5 py-1 text-[11px] font-mono uppercase tracking-[0.14em] text-[#EAE8E4]">
+                <span className="h-1.5 w-1.5 rotate-45 bg-[var(--accent)]" />
                 <span>00 • Founder</span>
               </span>
               <div className="space-y-1.5">
@@ -313,7 +320,7 @@ export default function AboutPage() {
                 </p>
               </div>
 
-              <blockquote className="pl-5 border-l-2 border-[#2861C5] font-display text-lg sm:text-2xl text-white leading-snug max-w-2xl">
+              <blockquote className="pl-5 border-l-2 border-[var(--accent)] font-display text-lg sm:text-2xl text-white leading-snug max-w-2xl">
                 &ldquo;Great web engineering and profitable media buying are one
                 system. When the same accountable team owns both, brands stop
                 losing money between clicks and code.&rdquo;
@@ -381,7 +388,7 @@ export default function AboutPage() {
                 </div>
 
                 <div className="p-5 sm:p-6 flex-1 flex flex-col gap-2.5">
-                  <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#2861C5]">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--accent)]">
                     {TEAM_DEPARTMENTS[member.id] || "Core Team"}
                   </p>
                   <h3 className="font-display font-bold text-xl text-white">
@@ -418,7 +425,7 @@ export default function AboutPage() {
                 key={row.index}
                 className="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 py-6 hairline-b items-baseline hover:bg-white/[0.04] px-2 -mx-2 rounded-lg transition-colors"
               >
-                <span className="md:col-span-1 font-mono text-xs text-[#2861C5]">
+                <span className="md:col-span-1 font-mono text-xs text-[var(--accent)]">
                   {row.index}
                 </span>
                 <h3 className="md:col-span-3 font-display font-bold text-lg text-white">

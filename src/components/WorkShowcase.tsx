@@ -45,7 +45,7 @@ function ProjectCard({ project, index, onSelect }: ProjectCardProps) {
       }}
       onMouseEnter={handleEnter}
       onMouseLeave={handleLeave}
-      className={`group flex flex-col justify-between bg-[#141311] border border-white/10 hover:border-white/25 transition-colors rounded-lg overflow-hidden ${
+      className={`group flex flex-col justify-between bg-[#141311] border border-white/10 hover:border-[var(--accent-border)] transition-colors rounded-lg overflow-hidden ${
         isWide ? "lg:col-span-7" : "lg:col-span-5"
       }`}
     >
@@ -58,8 +58,8 @@ function ProjectCard({ project, index, onSelect }: ProjectCardProps) {
         {/* Minimalist Top Browser Bar */}
         <div className="px-4 py-2.5 bg-[#191715] hairline-b flex items-center justify-between gap-3">
           <div className="flex items-center gap-1.5" aria-hidden="true">
-            <span className="w-2 h-2 rounded-full bg-white/25" />
-            <span className="w-2 h-2 rounded-full bg-white/15" />
+            <span className="w-2 h-2 rounded-full bg-[var(--accent)]" />
+            <span className="w-2 h-2 rounded-full bg-white/20" />
             <span className="w-2 h-2 rounded-full bg-white/10" />
           </div>
           <span className="font-mono text-[11px] text-[#9E988F] truncate">
@@ -103,7 +103,7 @@ function ProjectCard({ project, index, onSelect }: ProjectCardProps) {
       <div className="p-6 sm:p-8 flex-1 flex flex-col justify-between gap-6">
         <div className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <span className="micro-label text-[#EAE8E4]">
+            <span className="micro-label text-[var(--accent)]">
               {project.primaryCategoryLabel}
             </span>
             {project.liveUrl && (

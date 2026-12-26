@@ -175,7 +175,7 @@ export function LiveGlobalClocks({
                     {highlight && (
                       <span
                         className={`wws-live-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${
-                          isPhysicalOpen ? "bg-emerald-400" : "bg-[#2861C5]"
+                          isPhysicalOpen ? "bg-emerald-400" : "bg-[var(--accent)]"
                         }`}
                       />
                     )}
@@ -184,7 +184,7 @@ export function LiveGlobalClocks({
                         isPhysicalOpen
                           ? "bg-emerald-400"
                           : isBusinessHours
-                            ? "bg-[#2861C5]"
+                            ? "bg-[var(--accent)]"
                             : "bg-white/40"
                       }`}
                     />
@@ -233,7 +233,7 @@ export function LiveGlobalClocks({
                   isPhysicalOpen
                     ? "bg-emerald-400"
                     : isBusinessHours
-                      ? "bg-[#2861C5]"
+                      ? "bg-[var(--accent)]"
                       : "bg-white/35"
                 }`}
                 title={

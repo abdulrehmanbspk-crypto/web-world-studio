@@ -58,7 +58,9 @@ export function LaunchPricingTeaser() {
               <div
                 key={svc.id}
                 className={`border-r border-b border-white/10 p-6 sm:p-7 flex flex-col justify-between gap-7 transition-colors ${
-                  added ? "bg-[#191715]" : "bg-[#0A0908] hover:bg-[#141311]"
+                  added
+                    ? "bg-[#191715] shadow-[inset_0_2px_0_0_var(--accent)]"
+                    : "bg-[#0A0908] hover:bg-[#141311]"
                 }`}
               >
                 <div className="space-y-3">
@@ -67,7 +69,7 @@ export function LaunchPricingTeaser() {
                       {svc.priceLabel}
                     </span>
                     {svc.badge && (
-                      <span className="text-[10px] font-mono uppercase tracking-[0.12em] text-[#EAE8E4]">
+                      <span className="text-[10px] font-mono uppercase tracking-[0.12em] text-[var(--accent)]">
                         {svc.badge}
                       </span>
                     )}

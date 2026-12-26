@@ -33,7 +33,7 @@ export function StatementSection() {
               We replace fragmented vendors by uniting{" "}
               <span className="text-[#68655F]">custom web engineering,</span>{" "}
               <span className="text-[#68655F]">conversion design,</span> and{" "}
-              <span className="underline decoration-[#191715]/30 underline-offset-8">
+              <span className="underline accent-underline-band underline-offset-8">
                 performance media buying
               </span>{" "}
               under one accountable team.
@@ -64,7 +64,7 @@ export function StatementSection() {
                 },
               ].map((pillar) => (
                 <div key={pillar.num} className="space-y-2.5">
-                  <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#68655F]">
+                  <p className="font-mono text-[11px] font-medium uppercase tracking-[0.16em] accent-on-band">
                     {pillar.num}
                   </p>
                   <h3 className="font-display font-bold text-lg text-[#191715]">

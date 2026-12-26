@@ -67,7 +67,7 @@ export function Footer() {
             <p className="font-display font-bold text-2xl sm:text-3xl tracking-tight text-white">
               Have a project, storefront, or growth target in mind?
             </p>
-            <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#9E988F]">
+            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--accent)]">
               24/7 Remote Desk • EST / GMT / GST / PKT • 50/50 Milestones
             </p>
           </div>
@@ -271,7 +271,7 @@ export function Footer() {
               >
                 {seg.text}
               </span>
-              <span className="h-2.5 w-2.5 rounded-full bg-[#2861C5] shrink-0" />
+              <span className="h-2.5 w-2.5 rotate-45 bg-[var(--accent)] shrink-0" />
             </span>
           ))}
         </div>

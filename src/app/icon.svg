@@ -1,11 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="12" fill="#0A0908"/>
-  <rect x="2" y="2" width="60" height="60" rx="10" stroke="rgba(234,232,228,0.22)" stroke-width="1.5"/>
-  <path d="M2 14V10a8 8 0 0 1 8-8h4M50 2h4a8 8 0 0 1 8 8v4M62 50v4a8 8 0 0 1-8 8h-4M14 62h-4a8 8 0 0 1-8-8v-4" stroke="rgba(234,232,228,0.65)" stroke-width="2" stroke-linecap="round"/>
-  <rect x="13" y="16" width="6" height="24" rx="3" fill="#FFFFFF"/>
-  <rect x="22.5" y="22" width="5.5" height="18" rx="2.75" fill="#EAE8E4"/>
-  <rect x="31.5" y="16" width="6" height="24" rx="3" fill="#FFFFFF"/>
-  <rect x="41" y="22" width="5.5" height="18" rx="2.75" fill="#EAE8E4"/>
-  <line x1="13" y1="48.5" x2="51" y2="48.5" stroke="rgba(234,232,228,0.28)" stroke-width="2" stroke-linecap="round"/>
-  <circle cx="45" cy="48.5" r="4" fill="#2861C5"/>
+  <rect width="64" height="64" rx="12" fill="#0B0A09"/>
+  <path d="M15 6H49L58 15V49L49 58H15L6 49V15L15 6Z" stroke="rgba(239,236,230,0.28)" stroke-width="1.75"/>
+  <path d="M21 6H15L6 15V21M43 6H49L58 15V21M58 43V49L49 58H43M21 58H15L6 49V43" stroke="#D4B06A" stroke-width="2.2" stroke-linecap="square"/>
+  <ellipse cx="32" cy="34" rx="21" ry="7" stroke="#D4B06A" stroke-opacity="0.32" stroke-width="1.4"/>
+  <path d="M14.5 23L23.5 46L32 25.5L40.5 46L49.5 23" stroke="#FFFFFF" stroke-width="4.2" stroke-linecap="square" stroke-linejoin="miter"/>
+  <path d="M23.5 46L32 25.5L40.5 46" stroke="#D4B06A" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"/>
+  <polygon points="32,11 36,15 32,19 28,15" fill="#D4B06A"/>
 </svg>

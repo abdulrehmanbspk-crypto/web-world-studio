@@ -21,8 +21,8 @@ const codeChars = "/\\{}[]()=#%&$@;:~^?!_";
 const uniqueChars = "λΣΩπ∆∞≈≠±§¤×÷";
 
 const THEME_CONFIG = {
-  darkDotRGB: "150,165,205",
-  lightDotRGB: "58,64,78",
+  darkDotRGB: "198,184,158",
+  lightDotRGB: "88,76,58",
   hazeStops: [
     [0, 0.12],
     [0.55, 0.06],

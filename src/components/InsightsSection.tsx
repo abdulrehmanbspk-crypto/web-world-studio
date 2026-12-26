@@ -50,7 +50,7 @@ export function InsightsSection({ showHeader = true }: { showHeader?: boolean })
 
                 <div className="space-y-2.5">
                   <div className="flex items-center gap-3 text-[11px] font-mono uppercase tracking-[0.12em] text-[#9E988F]">
-                    <span className="text-[#EAE8E4]">{article.category}</span>
+                    <span className="text-[var(--accent)]">{article.category}</span>
                     <span>•</span>
                     <span>{article.readTime}</span>
                   </div>

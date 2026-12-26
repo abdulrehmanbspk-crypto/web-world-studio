@@ -42,7 +42,7 @@ export function ProcessSection() {
             >
               <div className="space-y-3.5">
                 <div className="flex items-center justify-between text-xs font-mono text-[#68655F]">
-                  <span>{step.index}</span>
+                  <span className="accent-on-band font-semibold">{step.index}</span>
                   <span>{step.duration}</span>
                 </div>
                 <h3 className="font-display font-bold text-2xl text-[#191715] tracking-tight">
@@ -56,7 +56,7 @@ export function ProcessSection() {
               <ul className="space-y-2 pt-4 hairline-dark-t text-xs text-[#191715]/85">
                 {step.deliverables.map((d) => (
                   <li key={d} className="flex items-start gap-2">
-                    <span className="w-1 h-1 rounded-full bg-[#191715] mt-1.5 shrink-0" />
+                    <span className="w-1.5 h-1.5 rotate-45 accent-dot-band mt-1.5 shrink-0" />
                     <span>{d}</span>
                   </li>
                 ))}

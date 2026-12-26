@@ -75,10 +75,10 @@ export function ImpactStrip() {
               key={`${brand}-${i}`}
               className="flex items-center gap-12 pr-12 shrink-0"
             >
-              <span className="font-display font-semibold text-sm sm:text-base tracking-[0.08em] uppercase text-[#EAE8E4]/45 hover:text-white transition-colors select-none">
+              <span className="font-display font-semibold text-sm sm:text-base tracking-[0.08em] uppercase text-[#EAE8E4]/55 hover:text-[var(--accent)] transition-colors select-none">
                 {brand}
               </span>
-              <span className="w-1 h-1 rounded-full bg-white/20" />
+              <span className="w-1.5 h-1.5 rotate-45 bg-[var(--accent)] opacity-70" />
             </div>
           ))}
         </div>

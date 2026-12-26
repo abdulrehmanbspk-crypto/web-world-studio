@@ -259,7 +259,7 @@ export function Header() {
                   {active && (
                     <motion.span
                       layoutId="nav-active-dot"
-                      className="absolute -bottom-0.5 left-0 right-0 h-[1.5px] bg-[#EAE8E4]"
+                      className="absolute -bottom-0.5 left-0 right-0 h-[1.5px] bg-[var(--accent)]"
                     />
                   )}
                 </Link>
@@ -391,8 +391,8 @@ export function Header() {
                               <span
                                 className={`font-mono text-[11px] transition-colors ${
                                   isCurrent
-                                    ? "text-[#2861C5]"
-                                    : "text-[#9E988F] group-hover:text-white"
+                                    ? "text-[var(--accent)]"
+                                    : "text-[#9E988F] group-hover:text-[var(--accent)]"
                                 }`}
                               >
                                 {item.index}
@@ -440,7 +440,7 @@ export function Header() {
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-black/10" />
                         <div className="absolute inset-x-0 bottom-0 p-6 space-y-2">
-                          <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/75">
+                          <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#D4B06A]">
                             {activePreview.eyebrow}
                           </p>
                           <p className="font-display font-bold text-2xl text-white tracking-tight">

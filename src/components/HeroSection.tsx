@@ -37,9 +37,10 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45 }}
-            className="micro-label"
+            className="micro-label inline-flex items-center gap-2.5"
           >
-            Web World Studio — {BRAND.statusBadge}
+            <span className="h-1.5 w-1.5 rotate-45 bg-[var(--accent)] shrink-0" />
+            <span>Web World Studio — {BRAND.statusBadge}</span>
           </motion.p>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end">

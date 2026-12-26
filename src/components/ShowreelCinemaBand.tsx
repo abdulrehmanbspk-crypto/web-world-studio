@@ -66,8 +66,9 @@ export function ShowreelCinemaBand() {
 
         {/* Top bar */}
         <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12 pt-10 sm:pt-14 flex items-center justify-between gap-4">
-          <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/85">
-            Showreel • {activeReel.index} / 03
+          <span className="inline-flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.2em] text-accent-force">
+            <span className="h-1.5 w-1.5 rotate-45 bg-[#D4B06A]" />
+            <span>Showreel • {activeReel.index} / 03</span>
           </span>
           <button
             type="button"

@@ -2,13 +2,17 @@
 
 import Link from "next/link";
 import { ArrowRight, Mail } from "lucide-react";
+import { StudioMark } from "@/components/StudioLogo";
 import { CONTACT_CONFIG } from "@/config/contact";
 
 export function PreFooterCTA() {
   return (
     <section className="bg-[#191715] hairline-t py-28 sm:py-36 lg:py-40">
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 text-center space-y-8">
-        <p className="micro-label">Start A Conversation</p>
+        <div className="flex justify-center">
+          <StudioMark size={52} className="text-white" />
+        </div>
+        <p className="micro-label text-[var(--accent)]">Start A Conversation</p>
 
         <h2
           className="font-display font-bold tracking-[-0.035em] leading-[0.98] text-white max-w-4xl mx-auto"
