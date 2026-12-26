@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight, Clock, Mail, MapPin, Phone } from "lucide-react";
 import { ContactFormClient } from "@/components/ContactFormClient";
+import { LiveGlobalClocks } from "@/components/LiveGlobalClocks";
 import { CONTACT_CONFIG } from "@/config/contact";
 import { GLOBAL_HUBS } from "@/data/studio";
 
@@ -72,6 +73,16 @@ export default function ContactPage() {
                 <ArrowUpRight className="w-3.5 h-3.5" />
               </Link>
             </div>
+          </div>
+
+          <div className="space-y-3 pt-6 hairline-t">
+            <div className="flex items-center justify-between">
+              <p className="micro-label">Live Studio Overlap</p>
+              <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#9E988F]">
+                24/7 Active
+              </span>
+            </div>
+            <LiveGlobalClocks variant="compact" />
           </div>
 
           <div className="space-y-4 pt-6 hairline-t">

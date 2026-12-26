@@ -18,8 +18,9 @@ export function PreFooterCTA() {
         </h2>
 
         <p className="text-base sm:text-lg text-[#EAE8E4]/80 max-w-xl mx-auto leading-relaxed">
-          Book a discovery call, order fixed-price sprints directly in your
-          cart, or request a tailored custom quote.
+          Order fixed-price sprints directly in your cart, request a tailored
+          multi-service quote, or schedule a discovery call across US, UK, GCC,
+          and Pakistan time zones.
         </p>
 
         <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
@@ -38,6 +39,10 @@ export function PreFooterCTA() {
             Get a Custom Quote
           </Link>
         </div>
+
+        <p className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.16em] text-[#9E988F]">
+          100% IP Ownership • 50/50 Milestones • 24/7 Remote Coverage
+        </p>
 
         <div className="pt-2">
           <a

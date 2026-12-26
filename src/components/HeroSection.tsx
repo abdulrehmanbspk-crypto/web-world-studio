@@ -81,6 +81,10 @@ export function HeroSection() {
                   <span>Watch Reel</span>
                 </button>
               </div>
+
+              <p className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-[#9E988F]">
+                100% Ownership • PKR / USD Pricing • 24/7 EST / GMT / GST / PKT
+              </p>
             </motion.div>
           </div>
         </div>
