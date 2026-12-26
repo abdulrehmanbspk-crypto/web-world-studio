@@ -22,6 +22,14 @@
   --accent-border: rgba(212, 176, 106, 0.36);
   --accent-ink: #0b0a09;
 
+  /* shadcn / FuzzyCritterFooter semantic color aliases */
+  --color-background: var(--bg-primary);
+  --color-foreground: var(--text-primary);
+  --color-muted-foreground: var(--text-muted);
+  --color-border: var(--border-subtle);
+  --color-primary: var(--accent);
+  --fcf-bg: rgba(11, 10, 9, 0.84);
+
   /* CodeBackground tokens */
   --cb-bg-0: #060504;
   --cb-bg-1: #110f0c;
@@ -52,6 +60,8 @@
   --accent-tint: rgba(138, 101, 32, 0.09);
   --accent-border: rgba(138, 101, 32, 0.32);
   --accent-ink: #ffffff;
+
+  --fcf-bg: rgba(247, 245, 240, 0.88);
 
   --cb-bg-0: #f7f5f0;
   --cb-bg-1: #efece6;
