@@ -3,9 +3,12 @@ import { PreFooterCTA } from "@/components/PreFooterCTA";
 import { WorkShowcase } from "@/components/WorkShowcase";
 
 export const metadata: Metadata = {
-  title: "Selected Work",
+  title: "Projects & Portfolio",
   description:
-    "Explore Web World Studio showcase engagements across performance ads, Shopify e-commerce, custom web apps, brand identity, UI/UX, and AI automation.",
+    "Explore Web World Studio projects across Kreative.pk Shopify e-commerce, multi-channel Meta/Google/TikTok paid acquisition, international marketplaces, and Next.js engineering.",
+  alternates: {
+    canonical: "/work",
+  },
 };
 
 export default function WorkPage() {
@@ -13,19 +16,19 @@ export default function WorkPage() {
     <div className="bg-black min-h-screen">
       <section className="pt-32 sm:pt-40 pb-12 sm:pb-16">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 space-y-5">
-          <p className="micro-label text-[#60A5FA]">Selected Work</p>
+          <p className="micro-label text-[#60A5FA]">Projects &amp; Portfolio</p>
           <h1
             className="font-display font-extrabold uppercase tracking-[-0.04em] leading-[0.94] text-white max-w-4xl"
             style={{ fontSize: "clamp(2.8rem, 6.8vw, 6rem)" }}
           >
-            Built to look iconic.
+            Real systems shipped.
             <br />
-            Engineered to convert.
+            Built to convert.
           </h1>
           <p className="text-base sm:text-lg text-[#D1D1D6] max-w-2xl leading-relaxed">
-            Hover any motion-enabled card to preview the reel. Click any
-            engagement to inspect the challenge, architecture, outcome, and
-            matching Launch Price services.
+            Filter by E-Commerce, Paid Media, or Web Engineering. Click any
+            project card to open the full scope, Challenge → Solution
+            breakdown, deliverables, and instant matching services.
           </p>
         </div>
       </section>

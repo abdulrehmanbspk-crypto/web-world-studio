@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { CONTACT_CONFIG } from "@/config/contact";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -21,28 +22,30 @@ export async function POST(req: Request) {
     );
   }
 
-  const resendKey = process.env.RESEND_API_KEY;
-  const toEmail = process.env.CONTACT_TO_EMAIL || "hello@webworldstudio.com";
-  const fromEmail =
-    process.env.CONTACT_FROM_EMAIL || "onboarding@resend.dev";
+  const web3formsKey =
+    process.env.WEB3FORMS_ACCESS_KEY?.trim() ||
+    process.env.NEXT_PUBLIC_WEB3FORMS_KEY?.trim() ||
+    process.env.VITE_WEB3FORMS_KEY?.trim() ||
+    "";
 
-  if (resendKey) {
+  if (web3formsKey) {
     try {
-      await fetch("https://api.resend.com/emails", {
+      await fetch("https://api.web3forms.com/submit", {
         method: "POST",
         headers: {
-          Authorization: `Bearer ${resendKey}`,
           "Content-Type": "application/json",
+          Accept: "application/json",
         },
         body: JSON.stringify({
-          from: fromEmail,
-          to: [toEmail],
-          subject: `New Newsletter Subscriber: ${email}`,
-          text: `New dispatch signup from webworldstudio.com:\nEmail: ${email}`,
+          access_key: web3formsKey,
+          subject: `New Dispatch Subscriber: ${email}`,
+          from_name: "Web World Studio Dispatch",
+          email,
+          message: `New studio dispatch subscription from ${CONTACT_CONFIG.displayDomain}: ${email}`,
         }),
       });
     } catch (err) {
-      console.error("[newsletter] Resend error:", err);
+      console.error("[newsletter] Web3Forms error:", err);
     }
   } else {
     console.info("[newsletter] Signup recorded:", email);
@@ -50,8 +53,8 @@ export async function POST(req: Request) {
 
   return NextResponse.json({
     ok: true,
-    message: resendKey
+    message: web3formsKey
       ? "Subscribed! Watch your inbox for our next studio dispatch."
-      : "Email validated & noted. Connect RESEND_API_KEY on Vercel to automate live dispatch emails.",
+      : `Email validated & noted. Add NEXT_PUBLIC_WEB3FORMS_KEY in .env to deliver signups to ${CONTACT_CONFIG.email}.`,
   });
 }

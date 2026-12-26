@@ -2,6 +2,7 @@
 
 import { useMemo, useState, type FormEvent } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import {
   ArrowRight,
   Check,
@@ -9,27 +10,37 @@ import {
   Copy,
   Loader2,
   Mail,
-  MessageSquare,
-  ShoppingBag,
+  ShoppingCart,
 } from "lucide-react";
 import { useCart } from "@/components/CartContext";
-import {
-  formatCartSummaryText,
-  formatServicePrice,
-  getServiceById,
-} from "@/data/services";
-import { BRAND } from "@/data/studio";
+import { CONTACT_CONFIG } from "@/config/contact";
+import { formatCartSummaryText } from "@/data/services";
+import { trackEvent } from "@/lib/analytics";
+import { submitAgencyForm } from "@/lib/web3forms";
 
 export function ContactFormClient() {
-  const { items, currency, hydrated, openDrawer } = useCart();
+  const searchParams = useSearchParams();
+  const initialProject = searchParams.get("project");
+  const initialTopic = searchParams.get("topic");
+
+  const { items, currency, hydrated } = useCart();
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [company, setCompany] = useState("");
-  const [market, setMarket] = useState("United Kingdom");
+  const [market, setMarket] = useState("Pakistan");
   const [budget, setBudget] = useState("Launch Prices (PKR / USD)");
-  const [notes, setNotes] = useState("");
+  const [notes, setNotes] = useState(() => {
+    if (initialProject) {
+      return `Interested in building a project similar to: ${initialProject}.`;
+    }
+    if (initialTopic === "walkthrough") {
+      return "I would like to request a walkthrough of private campaign dashboards and live case studies.";
+    }
+    return "";
+  });
+  const [honeypot, setHoneypot] = useState("");
   const [status, setStatus] = useState<
     "idle" | "submitting" | "success" | "error"
   >("idle");
@@ -54,65 +65,36 @@ export function ContactFormClient() {
     e.preventDefault();
     setStatus("submitting");
     setMessage("");
+    trackEvent.generateLead("contact-page");
 
-    const selectedServices = items
-      .map((entry) => {
-        const svc = getServiceById(entry.serviceId);
-        if (!svc) return null;
-        return {
-          id: svc.id,
-          name: svc.name,
-          quantity: entry.quantity,
-          priceLabel: svc.priceLabel,
-          displayPrice: formatServicePrice(svc, currency),
-        };
-      })
-      .filter((x): x is NonNullable<typeof x> => Boolean(x));
+    const res = await submitAgencyForm({
+      subject: `Contact Inquiry — ${name}${company ? ` (${company})` : ""}`,
+      name,
+      email,
+      message: summaryText,
+      honeypot,
+      extraFields: {
+        source: "contact-page",
+        phone,
+        company,
+        market,
+        budget,
+      },
+    });
 
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name,
-          email,
-          phone,
-          company,
-          market,
-          budget,
-          notes,
-          currency,
-          selectedServices,
-          summaryText,
-          source: "contact-page",
-        }),
-      });
-      const data = (await res.json()) as {
-        ok?: boolean;
-        message?: string;
-        error?: string;
-      };
-      if (!res.ok) {
-        setStatus("error");
-        setMessage(data.error || "Please check your details and try again.");
-        return;
-      }
-      setStatus("success");
-      setMessage(data.message || "Project inquiry received.");
-    } catch {
+    if (!res.ok) {
       setStatus("error");
-      setMessage(
-        "Unable to reach server. Please use Email or WhatsApp below."
-      );
+      setMessage(res.message);
+      return;
     }
+
+    setStatus("success");
+    setMessage(res.message);
   }
 
-  const mailtoHref = `mailto:${BRAND.email}?subject=${encodeURIComponent(
+  const mailtoHref = `mailto:${CONTACT_CONFIG.email}?subject=${encodeURIComponent(
     `Project Inquiry — ${company || name || "Web World Studio"}`
   )}&body=${encodeURIComponent(summaryText)}`;
-
-  const cleanWa = BRAND.whatsappNumber.replace(/[^\d]/g, "");
-  const whatsappHref = `https://wa.me/${cleanWa}?text=${encodeURIComponent(summaryText)}`;
 
   async function handleCopy() {
     try {
@@ -120,7 +102,7 @@ export function ContactFormClient() {
       setCopied(true);
       setTimeout(() => setCopied(false), 2200);
     } catch {
-      // Ignore clipboard failure
+      // Ignore clipboard error
     }
   }
 
@@ -129,38 +111,46 @@ export function ContactFormClient() {
       onSubmit={handleSubmit}
       className="rounded-2xl border border-white/10 bg-[#0B0B0D] p-6 sm:p-8 lg:p-10 space-y-6"
     >
-      {/* Synced Cart Banner */}
+      {/* Synced Cart / Quote Helper */}
       {hydrated && items.length > 0 ? (
         <div className="rounded-xl border border-[#3B82F6]/35 bg-[#3B82F6]/10 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-3 text-xs text-white">
-            <ShoppingBag className="w-4 h-4 text-[#60A5FA] shrink-0" />
+            <ShoppingCart className="w-4 h-4 text-[#60A5FA] shrink-0" />
             <span>
               <strong>{items.length}</strong> selected{" "}
-              {items.length === 1 ? "service" : "services"} from your cart will
-              be attached automatically.
+              {items.length === 1 ? "item" : "items"} from your shopping cart
+              are attached.
             </span>
           </div>
-          <button
-            type="button"
-            onClick={openDrawer}
-            className="text-xs font-medium text-[#60A5FA] hover:text-white transition-colors shrink-0 text-left sm:text-right cursor-pointer"
+          <Link
+            href="/cart"
+            className="text-xs font-medium text-[#60A5FA] hover:text-white transition-colors shrink-0"
           >
-            Review cart →
-          </button>
+            View /cart →
+          </Link>
         </div>
       ) : (
         <div className="rounded-xl border border-white/10 bg-[#111114] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-[#8E8E93]">
-          <span>
-            Want fixed PKR / USD Launch prices attached to your inquiry?
-          </span>
+          <span>Want to select multiple services for a combined quote?</span>
           <Link
-            href="/services"
+            href="/quote"
             className="text-[#60A5FA] hover:text-white font-medium shrink-0"
           >
-            Browse Services →
+            Open /quote builder →
           </Link>
         </div>
       )}
+
+      {/* Spam Honeypot */}
+      <input
+        type="checkbox"
+        tabIndex={-1}
+        autoComplete="off"
+        checked={honeypot !== ""}
+        onChange={(e) => setHoneypot(e.target.checked ? "bot" : "")}
+        className="hidden"
+        aria-hidden="true"
+      />
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div className="space-y-1.5">
@@ -196,14 +186,14 @@ export function ContactFormClient() {
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div className="space-y-1.5">
           <label htmlFor="c-phone" className="text-xs font-medium text-[#D1D1D6]">
-            WhatsApp / Phone
+            Phone / WhatsApp
           </label>
           <input
             id="c-phone"
             type="tel"
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
-            placeholder="+44 / +971 / +92..."
+            placeholder="+92 / +971 / +44..."
             className="w-full rounded-xl border border-white/15 bg-black/70 px-4 py-3 text-sm text-white placeholder:text-[#8E8E93] focus:outline-none focus:border-[#3B82F6]"
           />
         </div>
@@ -236,11 +226,13 @@ export function ContactFormClient() {
             onChange={(e) => setMarket(e.target.value)}
             className="w-full rounded-xl border border-white/15 bg-black px-4 py-3 text-sm text-white focus:outline-none focus:border-[#3B82F6]"
           >
-            <option value="United Kingdom">United Kingdom</option>
-            <option value="UAE / GCC">UAE / GCC</option>
-            <option value="United States">United States</option>
             <option value="Pakistan">Pakistan</option>
-            <option value="Global">Global</option>
+            <option value="UAE / KSA / Oman">UAE / KSA / Oman</option>
+            <option value="United Kingdom">United Kingdom</option>
+            <option value="USA / Canada">USA / Canada</option>
+            <option value="Germany / China / Global">
+              Germany / China / Global
+            </option>
           </select>
         </div>
         <div className="space-y-1.5">
@@ -309,7 +301,7 @@ export function ContactFormClient() {
         </div>
       )}
 
-      <div className="pt-4 hairline-t grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+      <div className="pt-4 hairline-t grid grid-cols-1 sm:grid-cols-2 gap-2.5">
         <button
           type="button"
           onClick={handleCopy}
@@ -318,7 +310,7 @@ export function ContactFormClient() {
           {copied ? (
             <>
               <Check className="w-3.5 h-3.5 text-emerald-400" />
-              <span>Copied</span>
+              <span>Copied Summary</span>
             </>
           ) : (
             <>
@@ -332,16 +324,7 @@ export function ContactFormClient() {
           className="inline-flex items-center justify-center gap-1.5 rounded-full border border-white/15 bg-black/50 hover:border-[#3B82F6] px-3 py-2.5 text-xs font-medium text-white"
         >
           <Mail className="w-3.5 h-3.5 text-[#60A5FA]" />
-          <span>Open Email</span>
-        </a>
-        <a
-          href={whatsappHref}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center justify-center gap-1.5 rounded-full border border-white/15 bg-black/50 hover:border-emerald-500/50 px-3 py-2.5 text-xs font-medium text-white"
-        >
-          <MessageSquare className="w-3.5 h-3.5 text-emerald-400" />
-          <span>WhatsApp</span>
+          <span>Send via Email</span>
         </a>
       </div>
     </form>

@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
-import { BRAND } from "@/data/studio";
+import { CONTACT_CONFIG } from "@/config/contact";
 
 export const metadata: Metadata = {
   title: "Terms of Service",
-  description: "Terms governing Web World Studio engagements and pricing.",
+  description:
+    "Terms governing Web World Studio engagements, Launch prices, pass-through costs, milestone payments, and client ownership.",
+  alternates: {
+    canonical: "/terms",
+  },
 };
 
 export default function TermsPage() {
@@ -11,64 +15,86 @@ export default function TermsPage() {
     <div className="bg-black min-h-screen pt-32 sm:pt-40 pb-24">
       <article className="mx-auto max-w-3xl px-5 sm:px-8 space-y-8 text-[#D1D1D6] leading-relaxed">
         <div className="space-y-3 pb-8 hairline-b">
-          <p className="micro-label text-[#60A5FA]">Legal</p>
+          <p className="micro-label text-[#60A5FA]">Agency Policies</p>
           <h1 className="font-display font-bold text-4xl sm:text-5xl text-white tracking-tight">
             Terms of Service
           </h1>
           <p className="text-xs font-mono text-[#8E8E93]">
-            Effective date: December 2026 • {BRAND.domain}
+            Effective date: December 2026 • {CONTACT_CONFIG.domain}
           </p>
         </div>
 
         <section className="space-y-3">
           <h2 className="font-display font-semibold text-xl text-white">
-            1. Launch prices &amp; estimates
+            1. Launch prices &amp; custom quotes
           </h2>
           <p className="text-sm">
-            Published Launch prices in PKR / USD reflect introductory studio
-            fees for standard scopes listed on our Services page. Cart totals
-            are non-binding estimates until confirmed in a written project
-            statement or invoice.
+            Published Launch prices in PKR / USD reflect introductory{" "}
+            {CONTACT_CONFIG.brandName} service fees for defined sprint scopes.
+            Custom quote items and multi-service proposals are finalized in
+            writing prior to project kickoff.
           </p>
         </section>
 
         <section className="space-y-3">
           <h2 className="font-display font-semibold text-xl text-white">
-            2. Pass-through &amp; government fees
+            2. Payment terms &amp; rails
           </h2>
           <p className="text-sm">
-            Domain purchases, hosting plans, third-party SaaS subscriptions, ad
-            spend, and official government filing fees (including US LLC filing
-            and Pakistan NTN / PSEB / company registration authorities) are
-            separate from {BRAND.name}&apos;s service fees and billed at actual
-            cost.
+            Engagements generally follow a{" "}
+            <strong className="text-white">
+              {CONTACT_CONFIG.payments.milestonePolicy}
+            </strong>{" "}
+            unless otherwise agreed in a formal proposal. Accepted payment
+            channels include JazzCash, JS Bank, Zindigi by JS, Bank Transfer /
+            IBAN, Payoneer, and Wise.
           </p>
         </section>
 
         <section className="space-y-3">
           <h2 className="font-display font-semibold text-xl text-white">
-            3. Ownership &amp; handover
+            3. Pass-through, ad spend &amp; government fees
           </h2>
           <p className="text-sm">
-            Upon full settlement of agreed milestones, clients retain full
-            ownership of custom code repositories, domains, design deliverables,
-            and ad/store accounts configured specifically for their brand.
+            Domain registrations, hosting renewals, third-party SaaS apps, paid
+            ad spend (Meta, Google, TikTok, Snapchat, YouTube, LinkedIn), and
+            official government filing fees (including US LLC filing and
+            Pakistan NTN / PSEB / company registration) are paid separately from
+            agency fees at actual authority or platform rates.
           </p>
         </section>
 
         <section className="space-y-3">
           <h2 className="font-display font-semibold text-xl text-white">
-            4. Questions
+            4. 100% client ownership
           </h2>
           <p className="text-sm">
-            Reach our studio desk at{" "}
+            Upon completion and milestone settlement, clients retain 100%
+            ownership of custom source code, domains, Figma files, Shopify
+            storefronts, and advertising accounts configured for their brand.
+          </p>
+        </section>
+
+        <section className="space-y-3">
+          <h2 className="font-display font-semibold text-xl text-white">
+            5. Contact
+          </h2>
+          <p className="text-sm">
+            Questions regarding terms or enterprise MSAs can be directed to{" "}
             <a
-              href={`mailto:${BRAND.email}`}
+              href={`mailto:${CONTACT_CONFIG.email}`}
               className="text-[#60A5FA] underline underline-offset-4"
             >
-              {BRAND.email}
+              {CONTACT_CONFIG.email}
             </a>{" "}
-            for custom agreements, NDAs, or enterprise MSAs.
+            or{" "}
+            <a
+              href={`tel:${CONTACT_CONFIG.phoneRaw}`}
+              className="text-[#60A5FA] underline underline-offset-4"
+            >
+              {CONTACT_CONFIG.phoneDisplay}
+            </a>{" "}
+            ({CONTACT_CONFIG.address.full}).
           </p>
         </section>
       </article>

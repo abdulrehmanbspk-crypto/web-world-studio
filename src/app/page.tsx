@@ -14,7 +14,7 @@ export default function HomePage() {
     <>
       <HeroSection />
       <StatementSection />
-      <WorkShowcase showHeader showFilters={false} />
+      <WorkShowcase showHeader showFilters />
       <CapabilitiesAccordion />
       <ImpactStrip />
       <ProcessSection />

@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState, type FormEvent } from "react";
+import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import {
   ArrowDown,
@@ -15,15 +16,15 @@ import {
   Layers,
   Loader2,
   Mail,
-  MessageSquare,
   Minus,
   Plus,
   Search,
-  ShoppingBag,
+  ShoppingCart,
   Sparkles,
   Trash2,
 } from "lucide-react";
 import { useCart } from "@/components/CartContext";
+import { CONTACT_CONFIG } from "@/config/contact";
 import {
   SERVICE_BUNDLES,
   SERVICE_CATEGORIES,
@@ -33,7 +34,8 @@ import {
   formatServicePrice,
   getServiceById,
 } from "@/data/services";
-import { BRAND } from "@/data/studio";
+import { trackEvent } from "@/lib/analytics";
+import { submitAgencyForm } from "@/lib/web3forms";
 import type {
   CurrencyView,
   ServiceCategoryId,
@@ -95,6 +97,7 @@ export function ServicesClient() {
     "idle" | "submitting" | "success" | "error"
   >("idle");
   const [submitMessage, setSubmitMessage] = useState("");
+  const [honeypot, setHoneypot] = useState("");
   const [copied, setCopied] = useState(false);
 
   // Filtering services
@@ -271,63 +274,33 @@ export function ServicesClient() {
     e.preventDefault();
     setSubmitState("submitting");
     setSubmitMessage("");
+    trackEvent.generateLead("services-quote-builder");
 
-    const selectedServices = items
-      .map((entry) => {
-        const svc = getServiceById(entry.serviceId);
-        if (!svc) return null;
-        return {
-          id: svc.id,
-          name: svc.name,
-          quantity: entry.quantity,
-          priceLabel: svc.priceLabel,
-          displayPrice: formatServicePrice(svc, currency),
-        };
-      })
-      .filter((x): x is NonNullable<typeof x> => Boolean(x));
+    const res = await submitAgencyForm({
+      subject: `Service Scope & Guidance Inquiry — ${name}${company ? ` (${company})` : ""}`,
+      name,
+      email,
+      message: summaryText,
+      honeypot,
+      extraFields: {
+        source: "services-quote-builder",
+        phone,
+        company,
+        market,
+        stage,
+        timeline,
+        budget,
+      },
+    });
 
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name,
-          email,
-          phone,
-          company,
-          market,
-          stage,
-          timeline,
-          budget,
-          notes,
-          currency,
-          selectedServices,
-          summaryText,
-          source: "services-quote-builder",
-        }),
-      });
-      const data = (await res.json()) as {
-        ok?: boolean;
-        message?: string;
-        error?: string;
-      };
-      if (!res.ok) {
-        setSubmitState("error");
-        setSubmitMessage(
-          data.error || "Please review your name and email and try again."
-        );
-        return;
-      }
-      setSubmitState("success");
-      setSubmitMessage(
-        data.message || "Quote request captured! We will reply shortly."
-      );
-    } catch {
+    if (!res.ok) {
       setSubmitState("error");
-      setSubmitMessage(
-        "Could not submit right now. Use Email, WhatsApp, or Copy Summary below."
-      );
+      setSubmitMessage(res.message);
+      return;
     }
+
+    setSubmitState("success");
+    setSubmitMessage(res.message);
   }
 
   const currencyOptions: { value: CurrencyView; label: string }[] = [
@@ -336,12 +309,9 @@ export function ServicesClient() {
     { value: "USD", label: "USD only" },
   ];
 
-  const mailtoHref = `mailto:${BRAND.email}?subject=${encodeURIComponent(
+  const mailtoHref = `mailto:${CONTACT_CONFIG.email}?subject=${encodeURIComponent(
     `Project Quote — ${company || name || "Web World Studio Inquiry"}`
   )}&body=${encodeURIComponent(summaryText)}`;
-
-  const cleanWa = BRAND.whatsappNumber.replace(/[^\d]/g, "");
-  const whatsappHref = `https://wa.me/${cleanWa}?text=${encodeURIComponent(summaryText)}`;
 
   return (
     <div className="bg-black min-h-screen">
@@ -713,7 +683,7 @@ export function ServicesClient() {
               <div className="rounded-2xl border border-white/10 bg-[#111114] p-6 space-y-5">
                 <div className="flex items-center justify-between gap-4">
                   <div className="flex items-center gap-2.5">
-                    <ShoppingBag className="w-4 h-4 text-[#3B82F6]" />
+                    <ShoppingCart className="w-4 h-4 text-[#3B82F6]" />
                     <h3 className="font-display font-bold text-lg text-white">
                       Selected Services ({hydrated ? totals.totalItems : 0})
                     </h3>
@@ -1117,6 +1087,16 @@ export function ServicesClient() {
                   </div>
                 </div>
 
+                <input
+                  type="checkbox"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  checked={honeypot !== ""}
+                  onChange={(e) => setHoneypot(e.target.checked ? "bot" : "")}
+                  className="hidden"
+                  aria-hidden="true"
+                />
+
                 <div className="space-y-1.5">
                   <label
                     htmlFor="q-notes"
@@ -1164,10 +1144,10 @@ export function ServicesClient() {
                   </div>
                 )}
 
-                {/* Instant Share / Direct Dispatch Actions */}
+                {/* Instant Share / Checkout Links */}
                 <div className="pt-4 hairline-t space-y-3">
                   <p className="text-[11px] uppercase tracking-[0.14em] text-[#8E8E93]">
-                    Or send your prepared summary directly
+                    Or proceed directly
                   </p>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                     <button
@@ -1194,15 +1174,13 @@ export function ServicesClient() {
                       <Mail className="w-3.5 h-3.5 text-[#60A5FA]" />
                       <span>Email Brief</span>
                     </a>
-                    <a
-                      href={whatsappHref}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-1.5 rounded-full border border-white/15 bg-black/50 hover:border-emerald-500/50 px-3 py-2.5 text-xs font-medium text-white transition-colors"
+                    <Link
+                      href="/cart"
+                      className="inline-flex items-center justify-center gap-1.5 rounded-full border border-white/15 bg-black/50 hover:border-[#3B82F6] px-3 py-2.5 text-xs font-medium text-white transition-colors"
                     >
-                      <MessageSquare className="w-3.5 h-3.5 text-emerald-400" />
-                      <span>WhatsApp</span>
-                    </a>
+                      <ShoppingCart className="w-3.5 h-3.5 text-[#60A5FA]" />
+                      <span>Go to /cart</span>
+                    </Link>
                   </div>
                 </div>
               </form>
@@ -1211,10 +1189,10 @@ export function ServicesClient() {
         </div>
       </section>
 
-      {/* Sticky Bottom Quick-Cart Bar when user has items */}
+      {/* Sticky Bottom Quick-Cart Bar when user has items (positioned left so FloatingWhatsApp never collides) */}
       {hydrated && totals.totalItems > 0 && (
-        <div className="fixed bottom-4 left-4 right-4 z-30 flex justify-center pointer-events-none">
-          <div className="pointer-events-auto w-full max-w-2xl rounded-full border border-white/20 bg-black/90 backdrop-blur-xl shadow-2xl px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
+        <div className="fixed bottom-6 left-4 right-20 sm:left-8 sm:right-auto z-30 pointer-events-none">
+          <div className="pointer-events-auto w-full sm:w-auto sm:min-w-[420px] max-w-xl rounded-full border border-white/20 bg-black/90 backdrop-blur-xl shadow-2xl px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
             <div className="min-w-0">
               <p className="text-xs font-semibold text-white truncate">
                 {totals.totalItems}{" "}
@@ -1237,15 +1215,15 @@ export function ServicesClient() {
                 onClick={openDrawer}
                 className="hidden sm:inline-flex rounded-full border border-white/20 hover:border-white/40 px-3.5 py-2 text-xs font-medium text-white transition-colors cursor-pointer"
               >
-                Review
+                Quick Review
               </button>
-              <a
-                href="#quote-builder"
+              <Link
+                href="/cart"
                 className="inline-flex items-center gap-1.5 rounded-full bg-white text-black hover:bg-[#3B82F6] hover:text-white px-4 py-2 text-xs font-semibold transition-colors"
               >
-                <span>Quote &amp; Guidance</span>
-                <ArrowDown className="w-3.5 h-3.5" />
-              </a>
+                <span>Cart &amp; Order</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
             </div>
           </div>
         </div>

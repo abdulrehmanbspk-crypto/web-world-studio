@@ -7,7 +7,7 @@ import {
   ArrowRight,
   Minus,
   Plus,
-  ShoppingBag,
+  ShoppingCart,
   Trash2,
   X,
 } from "lucide-react";
@@ -57,7 +57,6 @@ export function CartDrawer() {
     <AnimatePresence>
       {isDrawerOpen && (
         <>
-          {/* Backdrop */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -68,11 +67,10 @@ export function CartDrawer() {
             aria-hidden="true"
           />
 
-          {/* Slide-over panel */}
           <motion.aside
             role="dialog"
             aria-modal="true"
-            aria-label="Selected services quote cart"
+            aria-label="Shopping cart"
             initial={{ x: "100%" }}
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
@@ -82,14 +80,14 @@ export function CartDrawer() {
             {/* Header */}
             <div className="px-6 py-5 hairline-b flex items-center justify-between gap-4">
               <div className="flex items-center gap-3">
-                <ShoppingBag className="w-4 h-4 text-[#3B82F6]" />
+                <ShoppingCart className="w-4 h-4 text-[#3B82F6]" />
                 <div>
                   <h2 className="font-display font-semibold text-base text-white">
-                    Your Quote Cart
+                    Your Cart
                   </h2>
                   <p className="text-xs text-[#8E8E93]">
                     {totals.totalItems}{" "}
-                    {totals.totalItems === 1 ? "service" : "services"} selected
+                    {totals.totalItems === 1 ? "item" : "items"} selected
                   </p>
                 </div>
               </div>
@@ -97,7 +95,7 @@ export function CartDrawer() {
                 type="button"
                 onClick={closeDrawer}
                 className="p-2 rounded-full border border-white/10 hover:border-white/30 text-white/70 hover:text-white transition-colors cursor-pointer"
-                aria-label="Close quote cart"
+                aria-label="Close cart"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -131,14 +129,14 @@ export function CartDrawer() {
               {items.length === 0 ? (
                 <div className="h-full min-h-[260px] flex flex-col items-center justify-center text-center px-4">
                   <div className="w-12 h-12 rounded-full border border-white/10 bg-[#111114] flex items-center justify-center mb-4">
-                    <ShoppingBag className="w-5 h-5 text-[#8E8E93]" />
+                    <ShoppingCart className="w-5 h-5 text-[#8E8E93]" />
                   </div>
                   <p className="text-sm font-medium text-white mb-1.5">
-                    No services selected yet
+                    Your cart is empty
                   </p>
                   <p className="text-xs text-[#8E8E93] max-w-[260px] mb-6">
-                    Explore our Launch price catalog to build a custom scope,
-                    estimate totals, and unlock tailored work guidance.
+                    Add Launch price products or services from our catalog to
+                    place an order on /cart.
                   </p>
                   <Link
                     href="/services"
@@ -212,7 +210,7 @@ export function CartDrawer() {
               )}
             </div>
 
-            {/* Footer totals & CTA */}
+            {/* Footer totals & /cart CTA */}
             {items.length > 0 && (
               <div className="px-6 py-5 hairline-t bg-black space-y-4">
                 <div className="space-y-2 text-xs">
@@ -248,28 +246,24 @@ export function CartDrawer() {
                     <div className="flex items-baseline justify-between gap-2">
                       <span className="text-[#8E8E93]">Custom quote items</span>
                       <span className="text-[#60A5FA] font-medium">
-                        {totals.customQuoteCount} scoped on call
+                        {totals.customQuoteCount} scoped on review
                       </span>
                     </div>
                   )}
 
-                  {totals.variableFeeNotes.length > 0 && (
-                    <p className="text-[11px] text-[#8E8E93] pt-1 leading-relaxed">
-                      Excludes pass-through costs:{" "}
-                      {totals.variableFeeNotes.length === 1
-                        ? totals.variableFeeNotes[0]
-                        : `${totals.variableFeeNotes.length} items include actual/government fees or order %.`}
-                    </p>
-                  )}
+                  <p className="text-[11px] text-[#8E8E93] pt-1">
+                    Standard terms: 50% advance / 50% on delivery. Supports
+                    JazzCash, JS Bank, Zindigi, IBAN, Wise &amp; Payoneer.
+                  </p>
                 </div>
 
                 <div className="flex flex-col gap-2">
                   <Link
-                    href="/services#quote-builder"
+                    href="/cart"
                     onClick={closeDrawer}
                     className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-white text-black hover:bg-[#3B82F6] hover:text-white px-5 py-3 text-xs font-semibold uppercase tracking-[0.12em] transition-colors"
                   >
-                    <span>Finalize Quote & Guidance</span>
+                    <span>Proceed to Cart &amp; Order</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
                   <div className="flex items-center justify-between pt-1">
@@ -278,7 +272,7 @@ export function CartDrawer() {
                       onClick={closeDrawer}
                       className="text-xs text-[#8E8E93] hover:text-white transition-colors"
                     >
-                      + Add more services
+                      + Add more items
                     </Link>
                     <button
                       type="button"

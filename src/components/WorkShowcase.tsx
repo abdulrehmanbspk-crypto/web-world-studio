@@ -1,137 +1,134 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight, ArrowUpRight, Play } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ExternalLink } from "lucide-react";
 import { CaseStudyModal } from "@/components/CaseStudyModal";
-import { CASE_STUDIES } from "@/data/studio";
-import type { CaseStudy } from "@/types/studio";
+import {
+  PORTFOLIO_FILTERS,
+  PORTFOLIO_PROJECTS,
+  type PortfolioFilter,
+  type PortfolioProject,
+} from "@/data/portfolio";
 
-interface WorkCardProps {
-  study: CaseStudy;
+interface ProjectCardProps {
+  project: PortfolioProject;
   index: number;
-  onSelect: (s: CaseStudy) => void;
+  onSelect: (p: PortfolioProject) => void;
 }
 
-function WorkCard({ study, index, onSelect }: WorkCardProps) {
-  const videoRef = useRef<HTMLVideoElement | null>(null);
-  const [hovered, setHovered] = useState(false);
-
-  const handleEnter = () => {
-    setHovered(true);
-    if (videoRef.current) {
-      videoRef.current.play().catch(() => {});
-    }
-  };
-
-  const handleLeave = () => {
-    setHovered(false);
-    if (videoRef.current) {
-      videoRef.current.pause();
-    }
-  };
-
-  const isWide = study.layout === "wide";
+function ProjectCard({ project, index, onSelect }: ProjectCardProps) {
+  const isWide = project.layout === "wide";
 
   return (
-    <motion.button
-      type="button"
-      initial={{ opacity: 0, y: 26 }}
+    <motion.article
+      initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
+      viewport={{ once: true, amount: 0.15 }}
       transition={{
-        duration: 0.6,
+        duration: 0.55,
         delay: (index % 2) * 0.08,
         ease: [0.22, 1, 0.36, 1],
       }}
-      onMouseEnter={handleEnter}
-      onMouseLeave={handleLeave}
-      onClick={() => onSelect(study)}
-      className={`group relative text-left overflow-hidden rounded-2xl border border-white/10 bg-[#111114] cursor-pointer focus-visible:outline-[#3B82F6] ${
-        isWide
-          ? "lg:col-span-8 aspect-[16/10] sm:aspect-[16/9] lg:aspect-auto lg:h-[520px]"
-          : "lg:col-span-4 aspect-[4/5] sm:aspect-[4/4] lg:aspect-auto lg:h-[520px]"
+      className={`group rounded-2xl border border-white/10 bg-[#0B0B0D] hover:border-white/25 overflow-hidden flex flex-col justify-between transition-colors ${
+        isWide ? "lg:col-span-7" : "lg:col-span-5"
       }`}
     >
-      {/* Background Photo */}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={study.media.image}
-        alt={study.media.alt}
-        loading="lazy"
-        className={`absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out ${
-          hovered ? "scale-105" : "scale-100"
-        }`}
-      />
+      {/* Sleek Dark Browser/Device Preview Frame */}
+      <button
+        type="button"
+        onClick={() => onSelect(project)}
+        className="w-full text-left cursor-pointer focus-visible:outline-[#3B82F6]"
+      >
+        <div className="p-4 sm:p-5 bg-[#050507] hairline-b">
+          <div className="relative rounded-xl overflow-hidden border border-white/10 bg-[#070709] aspect-[16/10]">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={project.previewImage}
+              alt={project.previewAlt}
+              loading="lazy"
+              className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+            />
+          </div>
+        </div>
+      </button>
 
-      {/* Hover-to-play looping video */}
-      {study.media.video && (
-        <video
-          ref={videoRef}
-          src={study.media.video}
-          muted
-          loop
-          playsInline
-          preload="none"
-          aria-hidden="true"
-          className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ${
-            hovered ? "opacity-90" : "opacity-0"
-          }`}
-        />
-      )}
-
-      {/* Dark gradient scrim */}
-      <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/35 to-black/25 transition-opacity duration-500 group-hover:via-black/25" />
-
-      {/* Top metadata row */}
-      <div className="relative z-10 h-full flex flex-col justify-between p-6 sm:p-8">
-        <div className="flex items-start justify-between gap-4">
-          <div className="flex flex-wrap gap-2">
-            {study.categories.slice(0, 2).map((cat) => (
-              <span
-                key={cat}
-                className="rounded-full border border-white/20 bg-black/50 backdrop-blur-md px-3 py-1 text-[11px] font-medium uppercase tracking-[0.12em] text-white/95"
+      {/* Card Content */}
+      <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between gap-6">
+        <div className="space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <span className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#60A5FA]">
+              {project.primaryCategoryLabel}
+            </span>
+            {project.liveUrl && (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-white/80 hover:text-[#60A5FA] transition-colors"
               >
-                {cat}
+                <span>{project.liveLabel || "Live Site"}</span>
+                <ExternalLink className="w-3 h-3" />
+              </a>
+            )}
+          </div>
+
+          <button
+            type="button"
+            onClick={() => onSelect(project)}
+            className="text-left block w-full cursor-pointer group/title"
+          >
+            <h3 className="font-display font-bold text-2xl sm:text-3xl text-white tracking-tight group-hover/title:text-[#60A5FA] transition-colors">
+              {project.title}
+            </h3>
+            <p className="text-sm text-[#D1D1D6] mt-2 leading-relaxed">
+              {project.overview}
+            </p>
+          </button>
+
+          {/* Concise Challenge -> Solution */}
+          <div className="rounded-xl border border-white/10 bg-[#111114] p-4 space-y-2 text-xs">
+            <p className="text-[#8E8E93] leading-relaxed">
+              <strong className="text-white">Challenge → Solution:</strong>{" "}
+              {project.solution}
+            </p>
+          </div>
+
+          {/* Tech / Channel Tags */}
+          <div className="flex flex-wrap gap-2">
+            {project.tags.map((tag) => (
+              <span
+                key={tag}
+                className="rounded-full border border-white/10 bg-black/50 px-3 py-1 text-[11px] text-[#D1D1D6]"
+              >
+                {tag}
               </span>
             ))}
           </div>
-
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#3B82F6]/40 bg-black/70 backdrop-blur-md px-3 py-1 text-xs font-mono font-medium text-white shrink-0">
-            {study.media.video && (
-              <Play
-                className={`w-2.5 h-2.5 transition-colors ${
-                  hovered
-                    ? "fill-[#3B82F6] text-[#3B82F6]"
-                    : "fill-white/70 text-white/70"
-                }`}
-              />
-            )}
-            <span>{study.metric}</span>
-          </span>
         </div>
 
-        {/* Bottom title row */}
-        <div className="flex items-end justify-between gap-4">
-          <div className="space-y-2 max-w-xl">
-            <p className="text-[11px] uppercase tracking-[0.16em] text-[#D1D1D6]/80">
-              {study.market} • {study.year}
-            </p>
-            <h3 className="font-display font-bold text-2xl sm:text-3xl text-white tracking-tight leading-tight group-hover:text-white">
-              {study.title}
-            </h3>
-            <p className="text-sm text-[#D1D1D6]/85 line-clamp-2 hidden sm:block">
-              {study.summary}
-            </p>
-          </div>
+        {/* Actions */}
+        <div className="pt-4 hairline-t flex flex-wrap items-center justify-between gap-3">
+          <button
+            type="button"
+            onClick={() => onSelect(project)}
+            className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-white/85 hover:text-white transition-colors cursor-pointer"
+          >
+            <span>View Case Study</span>
+            <ArrowUpRight className="w-3.5 h-3.5 text-[#3B82F6]" />
+          </button>
 
-          <span className="shrink-0 w-11 h-11 rounded-full border border-white/25 bg-black/50 backdrop-blur-md group-hover:bg-[#3B82F6] group-hover:border-[#3B82F6] flex items-center justify-center transition-all">
-            <ArrowUpRight className="w-5 h-5 text-white transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </span>
+          <Link
+            href={`/cart?add=${project.featuredServiceId}`}
+            className="inline-flex items-center gap-1.5 rounded-full bg-white text-black hover:bg-[#3B82F6] hover:text-white px-4 py-2 text-xs font-semibold transition-colors"
+          >
+            <span>Build Something Similar</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </Link>
         </div>
       </div>
-    </motion.button>
+    </motion.article>
   );
 }
 
@@ -142,28 +139,15 @@ interface WorkShowcaseProps {
 
 export function WorkShowcase({
   showHeader = true,
-  showFilters = false,
+  showFilters = true,
 }: WorkShowcaseProps) {
-  const [selected, setSelected] = useState<CaseStudy | null>(null);
-  const [activeFilter, setActiveFilter] = useState<string>("All");
-
-  const filterTags = [
-    "All",
-    "Performance Ads",
-    "Shopify E-Commerce",
-    "Custom Web App",
-    "UI/UX",
-    "AI Automation",
-  ];
+  const [selected, setSelected] = useState<PortfolioProject | null>(null);
+  const [activeFilter, setActiveFilter] = useState<PortfolioFilter>("All");
 
   const filtered =
     activeFilter === "All"
-      ? CASE_STUDIES
-      : CASE_STUDIES.filter((cs) =>
-          cs.categories.some((c) =>
-            c.toLowerCase().includes(activeFilter.split(" ")[0].toLowerCase())
-          )
-        );
+      ? PORTFOLIO_PROJECTS
+      : PORTFOLIO_PROJECTS.filter((p) => p.categories.includes(activeFilter));
 
   return (
     <section className="bg-black hairline-t py-24 sm:py-32">
@@ -171,13 +155,13 @@ export function WorkShowcase({
         {showHeader && (
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
             <div className="space-y-3">
-              <p className="micro-label">Selected Work</p>
+              <p className="micro-label">Projects &amp; Portfolio</p>
               <h2
                 className="font-display font-bold tracking-[-0.03em] text-white leading-[1.02]"
                 style={{ fontSize: "clamp(2.2rem, 5vw, 4.2rem)" }}
               >
-                Proof engineered
-                <br className="hidden sm:inline" /> for conversion.
+                Real builds shipped
+                <br className="hidden sm:inline" /> across code &amp; media.
               </h2>
             </div>
 
@@ -185,7 +169,7 @@ export function WorkShowcase({
               href="/work"
               className="group inline-flex items-center gap-2 rounded-full border border-white/20 hover:border-[#3B82F6] hover:bg-white/5 px-5 py-2.5 text-sm font-medium text-white transition-colors self-start sm:self-end"
             >
-              <span>View All Work</span>
+              <span>Explore All Projects</span>
               <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
             </Link>
           </div>
@@ -193,7 +177,7 @@ export function WorkShowcase({
 
         {showFilters && (
           <div className="flex flex-wrap gap-2">
-            {filterTags.map((tag) => (
+            {PORTFOLIO_FILTERS.map((tag) => (
               <button
                 key={tag}
                 type="button"
@@ -210,12 +194,12 @@ export function WorkShowcase({
           </div>
         )}
 
-        {/* Asymmetrical 12-col monks-style editorial grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6">
-          {filtered.map((study, idx) => (
-            <WorkCard
-              key={study.id}
-              study={study}
+        {/* Asymmetrical 12-col editorial portfolio grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          {filtered.map((project, idx) => (
+            <ProjectCard
+              key={project.id}
+              project={project}
               index={idx}
               onSelect={setSelected}
             />
@@ -223,7 +207,7 @@ export function WorkShowcase({
         </div>
       </div>
 
-      <CaseStudyModal study={selected} onClose={() => setSelected(null)} />
+      <CaseStudyModal project={selected} onClose={() => setSelected(null)} />
     </section>
   );
 }

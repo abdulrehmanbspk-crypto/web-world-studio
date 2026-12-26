@@ -1,0 +1,50 @@
+<svg width="1200" height="750" viewBox="0 0 1200 750" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="750" fill="#070709"/>
+  <rect x="0.5" y="0.5" width="1199" height="749" stroke="white" stroke-opacity="0.08"/>
+  <rect width="1200" height="52" fill="#0E0E12"/>
+  <line x1="0" y1="52" x2="1200" y2="52" stroke="white" stroke-opacity="0.1"/>
+  <circle cx="28" cy="26" r="5.5" fill="white" fill-opacity="0.22"/>
+  <circle cx="48" cy="26" r="5.5" fill="white" fill-opacity="0.16"/>
+  <circle cx="68" cy="26" r="5.5" fill="white" fill-opacity="0.12"/>
+  <rect x="350" y="13" width="500" height="26" rx="13" fill="#18181F" stroke="white" stroke-opacity="0.08"/>
+  <text x="600" y="30" text-anchor="middle" fill="#8E8E93" font-family="monospace" font-size="12" letter-spacing="1.2">TWO-SIDED SERVICE MARKETPLACE PLATFORM</text>
+  <!-- Sidebar -->
+  <rect x="44" y="84" width="236" height="622" rx="14" fill="#0D0D11" stroke="white" stroke-opacity="0.1"/>
+  <text x="72" y="128" fill="#60A5FA" font-family="monospace" font-size="11" letter-spacing="2">ROLE PORTALS</text>
+  <rect x="64" y="152" width="196" height="40" rx="8" fill="#1A1F2E" stroke="#3B82F6" stroke-opacity="0.5"/>
+  <text x="82" y="177" fill="white" font-family="sans-serif" font-weight="600" font-size="13">Client Briefs &amp; Bids</text>
+  <rect x="64" y="204" width="196" height="40" rx="8" fill="#141419"/>
+  <text x="82" y="229" fill="#8E8E93" font-family="sans-serif" font-size="13">Specialist Storefronts</text>
+  <rect x="64" y="256" width="196" height="40" rx="8" fill="#141419"/>
+  <text x="82" y="281" fill="#8E8E93" font-family="sans-serif" font-size="13">Proposal Review</text>
+  <rect x="64" y="308" width="196" height="40" rx="8" fill="#141419"/>
+  <text x="82" y="333" fill="#8E8E93" font-family="sans-serif" font-size="13">Escrow &amp; Milestones</text>
+  <!-- Main Workspace -->
+  <rect x="304" y="84" width="852" height="296" rx="14" fill="#0D0D11" stroke="white" stroke-opacity="0.1"/>
+  <text x="340" y="130" fill="#8E8E93" font-family="monospace" font-size="12" letter-spacing="1.8">INTERACTIVE BIDDING &amp; PROPOSAL ENGINE</text>
+  <text x="340" y="168" fill="white" font-family="sans-serif" font-weight="700" font-size="26">Specialist Profiles &amp; Storefronts</text>
+  <rect x="340" y="202" width="244" height="144" rx="12" fill="#14141A" stroke="white" stroke-opacity="0.1"/>
+  <circle cx="372" cy="238" r="16" fill="#3B82F6" fill-opacity="0.25" stroke="#3B82F6"/>
+  <rect x="400" y="228" width="120" height="10" rx="5" fill="white" fill-opacity="0.8"/>
+  <rect x="400" y="246" width="80" height="8" rx="4" fill="#8E8E93" fill-opacity="0.5"/>
+  <rect x="360" y="284" width="204" height="40" rx="8" fill="#0A0A0D" stroke="white" stroke-opacity="0.08"/>
+  <rect x="608" y="202" width="244" height="144" rx="12" fill="#14141A" stroke="#3B82F6" stroke-opacity="0.5"/>
+  <circle cx="640" cy="238" r="16" fill="white" fill-opacity="0.15" stroke="white" stroke-opacity="0.4"/>
+  <rect x="668" y="228" width="120" height="10" rx="5" fill="white" fill-opacity="0.8"/>
+  <rect x="668" y="246" width="80" height="8" rx="4" fill="#60A5FA" fill-opacity="0.7"/>
+  <rect x="628" y="284" width="204" height="40" rx="8" fill="#3B82F6"/>
+  <text x="730" y="309" text-anchor="middle" fill="white" font-family="sans-serif" font-weight="600" font-size="12">SUBMIT PROPOSAL</text>
+  <rect x="876" y="202" width="244" height="144" rx="12" fill="#14141A" stroke="white" stroke-opacity="0.1"/>
+  <circle cx="908" cy="238" r="16" fill="white" fill-opacity="0.1"/>
+  <rect x="936" y="228" width="120" height="10" rx="5" fill="white" fill-opacity="0.8"/>
+  <rect x="936" y="246" width="80" height="8" rx="4" fill="#8E8E93" fill-opacity="0.5"/>
+  <rect x="896" y="284" width="204" height="40" rx="8" fill="#0A0A0D" stroke="white" stroke-opacity="0.08"/>
+
+  <!-- Bottom Active Bids List -->
+  <rect x="304" y="404" width="852" height="302" rx="14" fill="#0D0D11" stroke="white" stroke-opacity="0.1"/>
+  <text x="340" y="446" fill="#60A5FA" font-family="monospace" font-size="12" letter-spacing="1.6">LIVE CLIENT BIDDING PIPELINE</text>
+  <rect x="340" y="472" width="780" height="58" rx="10" fill="#14141A" stroke="white" stroke-opacity="0.08"/>
+  <rect x="340" y="544" width="780" height="58" rx="10" fill="#14141A" stroke="white" stroke-opacity="0.08"/>
+  <rect x="340" y="616" width="780" height="58" rx="10" fill="#14141A" stroke="white" stroke-opacity="0.08"/>
+</svg>
+

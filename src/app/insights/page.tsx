@@ -6,6 +6,9 @@ export const metadata: Metadata = {
   title: "Insights",
   description:
     "Perspectives from Web World Studio on performance media buying, Next.js web speed, Shopify conversion architecture, and cross-border commerce.",
+  alternates: {
+    canonical: "/insights",
+  },
 };
 
 export default function InsightsPage() {

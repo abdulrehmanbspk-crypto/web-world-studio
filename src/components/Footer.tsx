@@ -3,7 +3,8 @@
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
-import { BRAND, GLOBAL_HUBS } from "@/data/studio";
+import { CONTACT_CONFIG } from "@/config/contact";
+import { BRAND } from "@/data/studio";
 
 export function Footer() {
   const [email, setEmail] = useState("");
@@ -23,14 +24,20 @@ export function Footer() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email: email.trim() }),
       });
-      const data = (await res.json()) as { ok?: boolean; message?: string; error?: string };
+      const data = (await res.json()) as {
+        ok?: boolean;
+        message?: string;
+        error?: string;
+      };
       if (!res.ok) {
         setStatus("error");
         setFeedback(data.error || "Please enter a valid email address.");
         return;
       }
       setStatus("success");
-      setFeedback(data.message || "You're subscribed to Web World Studio dispatches.");
+      setFeedback(
+        data.message || "You're subscribed to Web World Studio dispatches."
+      );
       setEmail("");
     } catch {
       setStatus("error");
@@ -42,7 +49,7 @@ export function Footer() {
     <footer className="bg-black hairline-t text-[#D1D1D6]">
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 py-16 lg:py-24">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-8">
-          {/* Brand column */}
+          {/* Brand & Real Contact Column */}
           <div className="lg:col-span-4 space-y-5">
             <Link href="/" className="inline-flex items-center gap-3">
               <span className="font-display font-extrabold tracking-tight text-white text-xl">
@@ -54,17 +61,33 @@ export function Footer() {
               </span>
             </Link>
             <p className="text-sm text-[#8E8E93] leading-relaxed max-w-sm">
-              A global digital studio uniting custom web engineering, Shopify
-              commerce systems, brand UI/UX, AI enablement, and performance
-              media buying under one roof.
+              Digital services studio uniting custom web engineering, Shopify
+              commerce systems, branding, and performance media buying across
+              Pakistan, Middle East, and global markets.
             </p>
-            <div className="pt-1">
-              <a
-                href={`mailto:${BRAND.email}`}
-                className="text-sm font-medium text-white hover:text-[#60A5FA] transition-colors"
-              >
-                {BRAND.email}
-              </a>
+            <div className="space-y-1.5 text-sm">
+              <p>
+                <a
+                  href={`mailto:${CONTACT_CONFIG.email}`}
+                  className="font-medium text-white hover:text-[#60A5FA] transition-colors"
+                >
+                  {CONTACT_CONFIG.email}
+                </a>
+              </p>
+              <p>
+                <a
+                  href={`tel:${CONTACT_CONFIG.phoneRaw}`}
+                  className="text-xs font-mono text-[#D1D1D6] hover:text-white transition-colors"
+                >
+                  {CONTACT_CONFIG.phoneDisplay}
+                </a>
+              </p>
+              <p className="text-xs text-[#8E8E93] leading-relaxed pt-1">
+                {CONTACT_CONFIG.address.full}
+              </p>
+              <p className="text-[11px] text-[#8E8E93]">
+                {CONTACT_CONFIG.hours.remote} • {CONTACT_CONFIG.hours.physical}
+              </p>
             </div>
           </div>
 
@@ -73,10 +96,12 @@ export function Footer() {
             <p className="micro-label">Navigation</p>
             <ul className="space-y-2.5 text-sm">
               {[
-                { label: "Work", href: "/work" },
+                { label: "Work & Portfolio", href: "/work" },
                 { label: "Services & Prices", href: "/services" },
+                { label: "Shopping Cart", href: "/cart" },
+                { label: "Get a Quote", href: "/quote" },
                 { label: "Capabilities", href: "/capabilities" },
-                { label: "About", href: "/about" },
+                { label: "About & Team", href: "/about" },
                 { label: "Insights", href: "/insights" },
                 { label: "Contact", href: "/contact" },
               ].map((item) => (
@@ -116,15 +141,16 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Markets & Newsletter */}
-          <div className="lg:col-span-4 space-y-8">
-            <div className="space-y-3">
-              <p className="micro-label">Global Markets</p>
-              <p className="text-sm text-white">
-                {GLOBAL_HUBS.map((h) => h.city).join(" • ")}
+          {/* Markets, Payments & Dispatch */}
+          <div className="lg:col-span-4 space-y-7">
+            <div className="space-y-2.5">
+              <p className="micro-label">Markets Served</p>
+              <p className="text-xs sm:text-sm text-white leading-relaxed">
+                {CONTACT_CONFIG.markets.summary}
               </p>
-              <p className="text-xs text-[#8E8E93]">
-                Remote delivery desks across GMT, GST, EST & PKT time zones.
+              <p className="text-[11px] text-[#8E8E93]">
+                Accepted Rails: JazzCash • JS Bank • Zindigi • Bank/IBAN • Wise
+                • Payoneer ({CONTACT_CONFIG.payments.milestonePolicy})
               </p>
             </div>
 
@@ -171,11 +197,12 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Bottom legal bar */}
-        <div className="mt-16 pt-8 hairline-t flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-[#8E8E93]">
+        {/* Bottom legal & social bar */}
+        <div className="mt-16 pt-8 hairline-t flex flex-col lg:flex-row lg:items-center justify-between gap-5 text-xs text-[#8E8E93]">
           <p>{BRAND.copyright}</p>
-          <div className="flex flex-wrap items-center gap-6">
-            {BRAND.socials.map((s) => (
+
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            {CONTACT_CONFIG.socials.map((s) => (
               <a
                 key={s.label}
                 href={s.href}
@@ -186,12 +213,29 @@ export function Footer() {
                 {s.label}
               </a>
             ))}
-            <span className="h-3 w-px bg-white/15 hidden sm:inline-block" />
-            <Link href="/privacy" className="hover:text-white transition-colors">
-              Privacy
+          </div>
+
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <Link
+              href="/privacy-policy"
+              className="hover:text-white transition-colors"
+            >
+              Privacy Policy
             </Link>
             <Link href="/terms" className="hover:text-white transition-colors">
               Terms
+            </Link>
+            <Link
+              href="/refund-policy"
+              className="hover:text-white transition-colors"
+            >
+              Refund Policy
+            </Link>
+            <Link
+              href="/cookie-policy"
+              className="hover:text-white transition-colors"
+            >
+              Cookie Policy
             </Link>
           </div>
         </div>

@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { CONTACT_CONFIG } from "@/config/contact";
 
 interface InquiryPayload {
   name?: string;
@@ -11,6 +12,7 @@ interface InquiryPayload {
   budget?: string;
   notes?: string;
   currency?: string;
+  subject?: string;
   selectedServices?: {
     id: string;
     name: string;
@@ -54,12 +56,20 @@ export async function POST(req: Request) {
   }
 
   const referenceId = `WWS-${Date.now().toString(36).toUpperCase().slice(-6)}`;
-  const resendKey = process.env.RESEND_API_KEY;
-  const toEmail = process.env.CONTACT_TO_EMAIL || "hello@webworldstudio.com";
+  const web3formsKey =
+    process.env.WEB3FORMS_ACCESS_KEY?.trim() ||
+    process.env.NEXT_PUBLIC_WEB3FORMS_KEY?.trim() ||
+    process.env.VITE_WEB3FORMS_KEY?.trim() ||
+    "";
+  const resendKey = process.env.RESEND_API_KEY?.trim() || "";
+  const toEmail =
+    process.env.CONTACT_TO_EMAIL?.trim() || CONTACT_CONFIG.email;
   const fromEmail =
-    process.env.CONTACT_FROM_EMAIL || "onboarding@resend.dev";
+    process.env.CONTACT_FROM_EMAIL?.trim() || "onboarding@resend.dev";
 
-  const subject = `New Quote Request [${referenceId}] — ${name}${body.company ? ` (${body.company})` : ""}`;
+  const subject =
+    body.subject?.trim() ||
+    `New Submission [${referenceId}] — ${name}${body.company ? ` (${body.company})` : ""}`;
   const textBody =
     body.summaryText ||
     [
@@ -74,7 +84,7 @@ export async function POST(req: Request) {
       `Timeline: ${body.timeline || "—"}`,
       `Budget: ${body.budget || "—"}`,
       "",
-      "Services:",
+      "Selected Services:",
       ...(body.selectedServices?.length
         ? body.selectedServices.map(
             (s) =>
@@ -86,7 +96,41 @@ export async function POST(req: Request) {
       notes || "—",
     ].join("\n");
 
-  // If Resend is configured on Vercel, send a real email immediately
+  if (web3formsKey) {
+    try {
+      const wRes = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: web3formsKey,
+          subject,
+          from_name: "Web World Studio Website",
+          name,
+          email,
+          replyto: email,
+          message: textBody,
+        }),
+      });
+      const wData = (await wRes.json()) as {
+        success?: boolean;
+        message?: string;
+      };
+      if (wRes.ok && wData.success) {
+        return NextResponse.json({
+          ok: true,
+          delivered: true,
+          referenceId,
+          message: `Submission received (${referenceId}). Delivered directly to ${CONTACT_CONFIG.email} — we will respond shortly.`,
+        });
+      }
+    } catch (err) {
+      console.error("[contact] Web3Forms error:", err);
+    }
+  }
+
   if (resendKey) {
     try {
       const resendRes = await fetch("https://api.resend.com/emails", {
@@ -104,54 +148,30 @@ export async function POST(req: Request) {
         }),
       });
 
-      if (!resendRes.ok) {
-        console.error(
-          "[contact] Resend error:",
-          resendRes.status,
-          await resendRes.text()
-        );
-        return NextResponse.json(
-          {
-            ok: false,
-            error:
-              "Email delivery service returned an error. Please use the Email or WhatsApp option below to send your brief directly.",
-          },
-          { status: 502 }
-        );
+      if (resendRes.ok) {
+        return NextResponse.json({
+          ok: true,
+          delivered: true,
+          referenceId,
+          message: `Submission received (${referenceId}). Delivered directly to ${toEmail}.`,
+        });
       }
-
-      return NextResponse.json({
-        ok: true,
-        delivered: true,
-        referenceId,
-        message: `Brief received (${referenceId}). We sent a copy to our studio desk and will reply within 1 business day.`,
-      });
     } catch (err) {
       console.error("[contact] Resend network error:", err);
-      return NextResponse.json(
-        {
-          ok: false,
-          error:
-            "Unable to reach email service. Please send your prepared summary via Email or WhatsApp below.",
-        },
-        { status: 502 }
-      );
     }
   }
 
-  // Transparent fallback when RESEND_API_KEY is not yet configured in Vercel env
-  console.info("[contact] Inquiry captured (email provider not configured):", {
+  console.info("[contact] Submission captured (configure NEXT_PUBLIC_WEB3FORMS_KEY for live email dispatch):", {
     referenceId,
     name,
     email,
     source: body.source || "website",
-    serviceCount: body.selectedServices?.length ?? 0,
   });
 
   return NextResponse.json({
     ok: true,
     delivered: false,
     referenceId,
-    message: `Brief validated & logged (${referenceId}). Direct email dispatch isn't connected on this deployment yet — use the one-click Email, WhatsApp, or Copy Summary button below to deliver it immediately.`,
+    message: `Submission validated (${referenceId}). Add NEXT_PUBLIC_WEB3FORMS_KEY in .env to enable live inbox dispatch to ${CONTACT_CONFIG.email}, or use Copy Brief / Email below.`,
   });
 }

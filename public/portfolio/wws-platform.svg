@@ -1,0 +1,44 @@
+<svg width="1200" height="750" viewBox="0 0 1200 750" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="750" fill="#050507"/>
+  <rect x="0.5" y="0.5" width="1199" height="749" stroke="white" stroke-opacity="0.08"/>
+  <rect width="1200" height="52" fill="#0E0E12"/>
+  <line x1="0" y1="52" x2="1200" y2="52" stroke="white" stroke-opacity="0.1"/>
+  <circle cx="28" cy="26" r="5.5" fill="white" fill-opacity="0.22"/>
+  <circle cx="48" cy="26" r="5.5" fill="white" fill-opacity="0.16"/>
+  <circle cx="68" cy="26" r="5.5" fill="white" fill-opacity="0.12"/>
+  <rect x="360" y="13" width="480" height="26" rx="13" fill="#18181F" stroke="white" stroke-opacity="0.08"/>
+  <text x="600" y="30" text-anchor="middle" fill="#8E8E93" font-family="monospace" font-size="12" letter-spacing="1.2">https://www.webworldstudio.com</text>
+  <!-- Hero Section Mirror -->
+  <rect x="56" y="88" width="1088" height="316" rx="16" fill="#0A0A0D" stroke="white" stroke-opacity="0.1"/>
+  <radialGradient id="wwsGlow" cx="0.8" cy="0.25" r="0.6">
+    <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.32"/>
+    <stop offset="100%" stop-color="#3B82F6" stop-opacity="0"/>
+  </radialGradient>
+  <rect x="56" y="88" width="1088" height="316" rx="16" fill="url(#wwsGlow)"/>
+  <text x="104" y="144" fill="#60A5FA" font-family="monospace" font-size="12" letter-spacing="2.2">WWS / WEB WORLD STUDIO</text>
+  <text x="104" y="218" fill="white" font-family="sans-serif" font-weight="800" font-size="48" letter-spacing="-1.5">ENGINEERING DIGITAL</text>
+  <text x="104" y="272" fill="#60A5FA" font-family="sans-serif" font-weight="800" font-size="48" letter-spacing="-1.5">SUCCESS.</text>
+  <rect x="104" y="312" width="172" height="44" rx="22" fill="white"/>
+  <text x="190" y="339" text-anchor="middle" fill="black" font-family="sans-serif" font-weight="700" font-size="13">START PROJECT</text>
+  <rect x="292" y="312" width="160" height="44" rx="22" fill="transparent" stroke="white" stroke-opacity="0.28"/>
+  <text x="372" y="339" text-anchor="middle" fill="white" font-family="sans-serif" font-weight="600" font-size="13">/SERVICES</text>
+  <!-- Modular Services & Cart Cards -->
+  <rect x="56" y="432" width="344" height="262" rx="14" fill="#0D0D11" stroke="white" stroke-opacity="0.1"/>
+  <text x="84" y="476" fill="#60A5FA" font-family="monospace" font-size="11" letter-spacing="1.6">01 / CATALOG</text>
+  <text x="84" y="514" fill="white" font-family="sans-serif" font-weight="700" font-size="22">31+ Launch Services</text>
+  <text x="84" y="548" fill="#8E8E93" font-family="sans-serif" font-size="13">PKR / USD dual pricing</text>
+  <rect x="84" y="616" width="288" height="44" rx="10" fill="#15151C" stroke="white" stroke-opacity="0.1"/>
+
+  <rect x="428" y="432" width="344" height="262" rx="14" fill="#0D0D11" stroke="#3B82F6" stroke-opacity="0.45"/>
+  <text x="456" y="476" fill="#60A5FA" font-family="monospace" font-size="11" letter-spacing="1.6">02 / ORDER &amp; QUOTE</text>
+  <text x="456" y="514" fill="white" font-family="sans-serif" font-weight="700" font-size="22">/cart &amp; /quote Flows</text>
+  <text x="456" y="548" fill="#8E8E93" font-family="sans-serif" font-size="13">Separate checkout &amp; proposals</text>
+  <rect x="456" y="616" width="288" height="44" rx="10" fill="#3B82F6"/>
+
+  <rect x="800" y="432" width="344" height="262" rx="14" fill="#0D0D11" stroke="white" stroke-opacity="0.1"/>
+  <text x="828" y="476" fill="#60A5FA" font-family="monospace" font-size="11" letter-spacing="1.6">03 / TECHNICAL SEO</text>
+  <text x="828" y="514" fill="white" font-family="sans-serif" font-weight="700" font-size="22">Next.js App Router</text>
+  <text x="828" y="548" fill="#8E8E93" font-family="sans-serif" font-size="13">Sitemap, Robots, OG, Analytics</text>
+  <rect x="828" y="616" width="288" height="44" rx="10" fill="#15151C" stroke="white" stroke-opacity="0.1"/>
+</svg>
+

@@ -3,21 +3,28 @@
 import { useEffect } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, Check, Plus, X } from "lucide-react";
+import {
+  ArrowRight,
+  Check,
+  ExternalLink,
+  Plus,
+  ShoppingCart,
+  X,
+} from "lucide-react";
 import { useCart } from "@/components/CartContext";
+import type { PortfolioProject } from "@/data/portfolio";
 import { formatServicePrice, getServiceById } from "@/data/services";
-import type { CaseStudy } from "@/types/studio";
 
 interface CaseStudyModalProps {
-  study: CaseStudy | null;
+  project: PortfolioProject | null;
   onClose: () => void;
 }
 
-export function CaseStudyModal({ study, onClose }: CaseStudyModalProps) {
-  const { addItem, hasItem, currency, openDrawer } = useCart();
+export function CaseStudyModal({ project, onClose }: CaseStudyModalProps) {
+  const { addItem, hasItem, currency } = useCart();
 
   useEffect(() => {
-    if (!study) return;
+    if (!project) return;
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => {
@@ -28,15 +35,15 @@ export function CaseStudyModal({ study, onClose }: CaseStudyModalProps) {
       document.body.style.overflow = prev;
       window.removeEventListener("keydown", onKey);
     };
-  }, [study, onClose]);
+  }, [project, onClose]);
 
   return (
     <AnimatePresence>
-      {study && (
+      {project && (
         <motion.div
           role="dialog"
           aria-modal="true"
-          aria-label={`${study.title} case study`}
+          aria-label={`${project.title} case study`}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -53,197 +60,200 @@ export function CaseStudyModal({ study, onClose }: CaseStudyModalProps) {
             className="relative w-full max-w-4xl rounded-2xl border border-white/15 bg-[#0B0B0D] overflow-hidden my-auto"
           >
             {/* Header bar */}
-            <div className="sticky top-0 z-10 flex items-center justify-between px-6 py-4 bg-[#0B0B0D]/90 backdrop-blur-md hairline-b">
+            <div className="sticky top-0 z-10 flex items-center justify-between px-6 py-4 bg-[#0B0B0D]/95 backdrop-blur-md hairline-b gap-4">
               <div className="flex flex-wrap items-center gap-2 text-xs text-[#8E8E93]">
-                <span className="text-white font-medium">{study.client}</span>
+                <span className="text-[#60A5FA] font-mono uppercase tracking-[0.12em]">
+                  {project.primaryCategoryLabel}
+                </span>
                 <span>•</span>
-                <span>{study.market}</span>
-                <span>•</span>
-                <span>{study.year}</span>
+                <span className="text-white font-medium">
+                  {project.clientLabel}
+                </span>
               </div>
-              <button
-                type="button"
-                onClick={onClose}
-                className="p-2 rounded-full border border-white/15 hover:border-white/40 text-white transition-colors cursor-pointer"
-                aria-label="Close case study"
-              >
-                <X className="w-4 h-4" />
-              </button>
+              <div className="flex items-center gap-2">
+                {project.liveUrl && (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-white/15 hover:border-[#3B82F6] px-3.5 py-1.5 text-xs font-medium text-white transition-colors"
+                  >
+                    <span>{project.liveLabel || "Visit Live"}</span>
+                    <ExternalLink className="w-3 h-3 text-[#60A5FA]" />
+                  </a>
+                )}
+                <button
+                  type="button"
+                  onClick={onClose}
+                  className="p-2 rounded-full border border-white/15 hover:border-white/40 text-white transition-colors cursor-pointer"
+                  aria-label="Close case study"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
             </div>
 
-            {/* Hero Media */}
-            <div className="relative aspect-[16/9] max-h-[380px] w-full bg-black overflow-hidden">
-              {study.media.video ? (
-                <video
-                  src={study.media.video}
-                  poster={study.media.image}
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  className="w-full h-full object-cover opacity-85"
-                />
-              ) : (
-                // eslint-disable-next-line @next/next/no-img-element
+            {/* Browser UI Preview Frame */}
+            <div className="bg-[#050507] p-4 sm:p-6 hairline-b">
+              <div className="rounded-xl overflow-hidden border border-white/10 bg-[#070709]">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={study.media.image}
-                  alt={study.media.alt}
-                  className="w-full h-full object-cover opacity-90"
+                  src={project.previewImage}
+                  alt={project.previewAlt}
+                  className="w-full h-auto block"
                 />
-              )}
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0B0B0D] via-black/35 to-transparent" />
-              <div className="absolute bottom-6 left-6 right-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-                <div>
-                  <div className="flex flex-wrap gap-2 mb-3">
-                    {study.categories.map((cat) => (
-                      <span
-                        key={cat}
-                        className="rounded-full border border-white/20 bg-black/60 backdrop-blur-sm px-3 py-1 text-[11px] uppercase tracking-[0.12em] text-white"
-                      >
-                        {cat}
-                      </span>
-                    ))}
-                  </div>
-                  <h2 className="font-display font-bold text-2xl sm:text-4xl text-white tracking-tight">
-                    {study.title}
-                  </h2>
-                </div>
-                <div className="shrink-0 rounded-xl border border-[#3B82F6]/40 bg-black/80 px-4 py-2.5 text-left sm:text-right">
-                  <p className="font-display font-extrabold text-2xl text-white">
-                    {study.metric}
-                  </p>
-                  <p className="text-[11px] uppercase tracking-[0.12em] text-[#60A5FA]">
-                    {study.metricLabel}
-                  </p>
-                </div>
               </div>
             </div>
 
-            {/* Body */}
+            {/* Case Study Details */}
             <div className="p-6 sm:p-8 space-y-8">
-              {/* Secondary Metrics */}
-              <div className="grid grid-cols-3 gap-4 pb-6 hairline-b">
-                {study.secondaryMetrics.map((m) => (
-                  <div key={m.label}>
-                    <p className="font-display font-bold text-lg sm:text-2xl text-white">
-                      {m.value}
-                    </p>
-                    <p className="text-xs text-[#8E8E93] mt-0.5">{m.label}</p>
-                  </div>
-                ))}
-              </div>
-
-              {/* Challenge / Approach / Outcome */}
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div>
-                  <p className="micro-label mb-2 text-[#60A5FA]">Challenge</p>
-                  <p className="text-sm text-[#D1D1D6] leading-relaxed">
-                    {study.challenge}
-                  </p>
-                </div>
-                <div>
-                  <p className="micro-label mb-2 text-[#60A5FA]">Approach</p>
-                  <p className="text-sm text-[#D1D1D6] leading-relaxed">
-                    {study.approach}
-                  </p>
-                </div>
-                <div>
-                  <p className="micro-label mb-2 text-[#60A5FA]">Outcome</p>
-                  <p className="text-sm text-[#D1D1D6] leading-relaxed">
-                    {study.outcome}
-                  </p>
-                </div>
-              </div>
-
-              {/* Stack */}
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="micro-label mr-2">Stack:</span>
-                {study.stack.map((tech) => (
-                  <span
-                    key={tech}
-                    className="rounded-full border border-white/10 bg-[#111114] px-3 py-1 text-xs text-[#D1D1D6]"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-
-              {/* Matching Services Quick Add */}
-              {study.relatedServiceIds.length > 0 && (
-                <div className="rounded-xl border border-white/10 bg-[#111114] p-5 space-y-4">
-                  <div className="flex items-center justify-between gap-4">
-                    <div>
-                      <p className="micro-label text-white">
-                        Build something similar
-                      </p>
-                      <p className="text-xs text-[#8E8E93] mt-1">
-                        Add the Launch price services behind this engagement to
-                        your quote cart.
-                      </p>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        onClose();
-                        openDrawer();
-                      }}
-                      className="text-xs font-medium text-[#60A5FA] hover:text-white transition-colors shrink-0 cursor-pointer"
+              <div className="space-y-3">
+                <div className="flex flex-wrap gap-2">
+                  {project.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="rounded-full border border-white/15 bg-[#111114] px-3 py-1 text-[11px] uppercase tracking-[0.12em] text-[#D1D1D6]"
                     >
-                      Open cart →
-                    </button>
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+                <h2 className="font-display font-bold text-2xl sm:text-4xl text-white tracking-tight">
+                  {project.title}
+                </h2>
+                <p className="text-sm sm:text-base text-[#D1D1D6] leading-relaxed">
+                  {project.overview}
+                </p>
+              </div>
+
+              {/* Challenge -> Solution + Scope + Deliverables */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 hairline-t">
+                <div className="space-y-4">
+                  <div>
+                    <p className="micro-label mb-1.5 text-[#60A5FA]">
+                      Challenge
+                    </p>
+                    <p className="text-sm text-[#D1D1D6] leading-relaxed">
+                      {project.challenge}
+                    </p>
                   </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    {study.relatedServiceIds.map((sid) => {
-                      const svc = getServiceById(sid);
-                      if (!svc) return null;
-                      const added = hasItem(svc.id);
-                      return (
-                        <button
-                          key={svc.id}
-                          type="button"
-                          onClick={() => addItem(svc.id)}
-                          className={`text-left rounded-lg border p-3 transition-colors cursor-pointer ${
-                            added
-                              ? "border-[#3B82F6] bg-[#3B82F6]/10"
-                              : "border-white/10 bg-black/50 hover:border-white/30"
-                          }`}
-                        >
-                          <div className="flex items-start justify-between gap-2">
-                            <span className="text-xs font-medium text-white">
-                              {svc.name}
-                            </span>
-                            {added ? (
-                              <Check className="w-3.5 h-3.5 text-[#60A5FA] shrink-0" />
-                            ) : (
-                              <Plus className="w-3.5 h-3.5 text-white/60 shrink-0" />
-                            )}
-                          </div>
-                          <p className="text-[11px] font-mono text-[#8E8E93] mt-1.5">
-                            {formatServicePrice(svc, currency)}
-                          </p>
-                        </button>
-                      );
-                    })}
+                  <div>
+                    <p className="micro-label mb-1.5 text-[#60A5FA]">
+                      Solution &amp; Strategy
+                    </p>
+                    <p className="text-sm text-[#D1D1D6] leading-relaxed">
+                      {project.solution}
+                    </p>
                   </div>
                 </div>
-              )}
 
-              {/* Footer Actions */}
-              <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
-                <p className="text-[11px] text-[#8E8E93]">
-                  Illustrative studio showcase architecture reflecting Web World
-                  Studio engagements.
-                </p>
-                <div className="flex items-center gap-3">
+                <div className="space-y-4">
+                  <div>
+                    <p className="micro-label mb-2 text-[#60A5FA]">
+                      Execution Scope
+                    </p>
+                    <ul className="space-y-1.5 text-sm text-[#D1D1D6]">
+                      {project.scope.map((item) => (
+                        <li key={item} className="flex items-start gap-2">
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#3B82F6] mt-2 shrink-0" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div>
+                    <p className="micro-label mb-2 text-[#60A5FA]">
+                      Deliverables
+                    </p>
+                    <div className="flex flex-wrap gap-2">
+                      {project.deliverables.map((d) => (
+                        <span
+                          key={d}
+                          className="rounded-lg border border-white/10 bg-[#111114] px-3 py-1.5 text-xs text-white"
+                        >
+                          {d}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Related Services Quick-Add to /cart */}
+              <div className="rounded-xl border border-white/10 bg-[#111114] p-5 space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-4">
+                  <div>
+                    <p className="micro-label text-white">
+                      Build Something Similar
+                    </p>
+                    <p className="text-xs text-[#8E8E93] mt-1">
+                      Add matching services to your shopping cart or request a
+                      custom proposal.
+                    </p>
+                  </div>
                   <Link
-                    href="/services#quote-builder"
+                    href={`/cart?add=${project.featuredServiceId}`}
                     onClick={onClose}
-                    className="inline-flex items-center gap-2 rounded-full bg-white text-black hover:bg-[#3B82F6] hover:text-white px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.1em] transition-colors"
+                    className="inline-flex items-center gap-1.5 text-xs font-medium text-[#60A5FA] hover:text-white transition-colors"
                   >
-                    <span>Start Similar Project</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
+                    <ShoppingCart className="w-3.5 h-3.5" />
+                    <span>Pre-select in /cart →</span>
                   </Link>
                 </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  {project.relatedServiceIds.map((sid) => {
+                    const svc = getServiceById(sid);
+                    if (!svc) return null;
+                    const added = hasItem(svc.id);
+                    return (
+                      <button
+                        key={svc.id}
+                        type="button"
+                        onClick={() => addItem(svc.id)}
+                        className={`text-left rounded-lg border p-3 transition-colors cursor-pointer ${
+                          added
+                            ? "border-[#3B82F6] bg-[#3B82F6]/10"
+                            : "border-white/10 bg-black/50 hover:border-white/30"
+                        }`}
+                      >
+                        <div className="flex items-start justify-between gap-2">
+                          <span className="text-xs font-medium text-white">
+                            {svc.name}
+                          </span>
+                          {added ? (
+                            <Check className="w-3.5 h-3.5 text-[#60A5FA] shrink-0" />
+                          ) : (
+                            <Plus className="w-3.5 h-3.5 text-white/60 shrink-0" />
+                          )}
+                        </div>
+                        <p className="text-[11px] font-mono text-[#8E8E93] mt-1.5">
+                          {formatServicePrice(svc, currency)}
+                        </p>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Footer Actions */}
+              <div className="flex flex-wrap items-center justify-end gap-3 pt-2">
+                <Link
+                  href={`/contact?project=${encodeURIComponent(project.title)}`}
+                  onClick={onClose}
+                  className="inline-flex items-center gap-2 rounded-full border border-white/20 hover:border-[#3B82F6] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.1em] text-white transition-colors"
+                >
+                  <span>Inquire on /contact</span>
+                </Link>
+                <Link
+                  href={`/cart?add=${project.featuredServiceId}`}
+                  onClick={onClose}
+                  className="inline-flex items-center gap-2 rounded-full bg-white text-black hover:bg-[#3B82F6] hover:text-white px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.1em] transition-colors"
+                >
+                  <span>Build Something Similar</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
               </div>
             </div>
           </motion.article>

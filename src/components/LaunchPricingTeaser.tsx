@@ -15,7 +15,7 @@ const FEATURED_IDS = [
 ];
 
 export function LaunchPricingTeaser() {
-  const { addItem, hasItem, currency, openDrawer, hydrated } = useCart();
+  const { addItem, hasItem, currency, hydrated } = useCart();
 
   return (
     <section className="bg-[#0B0B0D] hairline-t py-24 sm:py-32">
@@ -36,13 +36,12 @@ export function LaunchPricingTeaser() {
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
-            <button
-              type="button"
-              onClick={openDrawer}
-              className="inline-flex items-center gap-2 rounded-full border border-white/20 hover:border-white/40 px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.1em] text-white transition-colors cursor-pointer"
+            <Link
+              href="/cart"
+              className="inline-flex items-center gap-2 rounded-full border border-white/20 hover:border-white/40 px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.1em] text-white transition-colors"
             >
-              <span>View Quote Cart</span>
-            </button>
+              <span>View Cart (/cart)</span>
+            </Link>
             <Link
               href="/services"
               className="group inline-flex items-center gap-2 rounded-full bg-white text-black hover:bg-[#3B82F6] hover:text-white px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.1em] transition-colors"
@@ -127,10 +126,10 @@ export function LaunchPricingTeaser() {
           All services listed in PKR / USD. Government filing fees and actual
           domain/hosting costs are always transparent and separate.{" "}
           <Link
-            href="/services#quote-builder"
+            href="/quote"
             className="text-white underline underline-offset-4 hover:text-[#60A5FA]"
           >
-            Jump to interactive quote &amp; work guidance →
+            Need a custom multi-service proposal? Get a Quote →
           </Link>
         </p>
       </div>

@@ -13,6 +13,7 @@ import {
   getServiceById,
   type CartTotals,
 } from "@/data/services";
+import { trackEvent } from "@/lib/analytics";
 import type { CartItem, CurrencyView } from "@/types/studio";
 
 const STORAGE_KEY = "wws-service-cart-v1";
@@ -149,7 +150,8 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const addItem = useCallback((serviceId: string) => {
-    if (!getServiceById(serviceId)) return;
+    const svc = getServiceById(serviceId);
+    if (!svc) return;
     const prev = readCartSnapshot();
     const existing = prev.find((i) => i.serviceId === serviceId);
     const next = existing
@@ -158,6 +160,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         )
       : [...prev, { serviceId, quantity: 1 }];
     writeCart(next);
+    trackEvent.addToCart(svc.name, svc.usd);
   }, []);
 
   const addMany = useCallback((serviceIds: string[]) => {

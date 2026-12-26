@@ -6,6 +6,9 @@ export const metadata: Metadata = {
   title: "Services & Launch Prices (PKR / USD)",
   description:
     "Explore transparent Launch prices in PKR / USD across websites, Shopify stores, custom web apps, UI/UX, Meta/Google/TikTok ads, SEO, China sourcing, US LLC filing, NTN/PSEB registration, and AI setup.",
+  alternates: {
+    canonical: "/services",
+  },
 };
 
 export default function ServicesPage() {

@@ -4,7 +4,7 @@ import { useRef, type MouseEvent } from "react";
 import Link from "next/link";
 import { motion, useMotionValue, useSpring } from "framer-motion";
 import { ArrowRight, Mail } from "lucide-react";
-import { BRAND } from "@/data/studio";
+import { CONTACT_CONFIG } from "@/config/contact";
 
 export function PreFooterCTA() {
   const buttonRef = useRef<HTMLAnchorElement | null>(null);
@@ -29,7 +29,6 @@ export function PreFooterCTA() {
 
   return (
     <section className="relative overflow-hidden bg-black hairline-t py-28 sm:py-36 lg:py-44">
-      {/* Subtle cobalt editorial ambient glow */}
       <div
         className="absolute inset-0 pointer-events-none opacity-45"
         style={{
@@ -52,8 +51,8 @@ export function PreFooterCTA() {
         </h2>
 
         <p className="text-base sm:text-lg text-[#D1D1D6] max-w-xl mx-auto leading-relaxed">
-          Book a focused strategy call or assemble your exact Launch Price scope
-          in minutes with tailored work guidance.
+          Book a strategy call, place a fixed-price order in your cart, or
+          request a tailored multi-service proposal.
         </p>
 
         <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
@@ -71,20 +70,20 @@ export function PreFooterCTA() {
           </motion.div>
 
           <Link
-            href="/services#quote-builder"
+            href="/quote"
             className="inline-flex items-center gap-2 rounded-full border border-white/20 hover:border-[#3B82F6] bg-white/5 hover:bg-white/10 px-7 py-4 text-sm font-semibold text-white transition-colors"
           >
-            Build a Quote &amp; Guidance
+            Get a Custom Quote
           </Link>
         </div>
 
         <div className="pt-4">
           <a
-            href={`mailto:${BRAND.email}`}
+            href={`mailto:${CONTACT_CONFIG.email}`}
             className="inline-flex items-center gap-2 text-sm text-[#8E8E93] hover:text-white transition-colors"
           >
             <Mail className="w-4 h-4 text-[#3B82F6]" />
-            <span>{BRAND.email}</span>
+            <span>{CONTACT_CONFIG.email}</span>
           </a>
         </div>
       </div>

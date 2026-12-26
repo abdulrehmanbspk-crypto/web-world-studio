@@ -4,8 +4,15 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, Menu, ShoppingBag, X } from "lucide-react";
+import {
+  ArrowUpRight,
+  FileText,
+  Menu,
+  ShoppingCart,
+  X,
+} from "lucide-react";
 import { useCart } from "@/components/CartContext";
+import { CONTACT_CONFIG } from "@/config/contact";
 import { SERVICE_CATEGORIES } from "@/data/services";
 import { BRAND, GLOBAL_HUBS } from "@/data/studio";
 
@@ -30,7 +37,7 @@ export function Header() {
       return shouldOpen ? pathname : null;
     });
   };
-  const { totals, openDrawer, hydrated } = useCart();
+  const { totals, hydrated } = useCart();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -60,11 +67,11 @@ export function Header() {
       <header
         className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
           scrolled || menuOpen
-            ? "bg-black/80 backdrop-blur-md border-b border-white/10"
+            ? "bg-black/85 backdrop-blur-md border-b border-white/10"
             : "bg-gradient-to-b from-black/80 via-black/40 to-transparent border-b border-transparent"
         }`}
       >
-        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 h-20 flex items-center justify-between gap-4">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12 h-20 flex items-center justify-between gap-3">
           {/* Wordmark */}
           <Link
             href="/"
@@ -83,7 +90,7 @@ export function Header() {
           {/* Desktop Navigation */}
           <nav
             aria-label="Primary"
-            className="hidden lg:flex items-center gap-8"
+            className="hidden xl:flex items-center gap-7"
           >
             {NAV_LINKS.map((link) => {
               const active =
@@ -109,31 +116,47 @@ export function Header() {
             })}
           </nav>
 
-          {/* Right controls */}
-          <div className="flex items-center gap-3 shrink-0">
-            <button
-              type="button"
-              onClick={openDrawer}
-              className="relative inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 hover:border-white/30 px-3.5 py-2 text-xs font-medium uppercase tracking-[0.12em] text-white transition-colors cursor-pointer"
-              aria-label={`Open service cart (${itemCount} items)`}
+          {/* Right controls: Get a Quote (/quote), Shopping Cart (/cart), Menu */}
+          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+            <Link
+              href="/quote"
+              className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors ${
+                pathname === "/quote"
+                  ? "border-[#3B82F6] bg-[#3B82F6]/15 text-white"
+                  : "border-white/20 bg-black/50 text-white hover:border-[#3B82F6] hover:bg-white/10"
+              }`}
             >
-              <ShoppingBag className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Quote</span>
+              <FileText className="w-3.5 h-3.5 text-[#60A5FA]" />
+              <span className="hidden md:inline">Get a Quote</span>
+              <span className="md:hidden">Quote</span>
+            </Link>
+
+            <Link
+              href="/cart"
+              className={`relative inline-flex items-center gap-2 rounded-full border px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors ${
+                pathname === "/cart"
+                  ? "border-[#3B82F6] bg-[#3B82F6]/15 text-white"
+                  : "border-white/15 bg-white/5 hover:bg-white/10 hover:border-white/30 text-white"
+              }`}
+              aria-label={`Shopping cart (${itemCount} items)`}
+            >
+              <ShoppingCart className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">Cart</span>
               <span
                 className={`inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full text-[11px] font-mono font-medium transition-colors ${
                   itemCount > 0
                     ? "bg-[#3B82F6] text-white"
-                    : "bg-white/10 text-white/70"
+                    : "bg-white/10 text-white/75"
                 }`}
               >
                 {itemCount}
               </span>
-            </button>
+            </Link>
 
             <button
               type="button"
               onClick={() => setMenuOpen((v) => !v)}
-              className="inline-flex items-center gap-2 rounded-full bg-white text-black hover:bg-[#3B82F6] hover:text-white px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-full bg-white text-black hover:bg-[#3B82F6] hover:text-white px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors cursor-pointer"
               aria-expanded={menuOpen}
               aria-controls="wws-mega-menu"
               aria-label={menuOpen ? "Close menu" : "Open full-screen menu"}
@@ -167,34 +190,37 @@ export function Header() {
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8">
                 {/* Oversized Primary Links */}
                 <div className="lg:col-span-7 flex flex-col">
-                  <p className="micro-label mb-6">Navigation</p>
+                  <p className="micro-label mb-5">Navigation</p>
                   <nav aria-label="Mega menu primary" className="flex flex-col">
-                    {[{ label: "Home", href: "/" }, ...NAV_LINKS].map(
-                      (item, idx) => (
-                        <motion.div
-                          key={item.href}
-                          initial={{ opacity: 0, y: 20 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          transition={{
-                            delay: 0.04 * idx,
-                            duration: 0.4,
-                            ease: [0.22, 1, 0.36, 1],
-                          }}
-                          className="hairline-b"
+                    {[
+                      { label: "Home", href: "/" },
+                      ...NAV_LINKS,
+                      { label: "Get a Quote", href: "/quote" },
+                      { label: "Cart & Order", href: "/cart" },
+                    ].map((item, idx) => (
+                      <motion.div
+                        key={item.href}
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{
+                          delay: 0.03 * idx,
+                          duration: 0.38,
+                          ease: [0.22, 1, 0.36, 1],
+                        }}
+                        className="hairline-b"
+                      >
+                        <Link
+                          href={item.href}
+                          onClick={() => setMenuOpen(false)}
+                          className="group flex items-center justify-between py-3.5 sm:py-4"
                         >
-                          <Link
-                            href={item.href}
-                            onClick={() => setMenuOpen(false)}
-                            className="group flex items-center justify-between py-4 sm:py-5"
-                          >
-                            <span className="font-display font-bold tracking-tight text-4xl sm:text-6xl xl:text-7xl text-white group-hover:text-[#3B82F6] transition-colors">
-                              {item.label}
-                            </span>
-                            <ArrowUpRight className="w-7 h-7 sm:w-9 sm:h-9 text-white/30 group-hover:text-[#3B82F6] group-hover:translate-x-1 group-hover:-translate-y-1 transition-all" />
-                          </Link>
-                        </motion.div>
-                      )
-                    )}
+                          <span className="font-display font-bold tracking-tight text-3xl sm:text-5xl xl:text-6xl text-white group-hover:text-[#3B82F6] transition-colors">
+                            {item.label}
+                          </span>
+                          <ArrowUpRight className="w-6 h-6 sm:w-8 sm:h-8 text-white/30 group-hover:text-[#3B82F6] group-hover:translate-x-1 group-hover:-translate-y-1 transition-all" />
+                        </Link>
+                      </motion.div>
+                    ))}
                   </nav>
                 </div>
 
@@ -204,11 +230,11 @@ export function Header() {
                     <div className="flex items-center justify-between mb-5">
                       <p className="micro-label">Launch Price Catalog</p>
                       <Link
-                        href="/services#quote-builder"
+                        href="/quote"
                         onClick={() => setMenuOpen(false)}
                         className="text-xs font-medium text-[#60A5FA] hover:text-white transition-colors"
                       >
-                        Quote Builder →
+                        Custom Quote →
                       </Link>
                     </div>
                     <ul className="space-y-3">
@@ -233,7 +259,7 @@ export function Header() {
                   </div>
 
                   <div className="hairline-t pt-8">
-                    <p className="micro-label mb-4">Global Hubs</p>
+                    <p className="micro-label mb-4">Studio &amp; Markets</p>
                     <div className="grid grid-cols-2 gap-4">
                       {GLOBAL_HUBS.map((hub) => (
                         <div key={hub.city}>
@@ -251,13 +277,13 @@ export function Header() {
               {/* Bottom bar inside menu */}
               <div className="hairline-t pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-[#8E8E93]">
                 <a
-                  href={`mailto:${BRAND.email}`}
+                  href={`mailto:${CONTACT_CONFIG.email}`}
                   className="text-white hover:text-[#60A5FA] transition-colors font-medium"
                 >
-                  {BRAND.email}
+                  {CONTACT_CONFIG.email}
                 </a>
                 <div className="flex flex-wrap items-center gap-5">
-                  {BRAND.socials.map((s) => (
+                  {CONTACT_CONFIG.socials.map((s) => (
                     <a
                       key={s.label}
                       href={s.href}

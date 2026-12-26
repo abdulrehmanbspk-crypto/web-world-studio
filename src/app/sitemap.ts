@@ -1,24 +1,29 @@
 import type { MetadataRoute } from "next";
+import { CONTACT_CONFIG } from "@/config/contact";
 import { INSIGHTS } from "@/data/studio";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://webworldstudio.com";
-  const now = new Date("2026-12-25");
+  const baseUrl = CONTACT_CONFIG.domain;
+  const now = new Date("2026-12-26");
 
   const staticRoutes = [
     "",
     "/work",
     "/services",
+    "/cart",
+    "/quote",
     "/capabilities",
     "/about",
     "/insights",
     "/contact",
-    "/privacy",
+    "/privacy-policy",
     "/terms",
+    "/refund-policy",
+    "/cookie-policy",
   ].map((path) => ({
     url: `${baseUrl}${path}`,
     lastModified: now,
-    changeFrequency: (path === "" || path === "/services"
+    changeFrequency: (path === "" || path === "/services" || path === "/work"
       ? "weekly"
       : "monthly") as "weekly" | "monthly",
     priority: path === "" ? 1 : path === "/services" ? 0.9 : 0.8,

@@ -10,6 +10,9 @@ export const metadata: Metadata = {
   title: "Capabilities",
   description:
     "Performance media buying, Next.js web engineering, Shopify e-commerce systems, brand identity & UI/UX design, and automated retention flows under one roof.",
+  alternates: {
+    canonical: "/capabilities",
+  },
 };
 
 export default function CapabilitiesPage() {
