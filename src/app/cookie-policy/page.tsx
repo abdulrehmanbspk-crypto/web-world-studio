@@ -12,14 +12,14 @@ export const metadata: Metadata = {
 
 export default function CookiePolicyPage() {
   return (
-    <div className="bg-black min-h-screen pt-32 sm:pt-40 pb-24">
-      <article className="mx-auto max-w-3xl px-5 sm:px-8 space-y-8 text-[#D1D1D6] leading-relaxed">
+    <div className="bg-[#0A0908] min-h-screen pt-32 sm:pt-40 pb-24">
+      <article className="mx-auto max-w-3xl px-5 sm:px-8 space-y-8 text-[#EAE8E4] leading-relaxed">
         <div className="space-y-3 pb-8 hairline-b">
-          <p className="micro-label text-[#60A5FA]">Agency Policies</p>
+          <p className="micro-label text-[#EAE8E4]">Agency Policies</p>
           <h1 className="font-display font-bold text-4xl sm:text-5xl text-white tracking-tight">
             Cookie Policy
           </h1>
-          <p className="text-xs font-mono text-[#8E8E93]">
+          <p className="text-xs font-mono text-[#9E988F]">
             Effective date: December 2026 • {CONTACT_CONFIG.domain}
           </p>
         </div>
@@ -67,14 +67,14 @@ export default function CookiePolicyPage() {
             Contact {CONTACT_CONFIG.brandName} at{" "}
             <a
               href={`mailto:${CONTACT_CONFIG.email}`}
-              className="text-[#60A5FA] underline underline-offset-4"
+              className="text-[#EAE8E4] underline underline-offset-4"
             >
               {CONTACT_CONFIG.email}
             </a>{" "}
             or{" "}
             <a
               href={`tel:${CONTACT_CONFIG.phoneRaw}`}
-              className="text-[#60A5FA] underline underline-offset-4"
+              className="text-[#EAE8E4] underline underline-offset-4"
             >
               {CONTACT_CONFIG.phoneDisplay}
             </a>

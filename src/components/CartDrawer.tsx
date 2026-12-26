@@ -63,7 +63,7 @@ export function CartDrawer() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
             onClick={closeDrawer}
-            className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm"
+            className="fixed inset-0 z-50 bg-[#0A0908]/80 backdrop-blur-sm"
             aria-hidden="true"
           />
 
@@ -75,17 +75,17 @@ export function CartDrawer() {
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed top-0 right-0 bottom-0 z-50 w-full max-w-md bg-[#0B0B0D] border-l border-white/10 flex flex-col"
+            className="fixed top-0 right-0 bottom-0 z-50 w-full max-w-md bg-[#141311] border-l border-white/10 flex flex-col"
           >
             {/* Header */}
             <div className="px-6 py-5 hairline-b flex items-center justify-between gap-4">
               <div className="flex items-center gap-3">
-                <ShoppingCart className="w-4 h-4 text-[#3B82F6]" />
+                <ShoppingCart className="w-4 h-4 text-[#EAE8E4]" />
                 <div>
                   <h2 className="font-display font-semibold text-base text-white">
                     Your Cart
                   </h2>
-                  <p className="text-xs text-[#8E8E93]">
+                  <p className="text-xs text-[#9E988F]">
                     {totals.totalItems}{" "}
                     {totals.totalItems === 1 ? "item" : "items"} selected
                   </p>
@@ -102,11 +102,11 @@ export function CartDrawer() {
             </div>
 
             {/* Currency switcher */}
-            <div className="px-6 py-3 hairline-b flex items-center justify-between bg-black/40">
-              <span className="text-[11px] uppercase tracking-[0.14em] text-[#8E8E93]">
+            <div className="px-6 py-3 hairline-b flex items-center justify-between bg-[#0A0908]/60">
+              <span className="text-[11px] uppercase tracking-[0.14em] text-[#9E988F]">
                 Display currency
               </span>
-              <div className="inline-flex rounded-full border border-white/10 bg-[#111114] p-0.5">
+              <div className="inline-flex rounded-full border border-white/10 bg-[#191715] p-0.5">
                 {currencyOptions.map((opt) => (
                   <button
                     key={opt.value}
@@ -115,7 +115,7 @@ export function CartDrawer() {
                     className={`px-2.5 py-1 rounded-full text-[11px] font-medium transition-colors cursor-pointer ${
                       currency === opt.value
                         ? "bg-white text-black"
-                        : "text-[#8E8E93] hover:text-white"
+                        : "text-[#9E988F] hover:text-white"
                     }`}
                   >
                     {opt.label}
@@ -128,20 +128,20 @@ export function CartDrawer() {
             <div className="flex-1 overflow-y-auto px-6 py-5 space-y-3">
               {items.length === 0 ? (
                 <div className="h-full min-h-[260px] flex flex-col items-center justify-center text-center px-4">
-                  <div className="w-12 h-12 rounded-full border border-white/10 bg-[#111114] flex items-center justify-center mb-4">
-                    <ShoppingCart className="w-5 h-5 text-[#8E8E93]" />
+                  <div className="w-12 h-12 rounded-full border border-white/10 bg-[#191715] flex items-center justify-center mb-4">
+                    <ShoppingCart className="w-5 h-5 text-[#9E988F]" />
                   </div>
                   <p className="text-sm font-medium text-white mb-1.5">
                     Your cart is empty
                   </p>
-                  <p className="text-xs text-[#8E8E93] max-w-[260px] mb-6">
+                  <p className="text-xs text-[#9E988F] max-w-[260px] mb-6">
                     Add Launch price products or services from our catalog to
                     place an order on /cart.
                   </p>
                   <Link
                     href="/services"
                     onClick={closeDrawer}
-                    className="inline-flex items-center gap-2 rounded-full bg-white text-black hover:bg-[#3B82F6] hover:text-white px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.1em] transition-colors"
+                    className="inline-flex items-center gap-2 rounded-full bg-[#EAE8E4] text-[#191715] hover:bg-white hover:text-[#191715] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.1em] transition-colors"
                   >
                     <span>Browse Services</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -154,24 +154,24 @@ export function CartDrawer() {
                   return (
                     <div
                       key={svc.id}
-                      className="rounded-xl border border-white/10 bg-[#111114] p-4 flex flex-col gap-3"
+                      className="rounded-xl border border-white/10 bg-[#191715] p-4 flex flex-col gap-3"
                     >
                       <div className="flex items-start justify-between gap-3">
                         <div className="min-w-0">
-                          <span className="text-[10px] font-medium uppercase tracking-[0.14em] text-[#60A5FA]">
+                          <span className="text-[10px] font-medium uppercase tracking-[0.14em] text-[#EAE8E4]">
                             {svc.priceLabel}
                           </span>
                           <h3 className="text-sm font-medium text-white mt-0.5">
                             {svc.name}
                           </h3>
-                          <p className="text-xs text-[#D1D1D6] font-mono mt-1">
+                          <p className="text-xs text-[#EAE8E4] font-mono mt-1">
                             {formatServicePrice(svc, currency)}
                           </p>
                         </div>
                         <button
                           type="button"
                           onClick={() => removeItem(svc.id)}
-                          className="p-1.5 text-[#8E8E93] hover:text-red-400 transition-colors cursor-pointer shrink-0"
+                          className="p-1.5 text-[#9E988F] hover:text-red-400 transition-colors cursor-pointer shrink-0"
                           aria-label={`Remove ${svc.name}`}
                         >
                           <Trash2 className="w-3.5 h-3.5" />
@@ -179,10 +179,10 @@ export function CartDrawer() {
                       </div>
 
                       <div className="flex items-center justify-between pt-2 hairline-t">
-                        <span className="text-[11px] text-[#8E8E93]">
+                        <span className="text-[11px] text-[#9E988F]">
                           Est. {svc.turnaround}
                         </span>
-                        <div className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-black/60 px-1 py-0.5">
+                        <div className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-[#0A0908]/75 px-1 py-0.5">
                           <button
                             type="button"
                             onClick={() => decrementItem(svc.id)}
@@ -212,11 +212,11 @@ export function CartDrawer() {
 
             {/* Footer totals & /cart CTA */}
             {items.length > 0 && (
-              <div className="px-6 py-5 hairline-t bg-black space-y-4">
+              <div className="px-6 py-5 hairline-t bg-[#0A0908] space-y-4">
                 <div className="space-y-2 text-xs">
                   {(totals.oneTimePkr > 0 || totals.oneTimeUsd > 0) && (
                     <div className="flex items-baseline justify-between gap-2">
-                      <span className="text-[#8E8E93]">
+                      <span className="text-[#9E988F]">
                         One-time Launch total
                       </span>
                       <span className="font-mono font-medium text-white text-right">
@@ -231,8 +231,8 @@ export function CartDrawer() {
 
                   {(totals.monthlyPkr > 0 || totals.monthlyUsd > 0) && (
                     <div className="flex items-baseline justify-between gap-2">
-                      <span className="text-[#8E8E93]">Monthly recurring</span>
-                      <span className="font-mono text-[#D1D1D6] text-right">
+                      <span className="text-[#9E988F]">Monthly recurring</span>
+                      <span className="font-mono text-[#EAE8E4] text-right">
                         {currency === "USD"
                           ? `USD ${formatNumber(totals.monthlyUsd)} / mo`
                           : currency === "PKR"
@@ -244,14 +244,14 @@ export function CartDrawer() {
 
                   {totals.customQuoteCount > 0 && (
                     <div className="flex items-baseline justify-between gap-2">
-                      <span className="text-[#8E8E93]">Custom quote items</span>
-                      <span className="text-[#60A5FA] font-medium">
+                      <span className="text-[#9E988F]">Custom quote items</span>
+                      <span className="text-[#EAE8E4] font-medium">
                         {totals.customQuoteCount} scoped on review
                       </span>
                     </div>
                   )}
 
-                  <p className="text-[11px] text-[#8E8E93] pt-1">
+                  <p className="text-[11px] text-[#9E988F] pt-1">
                     Standard terms: 50% advance / 50% on delivery. Supports
                     JazzCash, JS Bank, Zindigi, IBAN, Wise &amp; Payoneer.
                   </p>
@@ -261,7 +261,7 @@ export function CartDrawer() {
                   <Link
                     href="/cart"
                     onClick={closeDrawer}
-                    className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-white text-black hover:bg-[#3B82F6] hover:text-white px-5 py-3 text-xs font-semibold uppercase tracking-[0.12em] transition-colors"
+                    className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#EAE8E4] text-[#191715] hover:bg-white hover:text-[#191715] px-5 py-3 text-xs font-semibold uppercase tracking-[0.12em] transition-colors"
                   >
                     <span>Proceed to Cart &amp; Order</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -270,14 +270,14 @@ export function CartDrawer() {
                     <Link
                       href="/services"
                       onClick={closeDrawer}
-                      className="text-xs text-[#8E8E93] hover:text-white transition-colors"
+                      className="text-xs text-[#9E988F] hover:text-white transition-colors"
                     >
                       + Add more items
                     </Link>
                     <button
                       type="button"
                       onClick={clearCart}
-                      className="text-xs text-[#8E8E93] hover:text-red-400 transition-colors cursor-pointer"
+                      className="text-xs text-[#9E988F] hover:text-red-400 transition-colors cursor-pointer"
                     >
                       Clear cart
                     </button>

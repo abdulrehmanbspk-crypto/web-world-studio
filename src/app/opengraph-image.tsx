@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Web World Studio — Engineering Digital Success";
+export const alt = "Web World Studio — Digital Engineering & Performance Media";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -11,16 +11,14 @@ export default function OpenGraphImage() {
         style={{
           width: "100%",
           height: "100%",
-          backgroundColor: "#000000",
-          backgroundImage:
-            "radial-gradient(circle at 82% 20%, rgba(59,130,246,0.28), transparent 45%)",
+          backgroundColor: "#0A0908",
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "72px 84px",
           color: "#FFFFFF",
           fontFamily: "sans-serif",
-          border: "1px solid rgba(255,255,255,0.12)",
+          border: "1px solid rgba(234,232,228,0.16)",
         }}
       >
         <div
@@ -32,18 +30,18 @@ export default function OpenGraphImage() {
         >
           <div
             style={{
-              fontSize: 24,
+              fontSize: 22,
               fontWeight: 800,
               letterSpacing: "0.18em",
-              color: "#FFFFFF",
+              color: "#EAE8E4",
             }}
           >
             WWS / WEB WORLD STUDIO
           </div>
           <div
             style={{
-              fontSize: 18,
-              color: "#60A5FA",
+              fontSize: 16,
+              color: "#9E988F",
               letterSpacing: "0.16em",
             }}
           >
@@ -54,24 +52,26 @@ export default function OpenGraphImage() {
         <div style={{ display: "flex", flexDirection: "column", gap: 22 }}>
           <div
             style={{
-              fontSize: 78,
-              fontWeight: 800,
+              fontSize: 74,
+              fontWeight: 700,
               lineHeight: 0.96,
-              letterSpacing: "-0.04em",
+              letterSpacing: "-0.035em",
+              color: "#FFFFFF",
             }}
           >
-            ENGINEERING DIGITAL SUCCESS.
+            Transforming brands for the digital economy.
           </div>
           <div
             style={{
-              fontSize: 26,
-              color: "#D1D1D6",
+              fontSize: 25,
+              color: "#EAE8E4",
               maxWidth: 920,
               lineHeight: 1.35,
+              opacity: 0.85,
             }}
           >
             Web Engineering • Shopify &amp; E-Commerce • Performance Media
-            Buying • Brand &amp; AI Systems
+            Buying • Brand &amp; Operations
           </div>
         </div>
 
@@ -79,13 +79,13 @@ export default function OpenGraphImage() {
           style={{
             display: "flex",
             justifyContent: "space-between",
-            borderTop: "1px solid rgba(255,255,255,0.16)",
+            borderTop: "1px solid rgba(234,232,228,0.18)",
             paddingTop: 28,
             fontSize: 18,
-            color: "#8E8E93",
+            color: "#9E988F",
           }}
         >
-          <div>Pakistan • Middle East • UK • USA • Global</div>
+          <div>Wah Cantt, Pakistan • Middle East • UK • USA • Global</div>
           <div>wws.webworldstudio@gmail.com</div>
         </div>
       </div>
@@ -93,4 +93,3 @@ export default function OpenGraphImage() {
     size
   );
 }
-

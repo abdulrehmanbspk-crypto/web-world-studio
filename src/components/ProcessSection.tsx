@@ -5,61 +5,58 @@ import { PROCESS_STEPS } from "@/data/studio";
 
 export function ProcessSection() {
   return (
-    <section className="bg-black hairline-t py-24 sm:py-32">
+    <section className="light-dark-band bg-[#EAE8E4] text-[#191715] py-24 sm:py-32">
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 space-y-14">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
           <div className="lg:col-span-7 space-y-3">
-            <p className="micro-label">Process</p>
+            <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#68655F]">
+              How We Work
+            </p>
             <h2
-              className="font-display font-bold tracking-[-0.03em] text-white leading-[1.03]"
+              className="font-display font-bold tracking-[-0.03em] text-[#191715] leading-[1.03]"
               style={{ fontSize: "clamp(2rem, 4.5vw, 3.8rem)" }}
             >
-              Built to ship fast
-              <br />
-              without cutting corners.
+              Structured sprints from brief to live launch.
             </h2>
           </div>
-          <p className="lg:col-span-5 text-sm sm:text-base text-[#8E8E93] leading-relaxed">
-            Clear milestones, async updates, and exact asset checklists keep
-            every launch moving from brief to revenue-ready deployment.
+          <p className="lg:col-span-5 text-sm sm:text-base text-[#4A4742] leading-relaxed">
+            Clear milestones, transparent deliverables, and direct coordination
+            keep every project moving cleanly without agency guesswork.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+        {/* Clean hairline editorial columns instead of boxed SaaS cards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-6 pt-8 hairline-dark-t">
           {PROCESS_STEPS.map((step, idx) => (
             <motion.div
               key={step.index}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
+              viewport={{ once: true, amount: 0.2 }}
               transition={{
                 duration: 0.5,
-                delay: idx * 0.08,
+                delay: idx * 0.06,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="rounded-2xl border border-white/10 bg-[#0B0B0D] p-6 sm:p-7 flex flex-col justify-between gap-8 hover:border-white/25 transition-colors"
+              className="flex flex-col justify-between gap-6 pb-6 lg:pb-0 lg:pr-4 border-b lg:border-b-0 border-[#191715]/15"
             >
-              <div className="space-y-4">
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs tracking-[0.14em] text-[#60A5FA]">
-                    {step.index}
-                  </span>
-                  <span className="rounded-full border border-white/10 bg-[#111114] px-2.5 py-1 text-[10px] font-mono uppercase tracking-[0.1em] text-[#8E8E93]">
-                    {step.duration}
-                  </span>
+              <div className="space-y-3.5">
+                <div className="flex items-center justify-between text-xs font-mono text-[#68655F]">
+                  <span>{step.index}</span>
+                  <span>{step.duration}</span>
                 </div>
-                <h3 className="font-display font-bold text-xl text-white">
+                <h3 className="font-display font-bold text-2xl text-[#191715] tracking-tight">
                   {step.title}
                 </h3>
-                <p className="text-sm text-[#8E8E93] leading-relaxed">
+                <p className="text-sm text-[#4A4742] leading-relaxed">
                   {step.summary}
                 </p>
               </div>
 
-              <ul className="space-y-2 pt-5 hairline-t text-xs text-[#D1D1D6]">
+              <ul className="space-y-2 pt-4 hairline-dark-t text-xs text-[#191715]/85">
                 {step.deliverables.map((d) => (
                   <li key={d} className="flex items-start gap-2">
-                    <span className="w-1 h-1 rounded-full bg-[#3B82F6] mt-1.5 shrink-0" />
+                    <span className="w-1 h-1 rounded-full bg-[#191715] mt-1.5 shrink-0" />
                     <span>{d}</span>
                   </li>
                 ))}

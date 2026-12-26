@@ -109,13 +109,13 @@ export function ContactFormClient() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-2xl border border-white/10 bg-[#0B0B0D] p-6 sm:p-8 lg:p-10 space-y-6"
+      className="rounded-lg border border-white/10 bg-[#141311] p-6 sm:p-8 lg:p-10 space-y-6"
     >
       {/* Synced Cart / Quote Helper */}
       {hydrated && items.length > 0 ? (
-        <div className="rounded-xl border border-[#3B82F6]/35 bg-[#3B82F6]/10 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="rounded-xl border border-white/25 bg-white/[0.06] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-3 text-xs text-white">
-            <ShoppingCart className="w-4 h-4 text-[#60A5FA] shrink-0" />
+            <ShoppingCart className="w-4 h-4 text-[#EAE8E4] shrink-0" />
             <span>
               <strong>{items.length}</strong> selected{" "}
               {items.length === 1 ? "item" : "items"} from your shopping cart
@@ -124,17 +124,17 @@ export function ContactFormClient() {
           </div>
           <Link
             href="/cart"
-            className="text-xs font-medium text-[#60A5FA] hover:text-white transition-colors shrink-0"
+            className="text-xs font-medium text-[#EAE8E4] hover:text-white transition-colors shrink-0"
           >
             View /cart →
           </Link>
         </div>
       ) : (
-        <div className="rounded-xl border border-white/10 bg-[#111114] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-[#8E8E93]">
+        <div className="rounded-xl border border-white/10 bg-[#191715] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-[#9E988F]">
           <span>Want to select multiple services for a combined quote?</span>
           <Link
             href="/quote"
-            className="text-[#60A5FA] hover:text-white font-medium shrink-0"
+            className="text-[#EAE8E4] hover:text-white font-medium shrink-0"
           >
             Open /quote builder →
           </Link>
@@ -154,7 +154,7 @@ export function ContactFormClient() {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div className="space-y-1.5">
-          <label htmlFor="c-name" className="text-xs font-medium text-[#D1D1D6]">
+          <label htmlFor="c-name" className="text-xs font-medium text-[#EAE8E4]">
             Full name *
           </label>
           <input
@@ -164,11 +164,11 @@ export function ContactFormClient() {
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Your name"
-            className="w-full rounded-xl border border-white/15 bg-black/70 px-4 py-3 text-sm text-white placeholder:text-[#8E8E93] focus:outline-none focus:border-[#3B82F6]"
+            className="w-full rounded-xl border border-white/15 bg-[#0A0908]/80 px-4 py-3 text-sm text-white placeholder:text-[#9E988F] focus:outline-none focus:border-white"
           />
         </div>
         <div className="space-y-1.5">
-          <label htmlFor="c-email" className="text-xs font-medium text-[#D1D1D6]">
+          <label htmlFor="c-email" className="text-xs font-medium text-[#EAE8E4]">
             Work email *
           </label>
           <input
@@ -178,14 +178,14 @@ export function ContactFormClient() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="you@company.com"
-            className="w-full rounded-xl border border-white/15 bg-black/70 px-4 py-3 text-sm text-white placeholder:text-[#8E8E93] focus:outline-none focus:border-[#3B82F6]"
+            className="w-full rounded-xl border border-white/15 bg-[#0A0908]/80 px-4 py-3 text-sm text-white placeholder:text-[#9E988F] focus:outline-none focus:border-white"
           />
         </div>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div className="space-y-1.5">
-          <label htmlFor="c-phone" className="text-xs font-medium text-[#D1D1D6]">
+          <label htmlFor="c-phone" className="text-xs font-medium text-[#EAE8E4]">
             Phone / WhatsApp
           </label>
           <input
@@ -194,13 +194,13 @@ export function ContactFormClient() {
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
             placeholder="+92 / +971 / +44..."
-            className="w-full rounded-xl border border-white/15 bg-black/70 px-4 py-3 text-sm text-white placeholder:text-[#8E8E93] focus:outline-none focus:border-[#3B82F6]"
+            className="w-full rounded-xl border border-white/15 bg-[#0A0908]/80 px-4 py-3 text-sm text-white placeholder:text-[#9E988F] focus:outline-none focus:border-white"
           />
         </div>
         <div className="space-y-1.5">
           <label
             htmlFor="c-company"
-            className="text-xs font-medium text-[#D1D1D6]"
+            className="text-xs font-medium text-[#EAE8E4]"
           >
             Brand / Company
           </label>
@@ -210,21 +210,21 @@ export function ContactFormClient() {
             value={company}
             onChange={(e) => setCompany(e.target.value)}
             placeholder="Company name or website"
-            className="w-full rounded-xl border border-white/15 bg-black/70 px-4 py-3 text-sm text-white placeholder:text-[#8E8E93] focus:outline-none focus:border-[#3B82F6]"
+            className="w-full rounded-xl border border-white/15 bg-[#0A0908]/80 px-4 py-3 text-sm text-white placeholder:text-[#9E988F] focus:outline-none focus:border-white"
           />
         </div>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div className="space-y-1.5">
-          <label htmlFor="c-market" className="text-xs font-medium text-[#D1D1D6]">
+          <label htmlFor="c-market" className="text-xs font-medium text-[#EAE8E4]">
             Primary market
           </label>
           <select
             id="c-market"
             value={market}
             onChange={(e) => setMarket(e.target.value)}
-            className="w-full rounded-xl border border-white/15 bg-black px-4 py-3 text-sm text-white focus:outline-none focus:border-[#3B82F6]"
+            className="w-full rounded-xl border border-white/15 bg-[#0A0908] px-4 py-3 text-sm text-white focus:outline-none focus:border-white"
           >
             <option value="Pakistan">Pakistan</option>
             <option value="UAE / KSA / Oman">UAE / KSA / Oman</option>
@@ -236,14 +236,14 @@ export function ContactFormClient() {
           </select>
         </div>
         <div className="space-y-1.5">
-          <label htmlFor="c-budget" className="text-xs font-medium text-[#D1D1D6]">
+          <label htmlFor="c-budget" className="text-xs font-medium text-[#EAE8E4]">
             Budget range
           </label>
           <select
             id="c-budget"
             value={budget}
             onChange={(e) => setBudget(e.target.value)}
-            className="w-full rounded-xl border border-white/15 bg-black px-4 py-3 text-sm text-white focus:outline-none focus:border-[#3B82F6]"
+            className="w-full rounded-xl border border-white/15 bg-[#0A0908] px-4 py-3 text-sm text-white focus:outline-none focus:border-white"
           >
             <option value="Launch Prices (PKR / USD)">
               Launch Prices (PKR / USD)
@@ -257,7 +257,7 @@ export function ContactFormClient() {
       </div>
 
       <div className="space-y-1.5">
-        <label htmlFor="c-notes" className="text-xs font-medium text-[#D1D1D6]">
+        <label htmlFor="c-notes" className="text-xs font-medium text-[#EAE8E4]">
           Project brief &amp; questions *
         </label>
         <textarea
@@ -267,14 +267,14 @@ export function ContactFormClient() {
           value={notes}
           onChange={(e) => setNotes(e.target.value)}
           placeholder="Tell us what you are building, launching, or scaling — plus any target deadlines or URLs..."
-          className="w-full rounded-xl border border-white/15 bg-black/70 px-4 py-3 text-sm text-white placeholder:text-[#8E8E93] focus:outline-none focus:border-[#3B82F6] resize-y"
+          className="w-full rounded-xl border border-white/15 bg-[#0A0908]/80 px-4 py-3 text-sm text-white placeholder:text-[#9E988F] focus:outline-none focus:border-white resize-y"
         />
       </div>
 
       <button
         type="submit"
         disabled={status === "submitting"}
-        className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-white text-black hover:bg-[#3B82F6] hover:text-white px-6 py-4 text-sm font-bold uppercase tracking-[0.1em] transition-colors disabled:opacity-60 cursor-pointer"
+        className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#EAE8E4] text-[#191715] hover:bg-white hover:text-[#191715] px-6 py-4 text-sm font-bold uppercase tracking-[0.1em] transition-colors disabled:opacity-60 cursor-pointer"
       >
         {status === "submitting" ? (
           <>
@@ -305,7 +305,7 @@ export function ContactFormClient() {
         <button
           type="button"
           onClick={handleCopy}
-          className="inline-flex items-center justify-center gap-1.5 rounded-full border border-white/15 bg-black/50 hover:border-white/35 px-3 py-2.5 text-xs font-medium text-white cursor-pointer"
+          className="inline-flex items-center justify-center gap-1.5 rounded-full border border-white/15 bg-[#0A0908]/70 hover:border-white/35 px-3 py-2.5 text-xs font-medium text-white cursor-pointer"
         >
           {copied ? (
             <>
@@ -321,9 +321,9 @@ export function ContactFormClient() {
         </button>
         <a
           href={mailtoHref}
-          className="inline-flex items-center justify-center gap-1.5 rounded-full border border-white/15 bg-black/50 hover:border-[#3B82F6] px-3 py-2.5 text-xs font-medium text-white"
+          className="inline-flex items-center justify-center gap-1.5 rounded-full border border-white/15 bg-[#0A0908]/70 hover:border-white px-3 py-2.5 text-xs font-medium text-white"
         >
-          <Mail className="w-3.5 h-3.5 text-[#60A5FA]" />
+          <Mail className="w-3.5 h-3.5 text-[#EAE8E4]" />
           <span>Send via Email</span>
         </a>
       </div>

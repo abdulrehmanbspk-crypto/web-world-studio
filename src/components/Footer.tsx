@@ -46,7 +46,7 @@ export function Footer() {
   }
 
   return (
-    <footer className="bg-black hairline-t text-[#D1D1D6]">
+    <footer className="relative z-10 bg-[#0A0908] hairline-t text-[#EAE8E4]">
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 py-16 lg:py-24">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-8">
           {/* Brand & Real Contact Column */}
@@ -60,7 +60,7 @@ export function Footer() {
                 {BRAND.name}
               </span>
             </Link>
-            <p className="text-sm text-[#8E8E93] leading-relaxed max-w-sm">
+            <p className="text-sm text-[#9E988F] leading-relaxed max-w-sm">
               Digital services studio uniting custom web engineering, Shopify
               commerce systems, branding, and performance media buying across
               Pakistan, Middle East, and global markets.
@@ -69,7 +69,7 @@ export function Footer() {
               <p>
                 <a
                   href={`mailto:${CONTACT_CONFIG.email}`}
-                  className="font-medium text-white hover:text-[#60A5FA] transition-colors"
+                  className="font-medium text-white hover:text-[#EAE8E4] transition-colors"
                 >
                   {CONTACT_CONFIG.email}
                 </a>
@@ -77,15 +77,15 @@ export function Footer() {
               <p>
                 <a
                   href={`tel:${CONTACT_CONFIG.phoneRaw}`}
-                  className="text-xs font-mono text-[#D1D1D6] hover:text-white transition-colors"
+                  className="text-xs font-mono text-[#EAE8E4] hover:text-white transition-colors"
                 >
                   {CONTACT_CONFIG.phoneDisplay}
                 </a>
               </p>
-              <p className="text-xs text-[#8E8E93] leading-relaxed pt-1">
+              <p className="text-xs text-[#9E988F] leading-relaxed pt-1">
                 {CONTACT_CONFIG.address.full}
               </p>
-              <p className="text-[11px] text-[#8E8E93]">
+              <p className="text-[11px] text-[#9E988F]">
                 {CONTACT_CONFIG.hours.remote} • {CONTACT_CONFIG.hours.physical}
               </p>
             </div>
@@ -108,7 +108,7 @@ export function Footer() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="text-[#D1D1D6]/80 hover:text-white transition-colors"
+                    className="text-[#EAE8E4]/80 hover:text-white transition-colors"
                   >
                     {item.label}
                   </Link>
@@ -132,7 +132,7 @@ export function Footer() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="text-[#D1D1D6]/80 hover:text-white transition-colors"
+                    className="text-[#EAE8E4]/80 hover:text-white transition-colors"
                   >
                     {item.label}
                   </Link>
@@ -148,7 +148,7 @@ export function Footer() {
               <p className="text-xs sm:text-sm text-white leading-relaxed">
                 {CONTACT_CONFIG.markets.summary}
               </p>
-              <p className="text-[11px] text-[#8E8E93]">
+              <p className="text-[11px] text-[#9E988F]">
                 Accepted Rails: JazzCash • JS Bank • Zindigi • Bank/IBAN • Wise
                 • Payoneer ({CONTACT_CONFIG.payments.milestonePolicy})
               </p>
@@ -157,7 +157,7 @@ export function Footer() {
             <div className="space-y-3">
               <p className="micro-label">Studio Dispatch</p>
               <form onSubmit={handleSubscribe} className="space-y-2.5">
-                <div className="flex items-center rounded-full border border-white/15 bg-[#0B0B0D] focus-within:border-[#3B82F6] transition-colors p-1 pl-4">
+                <div className="flex items-center rounded-full border border-white/15 bg-[#141311] focus-within:border-white transition-colors p-1 pl-4">
                   <label htmlFor="footer-email" className="sr-only">
                     Email address
                   </label>
@@ -168,12 +168,12 @@ export function Footer() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@brand.com"
-                    className="w-full bg-transparent text-sm text-white placeholder:text-[#8E8E93] focus:outline-none py-1.5"
+                    className="w-full bg-transparent text-sm text-white placeholder:text-[#9E988F] focus:outline-none py-1.5"
                   />
                   <button
                     type="submit"
                     disabled={status === "submitting"}
-                    className="shrink-0 inline-flex items-center justify-center w-9 h-9 rounded-full bg-white text-black hover:bg-[#3B82F6] hover:text-white transition-colors disabled:opacity-60 cursor-pointer"
+                    className="shrink-0 inline-flex items-center justify-center w-9 h-9 rounded-full bg-[#EAE8E4] text-[#191715] hover:bg-white hover:text-[#191715] transition-colors disabled:opacity-60 cursor-pointer"
                     aria-label="Subscribe"
                   >
                     {status === "submitting" ? (
@@ -198,7 +198,7 @@ export function Footer() {
         </div>
 
         {/* Bottom legal & social bar */}
-        <div className="mt-16 pt-8 hairline-t flex flex-col lg:flex-row lg:items-center justify-between gap-5 text-xs text-[#8E8E93]">
+        <div className="mt-16 pt-8 hairline-t flex flex-col lg:flex-row lg:items-center justify-between gap-5 text-xs text-[#9E988F]">
           <p>{BRAND.copyright}</p>
 
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">

@@ -6,12 +6,14 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowUpRight,
-  FileText,
   Menu,
+  Moon,
   ShoppingCart,
+  Sun,
   X,
 } from "lucide-react";
 import { useCart } from "@/components/CartContext";
+import { useTheme } from "@/components/ThemeContext";
 import { CONTACT_CONFIG } from "@/config/contact";
 import { SERVICE_CATEGORIES } from "@/data/services";
 import { BRAND, GLOBAL_HUBS } from "@/data/studio";
@@ -38,6 +40,7 @@ export function Header() {
     });
   };
   const { totals, hydrated } = useCart();
+  const { theme, toggleTheme, hydrated: themeHydrated } = useTheme();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -61,18 +64,23 @@ export function Header() {
   }, [menuOpen]);
 
   const itemCount = hydrated ? totals.totalItems : 0;
+  const isLight = themeHydrated && theme === "light";
 
   return (
     <>
       <header
         className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
           scrolled || menuOpen
-            ? "bg-black/85 backdrop-blur-md border-b border-white/10"
-            : "bg-gradient-to-b from-black/80 via-black/40 to-transparent border-b border-transparent"
+            ? isLight
+              ? "bg-white/92 backdrop-blur-md border-b border-black/10"
+              : "bg-[#0A0908]/92 backdrop-blur-md border-b border-white/10"
+            : isLight
+              ? "bg-gradient-to-b from-white/85 via-white/40 to-transparent border-b border-transparent"
+              : "bg-gradient-to-b from-black/75 via-black/35 to-transparent border-b border-transparent"
         }`}
       >
         <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12 h-20 flex items-center justify-between gap-3">
-          {/* Wordmark */}
+          {/* Clean Studio Wordmark */}
           <Link
             href="/"
             className="flex items-center gap-3 group shrink-0"
@@ -81,8 +89,8 @@ export function Header() {
             <span className="font-display font-extrabold tracking-tight text-white text-lg">
               {BRAND.shortMark}
             </span>
-            <span className="h-4 w-px bg-white/25 hidden sm:inline-block" />
-            <span className="hidden sm:inline-block text-[11px] font-medium uppercase tracking-[0.2em] text-white/80 group-hover:text-white transition-colors">
+            <span className="h-3.5 w-px bg-white/25 hidden sm:inline-block" />
+            <span className="hidden sm:inline-block text-[11px] font-medium uppercase tracking-[0.2em] text-[#EAE8E4]/80 group-hover:text-white transition-colors">
               Web World Studio
             </span>
           </Link>
@@ -100,15 +108,17 @@ export function Header() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`text-[13px] tracking-[0.04em] transition-colors relative py-1 ${
-                    active ? "text-white" : "text-[#D1D1D6]/80 hover:text-white"
+                  className={`text-[13px] tracking-[0.02em] transition-colors relative py-1 ${
+                    active
+                      ? "text-white font-medium"
+                      : "text-[#EAE8E4]/70 hover:text-white"
                   }`}
                 >
                   {link.label}
                   {active && (
                     <motion.span
                       layoutId="nav-active-dot"
-                      className="absolute -bottom-0.5 left-0 right-0 h-px bg-[#3B82F6]"
+                      className="absolute -bottom-0.5 left-0 right-0 h-px bg-[#EAE8E4]"
                     />
                   )}
                 </Link>
@@ -116,47 +126,62 @@ export function Header() {
             })}
           </nav>
 
-          {/* Right controls: Get a Quote (/quote), Shopping Cart (/cart), Menu */}
-          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+          {/* Right Controls: Theme Toggle (Dark/White), Get a Quote (/quote), Cart (/cart), Menu */}
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={
+                isLight ? "Switch to dark theme" : "Switch to white theme"
+              }
+              title={isLight ? "Switch to dark theme" : "Switch to white theme"}
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/20 px-3 py-2 text-[11px] font-medium uppercase tracking-[0.12em] text-[#EAE8E4] hover:border-white hover:text-white transition-colors cursor-pointer"
+            >
+              {isLight ? (
+                <>
+                  <Moon className="w-3.5 h-3.5" />
+                  <span className="hidden md:inline">Dark</span>
+                </>
+              ) : (
+                <>
+                  <Sun className="w-3.5 h-3.5" />
+                  <span className="hidden md:inline">White</span>
+                </>
+              )}
+            </button>
+
             <Link
               href="/quote"
-              className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors ${
+              className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-[11px] font-medium uppercase tracking-[0.12em] transition-colors ${
                 pathname === "/quote"
-                  ? "border-[#3B82F6] bg-[#3B82F6]/15 text-white"
-                  : "border-white/20 bg-black/50 text-white hover:border-[#3B82F6] hover:bg-white/10"
+                  ? "border-white bg-[#EAE8E4] text-[#191715]"
+                  : "border-white/20 text-[#EAE8E4] hover:border-white hover:text-white"
               }`}
             >
-              <FileText className="w-3.5 h-3.5 text-[#60A5FA]" />
               <span className="hidden md:inline">Get a Quote</span>
               <span className="md:hidden">Quote</span>
             </Link>
 
             <Link
               href="/cart"
-              className={`relative inline-flex items-center gap-2 rounded-full border px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors ${
+              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-2 text-[11px] font-medium uppercase tracking-[0.12em] transition-colors ${
                 pathname === "/cart"
-                  ? "border-[#3B82F6] bg-[#3B82F6]/15 text-white"
-                  : "border-white/15 bg-white/5 hover:bg-white/10 hover:border-white/30 text-white"
+                  ? "border-white bg-[#EAE8E4] text-[#191715]"
+                  : "border-white/20 text-[#EAE8E4] hover:border-white hover:text-white"
               }`}
               aria-label={`Shopping cart (${itemCount} items)`}
             >
               <ShoppingCart className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">Cart</span>
-              <span
-                className={`inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full text-[11px] font-mono font-medium transition-colors ${
-                  itemCount > 0
-                    ? "bg-[#3B82F6] text-white"
-                    : "bg-white/10 text-white/75"
-                }`}
-              >
-                {itemCount}
+              <span className="font-mono text-[11px] opacity-80">
+                ({itemCount})
               </span>
             </Link>
 
             <button
               type="button"
               onClick={() => setMenuOpen((v) => !v)}
-              className="inline-flex items-center gap-2 rounded-full bg-white text-black hover:bg-[#3B82F6] hover:text-white px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#EAE8E4] text-[#191715] hover:bg-white px-3.5 sm:px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors cursor-pointer"
               aria-expanded={menuOpen}
               aria-controls="wws-mega-menu"
               aria-label={menuOpen ? "Close menu" : "Open full-screen menu"}
@@ -172,7 +197,7 @@ export function Header() {
         </div>
       </header>
 
-      {/* Full-Screen Monks-Style Mega Menu */}
+      {/* Full-Screen Monks-Style Editorial Mega Menu */}
       <AnimatePresence>
         {menuOpen && (
           <motion.div
@@ -180,15 +205,15 @@ export function Header() {
             role="dialog"
             aria-modal="true"
             aria-label="Site navigation"
-            initial={{ opacity: 0, y: -16 }}
+            initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -16 }}
-            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-0 z-40 bg-black pt-24 pb-10 overflow-y-auto"
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            className="fixed inset-0 z-40 bg-[#0A0908] pt-24 pb-10 overflow-y-auto"
           >
             <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 min-h-[calc(100vh-8.5rem)] flex flex-col justify-between gap-12">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8">
-                {/* Oversized Primary Links */}
+                {/* Oversized Links */}
                 <div className="lg:col-span-7 flex flex-col">
                   <p className="micro-label mb-5">Navigation</p>
                   <nav aria-label="Mega menu primary" className="flex flex-col">
@@ -200,11 +225,11 @@ export function Header() {
                     ].map((item, idx) => (
                       <motion.div
                         key={item.href}
-                        initial={{ opacity: 0, y: 20 }}
+                        initial={{ opacity: 0, y: 16 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{
-                          delay: 0.03 * idx,
-                          duration: 0.38,
+                          delay: 0.025 * idx,
+                          duration: 0.35,
                           ease: [0.22, 1, 0.36, 1],
                         }}
                         className="hairline-b"
@@ -214,27 +239,27 @@ export function Header() {
                           onClick={() => setMenuOpen(false)}
                           className="group flex items-center justify-between py-3.5 sm:py-4"
                         >
-                          <span className="font-display font-bold tracking-tight text-3xl sm:text-5xl xl:text-6xl text-white group-hover:text-[#3B82F6] transition-colors">
+                          <span className="font-display font-semibold tracking-tight text-3xl sm:text-5xl text-[#EAE8E4] group-hover:text-white group-hover:translate-x-2 transition-all">
                             {item.label}
                           </span>
-                          <ArrowUpRight className="w-6 h-6 sm:w-8 sm:h-8 text-white/30 group-hover:text-[#3B82F6] group-hover:translate-x-1 group-hover:-translate-y-1 transition-all" />
+                          <ArrowUpRight className="w-6 h-6 text-white/30 group-hover:text-white transition-colors" />
                         </Link>
                       </motion.div>
                     ))}
                   </nav>
                 </div>
 
-                {/* Quick Services & Global Hubs */}
-                <div className="lg:col-span-5 lg:pl-12 lg:border-l border-white/10 flex flex-col justify-between gap-10">
+                {/* Quick Services & Studio Locations */}
+                <div className="lg:col-span-5 lg:pl-12 lg:hairline-l flex flex-col justify-between gap-10">
                   <div>
                     <div className="flex items-center justify-between mb-5">
-                      <p className="micro-label">Launch Price Catalog</p>
+                      <p className="micro-label">Service Disciplines</p>
                       <Link
                         href="/quote"
                         onClick={() => setMenuOpen(false)}
-                        className="text-xs font-medium text-[#60A5FA] hover:text-white transition-colors"
+                        className="text-xs font-medium text-[#EAE8E4] underline underline-offset-4 hover:text-white"
                       >
-                        Custom Quote →
+                        Request Quote →
                       </Link>
                     </div>
                     <ul className="space-y-3">
@@ -243,15 +268,15 @@ export function Header() {
                           <Link
                             href={`/services?category=${cat.id}`}
                             onClick={() => setMenuOpen(false)}
-                            className="group flex items-baseline justify-between gap-4 py-1.5 text-sm text-[#D1D1D6] hover:text-white transition-colors"
+                            className="group flex items-baseline justify-between gap-4 py-1.5 text-sm text-[#9E988F] hover:text-white transition-colors"
                           >
                             <span className="flex items-baseline gap-3">
-                              <span className="font-mono text-[11px] text-[#8E8E93] group-hover:text-[#3B82F6]">
+                              <span className="font-mono text-[11px] opacity-60">
                                 {cat.index}
                               </span>
                               <span>{cat.title}</span>
                             </span>
-                            <ArrowUpRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 text-[#3B82F6] transition-opacity shrink-0" />
+                            <ArrowUpRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-opacity shrink-0" />
                           </Link>
                         </li>
                       ))}
@@ -266,7 +291,7 @@ export function Header() {
                           <p className="text-sm font-medium text-white">
                             {hub.city}
                           </p>
-                          <p className="text-xs text-[#8E8E93]">{hub.region}</p>
+                          <p className="text-xs text-[#9E988F]">{hub.region}</p>
                         </div>
                       ))}
                     </div>
@@ -274,11 +299,10 @@ export function Header() {
                 </div>
               </div>
 
-              {/* Bottom bar inside menu */}
-              <div className="hairline-t pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-[#8E8E93]">
+              <div className="hairline-t pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-[#9E988F]">
                 <a
                   href={`mailto:${CONTACT_CONFIG.email}`}
-                  className="text-white hover:text-[#60A5FA] transition-colors font-medium"
+                  className="text-white hover:underline underline-offset-4 font-medium"
                 >
                   {CONTACT_CONFIG.email}
                 </a>

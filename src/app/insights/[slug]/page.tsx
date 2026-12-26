@@ -35,20 +35,20 @@ export default async function InsightArticlePage({
   const related = INSIGHTS.filter((a) => a.slug !== article.slug);
 
   return (
-    <div className="bg-black min-h-screen">
+    <div className="bg-[#0A0908] min-h-screen">
       <article className="pt-32 sm:pt-40 pb-20">
         <div className="mx-auto max-w-4xl px-5 sm:px-8 space-y-10">
           <Link
             href="/insights"
-            className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.14em] text-[#8E8E93] hover:text-white transition-colors"
+            className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.14em] text-[#9E988F] hover:text-white transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Back to Insights</span>
           </Link>
 
           <header className="space-y-6">
-            <div className="flex flex-wrap items-center gap-3 text-xs font-mono text-[#8E8E93]">
-              <span className="rounded-full border border-[#3B82F6]/40 bg-[#3B82F6]/10 px-3 py-1 text-[11px] uppercase tracking-[0.12em] text-[#60A5FA]">
+            <div className="flex flex-wrap items-center gap-3 text-xs font-mono text-[#9E988F]">
+              <span className="rounded-full border border-white/25 bg-white/[0.06] px-3 py-1 text-[11px] uppercase tracking-[0.12em] text-[#EAE8E4]">
                 {article.category}
               </span>
               <span>{article.date}</span>
@@ -63,25 +63,25 @@ export default async function InsightArticlePage({
               {article.title}
             </h1>
 
-            <p className="text-lg sm:text-xl text-[#D1D1D6] leading-relaxed">
+            <p className="text-lg sm:text-xl text-[#EAE8E4] leading-relaxed">
               {article.excerpt}
             </p>
 
-            <div className="pt-4 hairline-t flex items-center justify-between text-xs text-[#8E8E93]">
+            <div className="pt-4 hairline-t flex items-center justify-between text-xs text-[#9E988F]">
               <div>
                 <p className="text-white font-medium">{article.author.name}</p>
                 <p>{article.author.role}</p>
               </div>
               <Link
                 href="/services#quote-builder"
-                className="text-[#60A5FA] hover:text-white transition-colors font-medium"
+                className="text-[#EAE8E4] hover:text-white transition-colors font-medium"
               >
                 Need help executing? →
               </Link>
             </div>
           </header>
 
-          <div className="relative aspect-[16/9] rounded-2xl overflow-hidden border border-white/10 bg-[#0B0B0D]">
+          <div className="relative aspect-[16/9] rounded-lg overflow-hidden border border-white/10 bg-[#141311]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={article.media.image}
@@ -99,7 +99,7 @@ export default async function InsightArticlePage({
                 {section.body.map((p, idx) => (
                   <p
                     key={idx}
-                    className="text-base text-[#D1D1D6] leading-[1.75]"
+                    className="text-base text-[#EAE8E4] leading-[1.75]"
                   >
                     {p}
                   </p>
@@ -116,15 +116,15 @@ export default async function InsightArticlePage({
                 <Link
                   key={r.slug}
                   href={`/insights/${r.slug}`}
-                  className="group rounded-2xl border border-white/10 bg-[#0B0B0D] hover:border-white/30 p-6 space-y-3 transition-colors"
+                  className="group rounded-lg border border-white/10 bg-[#141311] hover:border-white/30 p-6 space-y-3 transition-colors"
                 >
-                  <p className="text-[10px] font-mono uppercase tracking-[0.14em] text-[#60A5FA]">
+                  <p className="text-[10px] font-mono uppercase tracking-[0.14em] text-[#EAE8E4]">
                     {r.category} • {r.readTime}
                   </p>
-                  <h3 className="font-display font-bold text-lg text-white group-hover:text-[#60A5FA] transition-colors">
+                  <h3 className="font-display font-bold text-lg text-white group-hover:text-[#EAE8E4] transition-colors">
                     {r.title}
                   </h3>
-                  <span className="inline-flex items-center gap-1.5 text-xs text-[#8E8E93] group-hover:text-white">
+                  <span className="inline-flex items-center gap-1.5 text-xs text-[#9E988F] group-hover:text-white">
                     <span>Read</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </span>

@@ -14,25 +14,23 @@ export function CapabilitiesAccordion() {
   return (
     <section
       id="capabilities"
-      className="bg-[#0B0B0D] hairline-t py-24 sm:py-32"
+      className="bg-[#191715] hairline-t py-24 sm:py-32"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 space-y-14">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="space-y-3">
             <p className="micro-label">Capabilities</p>
             <h2
-              className="font-display font-bold tracking-[-0.03em] text-white leading-[1.02]"
-              style={{ fontSize: "clamp(2.2rem, 5vw, 4.2rem)" }}
+              className="font-display font-bold tracking-[-0.03em] text-white leading-[1.03]"
+              style={{ fontSize: "clamp(2.2rem, 4.8vw, 4rem)" }}
             >
-              Five core pillars.
-              <br />
-              Built to compound.
+              What we do best.
             </h2>
           </div>
 
           <Link
             href="/services"
-            className="group inline-flex items-center gap-2 rounded-full bg-white text-black hover:bg-[#3B82F6] hover:text-white px-6 py-3 text-sm font-semibold transition-colors self-start lg:self-end"
+            className="group inline-flex items-center gap-2 rounded-full bg-[#EAE8E4] text-[#191715] hover:bg-white px-6 py-3 text-sm font-semibold transition-colors self-start lg:self-end"
           >
             <span>Explore Launch Prices</span>
             <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
@@ -60,23 +58,23 @@ export function CapabilitiesAccordion() {
                       <span
                         className={`font-mono text-xs tracking-[0.14em] transition-colors shrink-0 ${
                           isOpen
-                            ? "text-[#3B82F6]"
-                            : "text-[#8E8E93] group-hover:text-white"
+                            ? "text-[#EAE8E4]"
+                            : "text-[#9E988F] group-hover:text-white"
                         }`}
                       >
-                        {pillar.index} /
+                        {pillar.index}
                       </span>
                       <div className="space-y-1.5">
                         <h3
                           className={`font-display font-bold text-xl sm:text-3xl tracking-tight transition-colors ${
                             isOpen
                               ? "text-white"
-                              : "text-white/70 group-hover:text-white"
+                              : "text-white/65 group-hover:text-white"
                           }`}
                         >
                           {pillar.title}
                         </h3>
-                        <p className="text-sm text-[#8E8E93]">
+                        <p className="text-sm text-[#9E988F]">
                           {pillar.summary}
                         </p>
                       </div>
@@ -85,8 +83,8 @@ export function CapabilitiesAccordion() {
                     <span
                       className={`mt-1 shrink-0 w-9 h-9 rounded-full border flex items-center justify-center transition-all duration-300 ${
                         isOpen
-                          ? "border-[#3B82F6] bg-[#3B82F6] text-white rotate-45"
-                          : "border-white/15 text-white/70 group-hover:border-white/40"
+                          ? "border-[#EAE8E4] bg-[#EAE8E4] text-[#191715] rotate-45"
+                          : "border-white/20 text-white/70 group-hover:border-white"
                       }`}
                     >
                       <Plus className="w-4 h-4" />
@@ -100,34 +98,34 @@ export function CapabilitiesAccordion() {
                         initial={{ height: 0, opacity: 0 }}
                         animate={{ height: "auto", opacity: 1 }}
                         exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                        transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
                         className="overflow-hidden"
                       >
-                        <div className="pb-8 pl-10 sm:pl-14 pr-2 space-y-5">
-                          <p className="text-sm sm:text-base text-[#D1D1D6] leading-relaxed max-w-2xl">
+                        <div className="pb-8 pl-9 sm:pl-12 pr-2 space-y-5">
+                          <p className="text-sm sm:text-base text-[#EAE8E4]/85 leading-relaxed max-w-2xl">
                             {pillar.description}
                           </p>
-                          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm text-[#D1D1D6]/90">
+                          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm text-[#EAE8E4]/85">
                             {pillar.highlights.map((h) => (
                               <li key={h} className="flex items-start gap-2">
-                                <span className="w-1.5 h-1.5 rounded-full bg-[#3B82F6] mt-2 shrink-0" />
+                                <span className="w-1 h-1 rounded-full bg-[#EAE8E4] mt-2 shrink-0" />
                                 <span>{h}</span>
                               </li>
                             ))}
                           </ul>
-                          <div className="flex flex-wrap items-center gap-4 pt-2">
+                          <div className="flex flex-wrap items-center gap-5 pt-2">
                             <Link
                               href={`/services?category=${pillar.targetCategory}`}
-                              className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#60A5FA] hover:text-white transition-colors"
+                              className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-white underline underline-offset-4 hover:text-[#EAE8E4]"
                             >
                               <span>View Launch Prices</span>
                               <ArrowUpRight className="w-3.5 h-3.5" />
                             </Link>
                             <Link
                               href="/capabilities"
-                              className="text-xs text-[#8E8E93] hover:text-white transition-colors"
+                              className="text-xs text-[#9E988F] hover:text-white transition-colors"
                             >
-                              Deep-dive scope →
+                              Full capabilities →
                             </Link>
                           </div>
                         </div>
@@ -139,16 +137,16 @@ export function CapabilitiesAccordion() {
             })}
           </div>
 
-          {/* Sticky Editorial Preview Media */}
+          {/* Sticky Real Studio Photography / Motion Preview */}
           <div className="lg:col-span-5 lg:sticky lg:top-28">
-            <div className="relative aspect-[4/5] sm:aspect-[16/11] lg:aspect-[4/5] rounded-2xl overflow-hidden border border-white/10 bg-[#111114]">
+            <div className="relative aspect-[4/5] sm:aspect-[16/11] lg:aspect-[4/5] rounded-lg overflow-hidden border border-white/15 bg-[#141311]">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activePillar.id}
-                  initial={{ opacity: 0, scale: 1.04 }}
+                  initial={{ opacity: 0, scale: 1.03 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0 }}
-                  transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                  transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
                   className="absolute inset-0"
                 >
                   {activePillar.media.video ? (
@@ -170,14 +168,13 @@ export function CapabilitiesAccordion() {
                       className="w-full h-full object-cover opacity-85"
                     />
                   )}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-black/20" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0A0908] via-[#0A0908]/25 to-transparent" />
                 </motion.div>
               </AnimatePresence>
 
-              {/* Overlay metric strip */}
-              <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8 space-y-4">
-                <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#60A5FA]">
-                  Pillar {activePillar.index} / 05
+              <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8 space-y-4 on-dark-media">
+                <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#EAE8E4]/80">
+                  Discipline {activePillar.index}
                 </span>
                 <p className="font-display font-bold text-2xl text-white tracking-tight">
                   {activePillar.shortTitle}
@@ -188,7 +185,7 @@ export function CapabilitiesAccordion() {
                       <p className="font-display font-bold text-xl text-white">
                         {m.value}
                       </p>
-                      <p className="text-[11px] uppercase tracking-[0.12em] text-[#8E8E93] mt-0.5">
+                      <p className="text-[11px] uppercase tracking-[0.12em] text-[#9E988F] mt-0.5">
                         {m.label}
                       </p>
                     </div>

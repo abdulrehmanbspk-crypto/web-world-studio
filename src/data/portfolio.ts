@@ -14,6 +14,7 @@ export interface PortfolioProject {
   liveUrl?: string;
   liveLabel?: string;
   previewImage: string;
+  previewVideo?: string;
   previewAlt: string;
   overview: string;
   challenge: string;
@@ -33,19 +34,25 @@ export const PORTFOLIO_FILTERS: PortfolioFilter[] = [
   "Web Engineering",
 ];
 
+/**
+ * Flagship real portfolio builds.
+ * Drop actual PNG/JPG screenshots into /public/portfolio/ anytime and update previewImage.
+ */
 export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
   {
     id: "kreative-pk",
     slug: "kreative-pk",
     title: "Kreative.pk",
-    clientLabel: "Custom Signage & LED Decor Storefront",
+    clientLabel: "kreative.pk",
     categories: ["E-Commerce", "Paid Media"],
     primaryCategoryLabel: "E-Commerce & Paid Media",
     liveUrl: "https://kreative.pk",
-    liveLabel: "Visit kreative.pk",
-    previewImage: "/portfolio/kreative-pk.svg",
+    liveLabel: "kreative.pk",
+    previewImage:
+      "https://images.unsplash.com/photo-1563089145-599997674d42?auto=format&fit=crop&w=1600&q=80",
+    previewVideo: "https://assets.mixkit.co/videos/50598/50598-720.mp4",
     previewAlt:
-      "Dark browser preview of Kreative.pk Shopify custom LED neon sign storefront and Meta CAPI checkout",
+      "Kreative.pk illuminated custom LED neon signage and Shopify storefront architecture",
     overview:
       "Custom Shopify storefront architecture and Meta performance advertising for custom LED neon signs, illuminated commercial boards, and acrylic/MDF wall art.",
     challenge:
@@ -79,9 +86,11 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     clientLabel: "Agency & E-Commerce Growth",
     categories: ["Paid Media"],
     primaryCategoryLabel: "Paid Media",
-    previewImage: "/portfolio/paid-acquisition.svg",
+    previewImage:
+      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1600&q=80",
+    previewVideo: "https://assets.mixkit.co/videos/44074/44074-720.mp4",
     previewAlt:
-      "Dark browser preview of multi-channel performance acquisition console spanning Meta, Google, and TikTok Ads",
+      "Performance media creative production and multi-channel acquisition reporting",
     overview:
       "Full-funnel performance media buying across Meta, Google, and TikTok designed for qualified lead generation, creative testing, and scalable acquisition.",
     challenge:
@@ -112,12 +121,14 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     id: "international-service-marketplace",
     slug: "international-service-marketplace",
     title: "Two-Sided International Service Marketplace",
-    clientLabel: "Multi-Role SaaS Platform",
+    clientLabel: "Marketplace Platform",
     categories: ["Web Engineering"],
     primaryCategoryLabel: "Web Engineering",
-    previewImage: "/portfolio/service-marketplace.svg",
+    previewImage:
+      "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1600&q=80",
+    previewVideo: "https://assets.mixkit.co/videos/1781/1781-720.mp4",
     previewAlt:
-      "Dark browser preview of two-sided service marketplace with specialist storefronts and interactive bidding engine",
+      "Full-stack two-sided service marketplace engineering and portal architecture",
     overview:
       "Scalable digital marketplace platform engineered with dedicated service storefronts, specialist profiles, and an interactive client bidding and proposal flow.",
     challenge:
@@ -127,7 +138,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     scope: [
       "Full-stack application architecture & database modeling",
       "Dedicated client & specialist role-based portals",
-      "Interactive bidding, proposal submission & modern dark UI system",
+      "Interactive bidding, proposal submission & modern editorial UI",
     ],
     deliverables: [
       "Full-Stack Marketplace App",
@@ -148,14 +159,16 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     id: "web-world-studio-platform",
     slug: "web-world-studio-platform",
     title: "Web World Studio Digital Platform",
-    clientLabel: "https://www.webworldstudio.com",
+    clientLabel: "www.webworldstudio.com",
     categories: ["Web Engineering"],
     primaryCategoryLabel: "Web Engineering",
     liveUrl: "https://www.webworldstudio.com",
-    liveLabel: "Visit webworldstudio.com",
-    previewImage: "/portfolio/wws-platform.svg",
+    liveLabel: "webworldstudio.com",
+    previewImage:
+      "https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=1600&q=80",
+    previewVideo: "https://assets.mixkit.co/videos/914/914-720.mp4",
     previewAlt:
-      "Dark browser preview of Web World Studio Next.js agency platform with modular service catalog and quote/cart workflows",
+      "Web World Studio Next.js editorial agency platform and workspace",
     overview:
       "High-performance agency web platform with a modular service catalog, interactive Cart & Custom Quote workflows, and multi-market positioning.",
     challenge:
@@ -163,7 +176,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     solution:
       "Built a Next.js App Router platform uniting a dual-currency (PKR / USD) service catalog, dedicated /cart ordering, a separate /quote builder, and full technical SEO infrastructure.",
     scope: [
-      "Dark editorial design system & responsive Next.js architecture",
+      "Editorial design system & responsive Next.js architecture",
       "Interactive /cart checkout & separate /quote multi-service selector",
       "Technical SEO (metadata, sitemap.xml, robots.txt, JSON-LD) & Web3Forms integration",
     ],
@@ -183,4 +196,3 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     layout: "wide",
   },
 ];
-

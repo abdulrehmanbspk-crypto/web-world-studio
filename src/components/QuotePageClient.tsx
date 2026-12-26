@@ -147,12 +147,12 @@ export function QuotePageClient() {
   }
 
   return (
-    <div className="bg-black min-h-screen pt-32 sm:pt-40 pb-24">
+    <div className="bg-[#0A0908] min-h-screen pt-32 sm:pt-40 pb-24">
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 space-y-12">
         {/* Page Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 hairline-b">
           <div className="space-y-3 max-w-3xl">
-            <p className="micro-label text-[#60A5FA]">Get a Custom Quote</p>
+            <p className="micro-label text-[#EAE8E4]">Get a Custom Quote</p>
             <h1
               className="font-display font-extrabold uppercase tracking-[-0.04em] leading-[0.95] text-white"
               style={{ fontSize: "clamp(2.5rem, 6vw, 5.2rem)" }}
@@ -161,19 +161,19 @@ export function QuotePageClient() {
               <br />
               agency proposal.
             </h1>
-            <p className="text-sm sm:text-base text-[#D1D1D6] leading-relaxed">
+            <p className="text-sm sm:text-base text-[#EAE8E4] leading-relaxed">
               Select as many products and services as your roadmap requires,
               share your project details, and receive a combined custom proposal
               directly from our team. Looking to purchase fixed items right away?{" "}
               <Link
                 href="/cart"
-                className="text-[#60A5FA] hover:text-white underline underline-offset-4"
+                className="text-[#EAE8E4] hover:text-white underline underline-offset-4"
               >
                 Go to Shopping Cart (/cart) →
               </Link>
             </p>
           </div>
-          <div className="text-left lg:text-right text-xs text-[#8E8E93]">
+          <div className="text-left lg:text-right text-xs text-[#9E988F]">
             <p className="text-white font-medium">
               {selectedIds.length} of {SERVICES.length} services selected
             </p>
@@ -187,14 +187,14 @@ export function QuotePageClient() {
             {/* Search & Category Pills */}
             <div className="space-y-4">
               <div className="relative">
-                <Search className="w-4 h-4 text-[#8E8E93] absolute left-4 top-1/2 -translate-y-1/2" />
+                <Search className="w-4 h-4 text-[#9E988F] absolute left-4 top-1/2 -translate-y-1/2" />
                 <input
                   type="search"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="Filter all 36 products & services..."
                   aria-label="Filter products and services"
-                  className="w-full rounded-full border border-white/15 bg-[#0B0B0D] pl-11 pr-4 py-3 text-sm text-white placeholder:text-[#8E8E93] focus:outline-none focus:border-[#3B82F6]"
+                  className="w-full rounded-full border border-white/15 bg-[#141311] pl-11 pr-4 py-3 text-sm text-white placeholder:text-[#9E988F] focus:outline-none focus:border-white"
                 />
               </div>
 
@@ -205,7 +205,7 @@ export function QuotePageClient() {
                   className={`rounded-full px-3.5 py-1.5 text-xs font-medium cursor-pointer transition-colors ${
                     categoryFilter === "all"
                       ? "bg-white text-black"
-                      : "border border-white/15 bg-[#0B0B0D] text-[#D1D1D6] hover:border-white/35"
+                      : "border border-white/15 bg-[#141311] text-[#EAE8E4] hover:border-white/35"
                   }`}
                 >
                   All ({SERVICES.length})
@@ -218,7 +218,7 @@ export function QuotePageClient() {
                     className={`rounded-full px-3.5 py-1.5 text-xs font-medium cursor-pointer transition-colors ${
                       categoryFilter === cat.id
                         ? "bg-white text-black"
-                        : "border border-white/15 bg-[#0B0B0D] text-[#D1D1D6] hover:border-white/35"
+                        : "border border-white/15 bg-[#141311] text-[#EAE8E4] hover:border-white/35"
                     }`}
                   >
                     {cat.index} {cat.title.split(" & ")[0]}
@@ -237,23 +237,23 @@ export function QuotePageClient() {
                     type="button"
                     onClick={() => toggleItem(svc.id)}
                     aria-pressed={checked}
-                    className={`text-left rounded-2xl border p-4 sm:p-5 flex items-start justify-between gap-3 transition-all cursor-pointer ${
+                    className={`text-left rounded-lg border p-4 sm:p-5 flex items-start justify-between gap-3 transition-all cursor-pointer ${
                       checked
-                        ? "border-[#3B82F6] bg-[#3B82F6]/[0.09]"
-                        : "border-white/10 bg-[#0B0B0D] hover:border-white/25"
+                        ? "border-white bg-[#191715]"
+                        : "border-white/10 bg-[#141311] hover:border-white/25"
                     }`}
                   >
                     <div className="space-y-1.5 min-w-0">
-                      <span className="text-[10px] font-mono uppercase tracking-[0.14em] text-[#60A5FA]">
+                      <span className="text-[10px] font-mono uppercase tracking-[0.14em] text-[#EAE8E4]">
                         {svc.priceLabel}
                       </span>
                       <h2 className="font-display font-bold text-base text-white">
                         {svc.name}
                       </h2>
-                      <p className="text-xs font-mono text-[#D1D1D6]">
+                      <p className="text-xs font-mono text-[#EAE8E4]">
                         {formatServicePrice(svc, currency)}
                       </p>
-                      <p className="text-xs text-[#8E8E93] line-clamp-2 pt-0.5">
+                      <p className="text-xs text-[#9E988F] line-clamp-2 pt-0.5">
                         {svc.shortDesc}
                       </p>
                     </div>
@@ -261,7 +261,7 @@ export function QuotePageClient() {
                     <span
                       className={`shrink-0 w-6 h-6 rounded-full border flex items-center justify-center mt-0.5 transition-colors ${
                         checked
-                          ? "border-[#3B82F6] bg-[#3B82F6] text-white"
+                          ? "border-[#EAE8E4] bg-[#EAE8E4] text-[#191715]"
                           : "border-white/25 text-transparent"
                       }`}
                     >
@@ -276,15 +276,15 @@ export function QuotePageClient() {
           {/* RIGHT: Quote Request Form */}
           <div className="lg:col-span-5 lg:sticky lg:top-28 space-y-5">
             {selectedObjects.length > 0 && (
-              <div className="rounded-2xl border border-white/10 bg-[#0B0B0D] p-5 space-y-3">
+              <div className="rounded-lg border border-white/10 bg-[#141311] p-5 space-y-3">
                 <div className="flex items-center justify-between">
-                  <p className="micro-label text-[#60A5FA]">
+                  <p className="micro-label text-[#EAE8E4]">
                     Selected Estimate ({selectedObjects.length})
                   </p>
                   <button
                     type="button"
                     onClick={() => setSelectedIds([])}
-                    className="text-xs text-[#8E8E93] hover:text-white cursor-pointer"
+                    className="text-xs text-[#9E988F] hover:text-white cursor-pointer"
                   >
                     Clear
                   </button>
@@ -300,10 +300,10 @@ export function QuotePageClient() {
                 {prepChecklist.length > 0 && (
                   <div className="pt-3 hairline-t space-y-1.5">
                     <div className="flex items-center gap-1.5 text-[11px] font-medium text-white">
-                      <ClipboardCheck className="w-3.5 h-3.5 text-[#60A5FA]" />
+                      <ClipboardCheck className="w-3.5 h-3.5 text-[#EAE8E4]" />
                       <span>Helpful prep notes for this scope:</span>
                     </div>
-                    <ul className="text-xs text-[#8E8E93] space-y-1">
+                    <ul className="text-xs text-[#9E988F] space-y-1">
                       {prepChecklist.map((p) => (
                         <li key={p}>• {p}</li>
                       ))}
@@ -315,10 +315,10 @@ export function QuotePageClient() {
 
             <form
               onSubmit={handleSubmitQuote}
-              className="rounded-2xl border border-white/10 bg-[#0B0B0D] p-6 sm:p-8 space-y-5"
+              className="rounded-lg border border-white/10 bg-[#141311] p-6 sm:p-8 space-y-5"
             >
               <div className="space-y-1">
-                <p className="micro-label text-[#60A5FA]">Project Details</p>
+                <p className="micro-label text-[#EAE8E4]">Project Details</p>
                 <h2 className="font-display font-bold text-2xl text-white">
                   Request your custom quote
                 </h2>
@@ -338,7 +338,7 @@ export function QuotePageClient() {
                 <div className="space-y-1.5">
                   <label
                     htmlFor="qt-name"
-                    className="text-xs font-medium text-[#D1D1D6]"
+                    className="text-xs font-medium text-[#EAE8E4]"
                   >
                     Full name *
                   </label>
@@ -349,13 +349,13 @@ export function QuotePageClient() {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Your name"
-                    className="w-full rounded-xl border border-white/15 bg-black/70 px-4 py-3 text-sm text-white placeholder:text-[#8E8E93] focus:outline-none focus:border-[#3B82F6]"
+                    className="w-full rounded-xl border border-white/15 bg-[#0A0908]/80 px-4 py-3 text-sm text-white placeholder:text-[#9E988F] focus:outline-none focus:border-white"
                   />
                 </div>
                 <div className="space-y-1.5">
                   <label
                     htmlFor="qt-email"
-                    className="text-xs font-medium text-[#D1D1D6]"
+                    className="text-xs font-medium text-[#EAE8E4]"
                   >
                     Email address *
                   </label>
@@ -366,7 +366,7 @@ export function QuotePageClient() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@company.com"
-                    className="w-full rounded-xl border border-white/15 bg-black/70 px-4 py-3 text-sm text-white placeholder:text-[#8E8E93] focus:outline-none focus:border-[#3B82F6]"
+                    className="w-full rounded-xl border border-white/15 bg-[#0A0908]/80 px-4 py-3 text-sm text-white placeholder:text-[#9E988F] focus:outline-none focus:border-white"
                   />
                 </div>
               </div>
@@ -375,7 +375,7 @@ export function QuotePageClient() {
                 <div className="space-y-1.5">
                   <label
                     htmlFor="qt-phone"
-                    className="text-xs font-medium text-[#D1D1D6]"
+                    className="text-xs font-medium text-[#EAE8E4]"
                   >
                     WhatsApp / Phone
                   </label>
@@ -385,13 +385,13 @@ export function QuotePageClient() {
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="+92 / +971 / +44..."
-                    className="w-full rounded-xl border border-white/15 bg-black/70 px-4 py-3 text-sm text-white placeholder:text-[#8E8E93] focus:outline-none focus:border-[#3B82F6]"
+                    className="w-full rounded-xl border border-white/15 bg-[#0A0908]/80 px-4 py-3 text-sm text-white placeholder:text-[#9E988F] focus:outline-none focus:border-white"
                   />
                 </div>
                 <div className="space-y-1.5">
                   <label
                     htmlFor="qt-company"
-                    className="text-xs font-medium text-[#D1D1D6]"
+                    className="text-xs font-medium text-[#EAE8E4]"
                   >
                     Brand / Company
                   </label>
@@ -401,7 +401,7 @@ export function QuotePageClient() {
                     value={company}
                     onChange={(e) => setCompany(e.target.value)}
                     placeholder="Company name"
-                    className="w-full rounded-xl border border-white/15 bg-black/70 px-4 py-3 text-sm text-white placeholder:text-[#8E8E93] focus:outline-none focus:border-[#3B82F6]"
+                    className="w-full rounded-xl border border-white/15 bg-[#0A0908]/80 px-4 py-3 text-sm text-white placeholder:text-[#9E988F] focus:outline-none focus:border-white"
                   />
                 </div>
               </div>
@@ -410,7 +410,7 @@ export function QuotePageClient() {
                 <div className="space-y-1.5">
                   <label
                     htmlFor="qt-market"
-                    className="text-xs font-medium text-[#D1D1D6]"
+                    className="text-xs font-medium text-[#EAE8E4]"
                   >
                     Market
                   </label>
@@ -418,7 +418,7 @@ export function QuotePageClient() {
                     id="qt-market"
                     value={market}
                     onChange={(e) => setMarket(e.target.value)}
-                    className="w-full rounded-xl border border-white/15 bg-black px-3 py-2.5 text-xs text-white focus:outline-none focus:border-[#3B82F6]"
+                    className="w-full rounded-xl border border-white/15 bg-[#0A0908] px-3 py-2.5 text-xs text-white focus:outline-none focus:border-white"
                   >
                     <option value="Pakistan">Pakistan</option>
                     <option value="UAE / KSA / Oman">UAE / KSA / Oman</option>
@@ -431,7 +431,7 @@ export function QuotePageClient() {
                 <div className="space-y-1.5">
                   <label
                     htmlFor="qt-timeline"
-                    className="text-xs font-medium text-[#D1D1D6]"
+                    className="text-xs font-medium text-[#EAE8E4]"
                   >
                     Timeline
                   </label>
@@ -439,7 +439,7 @@ export function QuotePageClient() {
                     id="qt-timeline"
                     value={timeline}
                     onChange={(e) => setTimeline(e.target.value)}
-                    className="w-full rounded-xl border border-white/15 bg-black px-3 py-2.5 text-xs text-white focus:outline-none focus:border-[#3B82F6]"
+                    className="w-full rounded-xl border border-white/15 bg-[#0A0908] px-3 py-2.5 text-xs text-white focus:outline-none focus:border-white"
                   >
                     <option value="ASAP (1–7 days)">ASAP (1–7 days)</option>
                     <option value="2–4 weeks">2–4 weeks</option>
@@ -450,7 +450,7 @@ export function QuotePageClient() {
                 <div className="space-y-1.5">
                   <label
                     htmlFor="qt-budget"
-                    className="text-xs font-medium text-[#D1D1D6]"
+                    className="text-xs font-medium text-[#EAE8E4]"
                   >
                     Budget
                   </label>
@@ -458,7 +458,7 @@ export function QuotePageClient() {
                     id="qt-budget"
                     value={budget}
                     onChange={(e) => setBudget(e.target.value)}
-                    className="w-full rounded-xl border border-white/15 bg-black px-3 py-2.5 text-xs text-white focus:outline-none focus:border-[#3B82F6]"
+                    className="w-full rounded-xl border border-white/15 bg-[#0A0908] px-3 py-2.5 text-xs text-white focus:outline-none focus:border-white"
                   >
                     <option value="Match Launch Prices">Launch Prices</option>
                     <option value="$250 – $750">$250 – $750</option>
@@ -471,7 +471,7 @@ export function QuotePageClient() {
               <div className="space-y-1.5">
                 <label
                   htmlFor="qt-details"
-                  className="text-xs font-medium text-[#D1D1D6]"
+                  className="text-xs font-medium text-[#EAE8E4]"
                 >
                   Project scope &amp; questions *
                 </label>
@@ -482,14 +482,14 @@ export function QuotePageClient() {
                   value={details}
                   onChange={(e) => setDetails(e.target.value)}
                   placeholder="Describe your project goals, features, ad platforms, or custom requirements..."
-                  className="w-full rounded-xl border border-white/15 bg-black/70 px-4 py-3 text-sm text-white placeholder:text-[#8E8E93] focus:outline-none focus:border-[#3B82F6] resize-y"
+                  className="w-full rounded-xl border border-white/15 bg-[#0A0908]/80 px-4 py-3 text-sm text-white placeholder:text-[#9E988F] focus:outline-none focus:border-white resize-y"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={status === "submitting"}
-                className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-white text-black hover:bg-[#3B82F6] hover:text-white px-6 py-4 text-sm font-bold uppercase tracking-[0.1em] transition-colors disabled:opacity-60 cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#EAE8E4] text-[#191715] hover:bg-white hover:text-[#191715] px-6 py-4 text-sm font-bold uppercase tracking-[0.1em] transition-colors disabled:opacity-60 cursor-pointer"
               >
                 {status === "submitting" ? (
                   <>

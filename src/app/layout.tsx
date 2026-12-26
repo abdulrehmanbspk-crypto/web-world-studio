@@ -5,7 +5,10 @@ import { CartProvider } from "@/components/CartContext";
 import { CartDrawer } from "@/components/CartDrawer";
 import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
 import { Footer } from "@/components/Footer";
+import { GlobalCodeBackground } from "@/components/GlobalCodeBackground";
 import { Header } from "@/components/Header";
+import { ScrollProgress } from "@/components/ScrollProgress";
+import { ThemeProvider } from "@/components/ThemeContext";
 import { CONTACT_CONFIG } from "@/config/contact";
 import "./globals.css";
 
@@ -92,21 +95,41 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${inter.variable} ${plusJakarta.variable} ${jetbrainsMono.variable} h-full`}
     >
-      <body className="min-h-full flex flex-col bg-black text-[#D1D1D6] antialiased">
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{var t=localStorage.getItem('wws-theme-v1');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=t;}}catch(e){}`,
+          }}
+        />
+      </head>
+      <body className="min-h-full flex flex-col bg-transparent text-[#EAE8E4] antialiased">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-full focus:bg-[#EAE8E4] focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-[#191715]"
+        >
+          Skip to main content
+        </a>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         <AnalyticsScripts />
-        <CartProvider>
-          <Header />
-          <main className="flex-1 w-full">{children}</main>
-          <Footer />
-          <CartDrawer />
-          <FloatingWhatsApp />
-        </CartProvider>
+        <ThemeProvider>
+          <ScrollProgress />
+          <GlobalCodeBackground />
+          <CartProvider>
+            <Header />
+            <main id="main-content" className="relative z-10 flex-1 w-full">
+              {children}
+            </main>
+            <Footer />
+            <CartDrawer />
+            <FloatingWhatsApp />
+          </CartProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

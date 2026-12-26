@@ -17,12 +17,12 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <div className="bg-black min-h-screen pt-32 sm:pt-40 pb-24">
+    <div className="bg-[#0A0908] min-h-screen pt-32 sm:pt-40 pb-24">
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
         {/* Left Real Contact & Location Info */}
         <div className="lg:col-span-5 space-y-9">
           <div className="space-y-4">
-            <p className="micro-label text-[#60A5FA]">Contact &amp; Inquiries</p>
+            <p className="micro-label text-[#EAE8E4]">Contact &amp; Inquiries</p>
             <h1
               className="font-display font-extrabold uppercase tracking-[-0.04em] leading-[0.94] text-white"
               style={{ fontSize: "clamp(2.6rem, 5.5vw, 4.8rem)" }}
@@ -31,7 +31,7 @@ export default function ContactPage() {
               <br />
               what&apos;s next.
             </h1>
-            <p className="text-base text-[#D1D1D6] leading-relaxed max-w-md">
+            <p className="text-base text-[#EAE8E4] leading-relaxed max-w-md">
               Share your launch goals, request a walkthrough, or connect with
               our Wah Cantt &amp; global desk. We respond promptly 24/7.
             </p>
@@ -41,24 +41,24 @@ export default function ContactPage() {
             <p className="micro-label">Direct Contact</p>
             <a
               href={`mailto:${CONTACT_CONFIG.email}`}
-              className="flex items-center gap-3 font-display font-bold text-lg sm:text-xl text-white hover:text-[#60A5FA] transition-colors break-all"
+              className="flex items-center gap-3 font-display font-bold text-lg sm:text-xl text-white hover:text-[#EAE8E4] transition-colors break-all"
             >
-              <Mail className="w-4 h-4 text-[#3B82F6] shrink-0" />
+              <Mail className="w-4 h-4 text-[#EAE8E4] shrink-0" />
               <span>{CONTACT_CONFIG.email}</span>
             </a>
             <a
               href={`tel:${CONTACT_CONFIG.phoneRaw}`}
-              className="flex items-center gap-3 font-mono text-sm text-[#D1D1D6] hover:text-white transition-colors"
+              className="flex items-center gap-3 font-mono text-sm text-[#EAE8E4] hover:text-white transition-colors"
             >
-              <Phone className="w-4 h-4 text-[#3B82F6] shrink-0" />
+              <Phone className="w-4 h-4 text-[#EAE8E4] shrink-0" />
               <span>{CONTACT_CONFIG.phoneDisplay} (Phone &amp; WhatsApp)</span>
             </a>
-            <div className="flex items-start gap-3 text-xs text-[#8E8E93] pt-1 leading-relaxed">
-              <MapPin className="w-4 h-4 text-[#3B82F6] shrink-0 mt-0.5" />
+            <div className="flex items-start gap-3 text-xs text-[#9E988F] pt-1 leading-relaxed">
+              <MapPin className="w-4 h-4 text-[#EAE8E4] shrink-0 mt-0.5" />
               <span>{CONTACT_CONFIG.address.full}</span>
             </div>
-            <div className="flex items-start gap-3 text-xs text-[#8E8E93] leading-relaxed">
-              <Clock className="w-4 h-4 text-[#3B82F6] shrink-0 mt-0.5" />
+            <div className="flex items-start gap-3 text-xs text-[#9E988F] leading-relaxed">
+              <Clock className="w-4 h-4 text-[#EAE8E4] shrink-0 mt-0.5" />
               <span>
                 {CONTACT_CONFIG.hours.remote} • {CONTACT_CONFIG.hours.physical}
               </span>
@@ -66,7 +66,7 @@ export default function ContactPage() {
             <div className="pt-2 flex flex-wrap gap-4">
               <Link
                 href="/quote"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#60A5FA] hover:text-white transition-colors"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#EAE8E4] hover:text-white transition-colors"
               >
                 <span>Open Multi-Service Quote (/quote)</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
@@ -80,11 +80,11 @@ export default function ContactPage() {
               {GLOBAL_HUBS.map((hub) => (
                 <div
                   key={hub.city}
-                  className="rounded-xl border border-white/10 bg-[#0B0B0D] p-4 space-y-1"
+                  className="rounded-xl border border-white/10 bg-[#141311] p-4 space-y-1"
                 >
                   <p className="text-sm font-semibold text-white">{hub.city}</p>
-                  <p className="text-xs text-[#60A5FA]">{hub.region}</p>
-                  <p className="text-[11px] text-[#8E8E93]">{hub.timezone}</p>
+                  <p className="text-xs text-[#EAE8E4]">{hub.region}</p>
+                  <p className="text-[11px] text-[#9E988F]">{hub.timezone}</p>
                 </div>
               ))}
             </div>
@@ -99,7 +99,7 @@ export default function ContactPage() {
                   href={s.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rounded-full border border-white/15 bg-[#0B0B0D] hover:border-[#3B82F6] px-4 py-1.5 text-xs text-white transition-colors"
+                  className="rounded-full border border-white/15 bg-[#141311] hover:border-white px-4 py-1.5 text-xs text-white transition-colors"
                 >
                   {s.label}
                 </a>
@@ -112,7 +112,7 @@ export default function ContactPage() {
         <div className="lg:col-span-7">
           <Suspense
             fallback={
-              <div className="rounded-2xl border border-white/10 bg-[#0B0B0D] p-8 text-sm text-[#8E8E93]">
+              <div className="rounded-lg border border-white/10 bg-[#141311] p-8 text-sm text-[#9E988F]">
                 Loading contact form...
               </div>
             }

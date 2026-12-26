@@ -1,104 +1,67 @@
 /**
- * Centralized, HTTP-200 verified dark editorial media catalog.
- * - Photography: Unsplash (high-res, w=1600)
- * - Motion loops: Mixkit direct MP4 (1.48MB–5.25MB 720p loops)
+ * Centralized, HTTP-200 verified real-world studio & editorial photography
+ * and production video footage (Mixkit + Unsplash).
  */
 export const MEDIA = {
   hero: {
     image:
-      "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1600&q=80",
-    video: "https://assets.mixkit.co/videos/31497/31497-720.mp4",
-    alt: "Abstract sculptural dark 3D architectural tunnel loop",
+      "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1600&q=80",
+    video: "https://assets.mixkit.co/videos/44062/44062-720.mp4",
+    alt: "Commercial film production and creative studio direction",
   },
   showreel: {
     image:
-      "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=1600&q=80",
-    video: "https://assets.mixkit.co/videos/31751/31751-720.mp4",
-    alt: "Web World Studio showreel — dark geometric light corridor",
-  },
-  work: {
-    kineticAds: {
-      image:
-        "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=1600&q=80",
-      video: "https://assets.mixkit.co/videos/31029/31029-720.mp4",
-      alt: "Moody night cinema production and global city campaign lights",
-    },
-    nocturneCommerce: {
-      image:
-        "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=1600&q=80",
-      video: "https://assets.mixkit.co/videos/35693/35693-720.mp4",
-      alt: "Minimalist luxury dark fragrance product studio shot",
-    },
-    apexFintech: {
-      image:
-        "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1600&q=80",
-      video: "https://assets.mixkit.co/videos/19630/19630-720.mp4",
-      alt: "Dark analytics interface and web product engineering metrics",
-    },
-    solisBrand: {
-      image:
-        "https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=1600&q=80",
-      alt: "High-contrast brand identity and UI/UX design system layout",
-    },
-    atlasAi: {
-      image:
-        "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=1600&q=80",
-      video: "https://assets.mixkit.co/videos/23282/23282-720.mp4",
-      alt: "Sculptural neural technology visual for AI automation systems",
-    },
-    veloxGrowth: {
-      image:
-        "https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&w=1600&q=80",
-      video: "https://assets.mixkit.co/videos/46635/46635-720.mp4",
-      alt: "Sleek dark anodized laptop lighting for retention & product launch",
-    },
+      "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1600&q=80",
+    video: "https://assets.mixkit.co/videos/46680/46680-720.mp4",
+    alt: "Web World Studio team strategy and production reel",
   },
   capabilities: {
     mediaBuying: {
       image:
-        "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1600&q=80",
-      video: "https://assets.mixkit.co/videos/31029/31029-720.mp4",
-      alt: "Performance media buying and real-time ROAS optimization",
+        "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=1600&q=80",
+      video: "https://assets.mixkit.co/videos/4809/4809-720.mp4",
+      alt: "Performance media buying review and campaign strategy session",
     },
     webEngineering: {
       image:
-        "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1600&q=80",
-      video: "https://assets.mixkit.co/videos/46635/46635-720.mp4",
-      alt: "Next.js and full-stack software engineering workspace",
+        "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1600&q=80",
+      video: "https://assets.mixkit.co/videos/1781/1781-720.mp4",
+      alt: "Software engineer writing production full-stack application code",
     },
     ecommerce: {
       image:
-        "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1600&q=80",
-      video: "https://assets.mixkit.co/videos/35693/35693-720.mp4",
-      alt: "Precision product photography for Shopify and commerce systems",
+        "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1600&q=80",
+      video: "https://assets.mixkit.co/videos/50598/50598-720.mp4",
+      alt: "Modern e-commerce storefront checkout and brand craft",
     },
     brandDesign: {
       image:
-        "https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?auto=format&fit=crop&w=1600&q=80",
-      alt: "Minimalist sculptural form representing brand identity design",
+        "https://images.unsplash.com/photo-1542744094-24638eff58bb?auto=format&fit=crop&w=1600&q=80",
+      video: "https://assets.mixkit.co/videos/50598/50598-720.mp4",
+      alt: "Brand strategist and UI/UX designer shaping visual systems",
     },
     retention: {
       image:
-        "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1600&q=80",
-      video: "https://assets.mixkit.co/videos/47051/47051-720.mp4",
-      alt: "Data stream representing automated retention and lifecycle flows",
+        "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1600&q=80",
+      video: "https://assets.mixkit.co/videos/308/308-720.mp4",
+      alt: "Operations and lifecycle marketing specialists collaborating",
     },
   },
   insights: {
     conversionArchitecture: {
       image:
         "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1600&q=80",
-      alt: "Brutalist glass architecture reflecting sharp dark geometry",
+      alt: "Clean architectural glass building representing structural clarity",
     },
     edgeSpeed: {
       image:
-        "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1600&q=80",
-      alt: "Macro close-up of dark precision processor circuit board",
+        "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1600&q=80",
+      alt: "Developer laptop displaying clean engineering workspace",
     },
     mediaCreative: {
       image:
-        "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1600&q=80",
-      alt: "Illuminated server infrastructure for tracking and CAPI pipelines",
+        "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1600&q=80",
+      alt: "Cross-border strategy team reviewing live product launches",
     },
   },
   studio: {

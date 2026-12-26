@@ -17,7 +17,7 @@ function AnimatedCounter({
 
   useEffect(() => {
     if (!inView) return;
-    const duration = 1100;
+    const duration = 1000;
     const start = performance.now();
     let raf = 0;
 
@@ -46,8 +46,7 @@ export function ImpactStrip() {
   const repeated = [...TECH_STACK, ...TECH_STACK];
 
   return (
-    <section className="bg-black hairline-t overflow-hidden">
-      {/* Typographic metrics bar */}
+    <section className="bg-[#0A0908] hairline-t overflow-hidden">
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 py-20 sm:py-24">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-0 lg:divide-x divide-white/10">
           {IMPACT_METRICS.map((metric, idx) => (
@@ -56,30 +55,30 @@ export function ImpactStrip() {
               className={`${idx > 0 ? "lg:pl-10" : ""} ${idx < 3 ? "lg:pr-8" : ""} space-y-2`}
             >
               <p
-                className="font-display font-extrabold tracking-[-0.04em] text-white"
-                style={{ fontSize: "clamp(2.5rem, 5vw, 4.25rem)" }}
+                className="font-display font-bold tracking-[-0.04em] text-[#EAE8E4]"
+                style={{ fontSize: "clamp(2.4rem, 4.8vw, 4rem)" }}
               >
                 <AnimatedCounter value={metric.value} suffix={metric.suffix} />
               </p>
               <p className="text-sm font-medium text-white">{metric.label}</p>
-              <p className="text-xs text-[#8E8E93]">{metric.detail}</p>
+              <p className="text-xs text-[#9E988F]">{metric.detail}</p>
             </div>
           ))}
         </div>
       </div>
 
-      {/* Monochrome Partner / Tech Stack Marquee */}
-      <div className="hairline-t hairline-b bg-[#050507] py-6">
+      {/* Monochrome Partner / Platform Marquee */}
+      <div className="hairline-t hairline-b bg-[#141311] py-6">
         <div className="animate-marquee items-center">
           {repeated.map((brand, i) => (
             <div
               key={`${brand}-${i}`}
               className="flex items-center gap-12 pr-12 shrink-0"
             >
-              <span className="font-display font-semibold text-base sm:text-lg tracking-[0.06em] uppercase text-white/40 hover:text-white transition-colors select-none">
+              <span className="font-display font-semibold text-sm sm:text-base tracking-[0.08em] uppercase text-[#EAE8E4]/45 hover:text-white transition-colors select-none">
                 {brand}
               </span>
-              <span className="w-1.5 h-1.5 rounded-full bg-white/15" />
+              <span className="w-1 h-1 rounded-full bg-white/20" />
             </div>
           ))}
         </div>

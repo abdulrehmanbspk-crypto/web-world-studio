@@ -314,13 +314,13 @@ export function ServicesClient() {
   )}&body=${encodeURIComponent(summaryText)}`;
 
   return (
-    <div className="bg-black min-h-screen">
+    <div className="bg-[#0A0908] min-h-screen">
       {/* Page Hero */}
       <section className="pt-32 sm:pt-40 pb-16 sm:pb-20 hairline-b">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 space-y-8">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
             <div className="space-y-4 max-w-3xl">
-              <p className="micro-label text-[#60A5FA]">
+              <p className="micro-label text-[#EAE8E4]">
                 Services &amp; Launch Prices
               </p>
               <h1
@@ -331,7 +331,7 @@ export function ServicesClient() {
                 <br />
                 Launch your stack.
               </h1>
-              <p className="text-base sm:text-lg text-[#D1D1D6] leading-relaxed max-w-2xl">
+              <p className="text-base sm:text-lg text-[#EAE8E4] leading-relaxed max-w-2xl">
                 Transparent <strong className="text-white">Launch price</strong>{" "}
                 rates in PKR / USD. Add any fixed service or Custom quote scope
                 to your cart, then finish at the Quote &amp; Work Guidance
@@ -340,10 +340,10 @@ export function ServicesClient() {
             </div>
 
             <div className="flex flex-col items-start lg:items-end gap-4 shrink-0">
-              <span className="text-[11px] uppercase tracking-[0.14em] text-[#8E8E93]">
+              <span className="text-[11px] uppercase tracking-[0.14em] text-[#9E988F]">
                 Price format
               </span>
-              <div className="inline-flex rounded-full border border-white/15 bg-[#0B0B0D] p-1">
+              <div className="inline-flex rounded-full border border-white/15 bg-[#141311] p-1">
                 {currencyOptions.map((opt) => (
                   <button
                     key={opt.value}
@@ -352,7 +352,7 @@ export function ServicesClient() {
                     className={`px-4 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer ${
                       currency === opt.value
                         ? "bg-white text-black"
-                        : "text-[#8E8E93] hover:text-white"
+                        : "text-[#9E988F] hover:text-white"
                     }`}
                   >
                     {opt.label}
@@ -361,7 +361,7 @@ export function ServicesClient() {
               </div>
               <a
                 href="#quote-builder"
-                className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#60A5FA] hover:text-white transition-colors"
+                className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#EAE8E4] hover:text-white transition-colors"
               >
                 <span>Jump to Quote &amp; Guidance</span>
                 <ArrowDown className="w-3.5 h-3.5" />
@@ -377,21 +377,21 @@ export function ServicesClient() {
               return (
                 <div
                   key={bundle.id}
-                  className="rounded-2xl border border-white/10 bg-[#0B0B0D] p-5 flex flex-col justify-between gap-4 hover:border-white/25 transition-colors"
+                  className="rounded-lg border border-white/10 bg-[#141311] p-5 flex flex-col justify-between gap-4 hover:border-white/25 transition-colors"
                 >
                   <div className="space-y-2">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-[10px] font-mono uppercase tracking-[0.14em] text-[#60A5FA]">
+                      <span className="text-[10px] font-mono uppercase tracking-[0.14em] text-[#EAE8E4]">
                         {bundle.tag}
                       </span>
-                      <span className="text-[11px] text-[#8E8E93]">
+                      <span className="text-[11px] text-[#9E988F]">
                         {bundle.serviceIds.length} services
                       </span>
                     </div>
                     <h2 className="font-display font-bold text-lg text-white">
                       {bundle.name}
                     </h2>
-                    <p className="text-xs text-[#8E8E93] leading-relaxed">
+                    <p className="text-xs text-[#9E988F] leading-relaxed">
                       {bundle.description}
                     </p>
                   </div>
@@ -403,8 +403,8 @@ export function ServicesClient() {
                     }}
                     className={`inline-flex items-center justify-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition-colors cursor-pointer ${
                       allAdded
-                        ? "border border-[#3B82F6] bg-[#3B82F6]/15 text-[#60A5FA]"
-                        : "bg-white/10 hover:bg-[#3B82F6] text-white"
+                        ? "border border-white bg-white/10 text-white"
+                        : "bg-white/10 hover:bg-[#EAE8E4] hover:text-[#191715] text-white"
                     }`}
                   >
                     {allAdded ? (
@@ -427,7 +427,7 @@ export function ServicesClient() {
       </section>
 
       {/* Filter & Search Bar */}
-      <section className="sticky top-20 z-30 bg-black/90 backdrop-blur-md hairline-b py-4">
+      <section className="sticky top-20 z-30 bg-[#0A0908]/95 backdrop-blur-md hairline-b py-4">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="flex items-center gap-2 overflow-x-auto pb-1 lg:pb-0 no-scrollbar">
             <button
@@ -436,7 +436,7 @@ export function ServicesClient() {
               className={`shrink-0 rounded-full px-4 py-2 text-xs font-medium uppercase tracking-[0.1em] transition-colors cursor-pointer ${
                 selectedCategory === "all"
                   ? "bg-white text-black"
-                  : "border border-white/15 bg-[#0B0B0D] text-[#D1D1D6] hover:border-white/35"
+                  : "border border-white/15 bg-[#141311] text-[#EAE8E4] hover:border-white/35"
               }`}
             >
               All ({SERVICES.length})
@@ -449,7 +449,7 @@ export function ServicesClient() {
                 className={`shrink-0 rounded-full px-4 py-2 text-xs font-medium tracking-[0.04em] transition-colors cursor-pointer ${
                   selectedCategory === cat.id
                     ? "bg-white text-black"
-                    : "border border-white/15 bg-[#0B0B0D] text-[#D1D1D6] hover:border-white/35"
+                    : "border border-white/15 bg-[#141311] text-[#EAE8E4] hover:border-white/35"
                 }`}
               >
                 {cat.index} {cat.title.split(" & ")[0]}
@@ -458,14 +458,14 @@ export function ServicesClient() {
           </div>
 
           <div className="relative w-full lg:w-72 shrink-0">
-            <Search className="w-4 h-4 text-[#8E8E93] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="w-4 h-4 text-[#9E988F] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search services..."
               aria-label="Search services"
-              className="w-full rounded-full border border-white/15 bg-[#0B0B0D] pl-10 pr-4 py-2 text-sm text-white placeholder:text-[#8E8E93] focus:outline-none focus:border-[#3B82F6] transition-colors"
+              className="w-full rounded-full border border-white/15 bg-[#141311] pl-10 pr-4 py-2 text-sm text-white placeholder:text-[#9E988F] focus:outline-none focus:border-white transition-colors"
             />
           </div>
         </div>
@@ -484,7 +484,7 @@ export function ServicesClient() {
                 setSearchQuery("");
                 setSelectedCategory("all");
               }}
-              className="rounded-full border border-white/20 px-5 py-2 text-xs uppercase tracking-[0.12em] text-white hover:border-[#3B82F6] cursor-pointer"
+              className="rounded-full border border-white/20 px-5 py-2 text-xs uppercase tracking-[0.12em] text-white hover:border-white cursor-pointer"
             >
               Reset filters
             </button>
@@ -494,14 +494,14 @@ export function ServicesClient() {
             <div key={category.id} id={category.id} className="space-y-8 scroll-mt-36">
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 hairline-b">
                 <div className="space-y-2">
-                  <span className="font-mono text-xs tracking-[0.16em] text-[#60A5FA]">
+                  <span className="font-mono text-xs tracking-[0.16em] text-[#EAE8E4]">
                     {category.index} / CATEGORY
                   </span>
                   <h2 className="font-display font-bold text-3xl sm:text-4xl text-white tracking-tight">
                     {category.title}
                   </h2>
                 </div>
-                <p className="text-sm text-[#8E8E93] max-w-md">
+                <p className="text-sm text-[#9E988F] max-w-md">
                   {category.description}
                 </p>
               </div>
@@ -515,23 +515,23 @@ export function ServicesClient() {
                   return (
                     <article
                       key={svc.id}
-                      className={`rounded-2xl border p-6 flex flex-col justify-between gap-5 transition-all ${
+                      className={`rounded-lg border p-6 flex flex-col justify-between gap-5 transition-all ${
                         qty > 0
-                          ? "border-[#3B82F6]/70 bg-[#3B82F6]/[0.06]"
-                          : "border-white/10 bg-[#0B0B0D] hover:border-white/25"
+                          ? "border-white/40 bg-[#191715]"
+                          : "border-white/10 bg-[#141311] hover:border-white/25"
                       }`}
                     >
                       <div className="space-y-3.5">
                         <div className="flex items-center justify-between gap-2">
                           <span
                             className={`text-[10px] font-mono uppercase tracking-[0.14em] ${
-                              isCustom ? "text-amber-300" : "text-[#60A5FA]"
+                              isCustom ? "text-amber-300" : "text-[#EAE8E4]"
                             }`}
                           >
                             {svc.priceLabel}
                           </span>
                           {svc.badge && (
-                            <span className="rounded-full border border-white/15 bg-black px-2.5 py-0.5 text-[10px] uppercase tracking-[0.1em] text-[#D1D1D6]">
+                            <span className="rounded-full border border-white/15 bg-[#0A0908] px-2.5 py-0.5 text-[10px] uppercase tracking-[0.1em] text-[#EAE8E4]">
                               {svc.badge}
                             </span>
                           )}
@@ -541,7 +541,7 @@ export function ServicesClient() {
                           <h3 className="font-display font-bold text-xl text-white leading-snug">
                             {svc.name}
                           </h3>
-                          <p className="text-sm text-[#8E8E93] mt-2 leading-relaxed">
+                          <p className="text-sm text-[#9E988F] mt-2 leading-relaxed">
                             {svc.shortDesc}
                           </p>
                         </div>
@@ -553,7 +553,7 @@ export function ServicesClient() {
                             onClick={() =>
                               setExpandedCardId(isExpanded ? null : svc.id)
                             }
-                            className="inline-flex items-center gap-1.5 text-xs text-[#D1D1D6] hover:text-white transition-colors cursor-pointer"
+                            className="inline-flex items-center gap-1.5 text-xs text-[#EAE8E4] hover:text-white transition-colors cursor-pointer"
                           >
                             <span>
                               {isExpanded ? "Hide deliverables" : "What's included"}
@@ -566,14 +566,14 @@ export function ServicesClient() {
                           </button>
 
                           {isExpanded && (
-                            <ul className="mt-3 space-y-1.5 text-xs text-[#D1D1D6] border-t border-white/10 pt-3">
+                            <ul className="mt-3 space-y-1.5 text-xs text-[#EAE8E4] border-t border-white/10 pt-3">
                               {svc.deliverables.map((d) => (
                                 <li key={d} className="flex items-start gap-2">
-                                  <span className="w-1 h-1 rounded-full bg-[#3B82F6] mt-1.5 shrink-0" />
+                                  <span className="w-1 h-1 rounded-full bg-[#EAE8E4] mt-1.5 shrink-0" />
                                   <span>{d}</span>
                                 </li>
                               ))}
-                              <li className="text-[11px] text-[#8E8E93] pt-1">
+                              <li className="text-[11px] text-[#9E988F] pt-1">
                                 Typical turnaround: {svc.turnaround}
                               </li>
                             </ul>
@@ -583,7 +583,7 @@ export function ServicesClient() {
 
                       <div className="pt-5 hairline-t flex items-center justify-between gap-3">
                         <div className="min-w-0">
-                          <p className="text-[10px] uppercase tracking-[0.14em] text-[#8E8E93]">
+                          <p className="text-[10px] uppercase tracking-[0.14em] text-[#9E988F]">
                             {svc.priceLabel}
                           </p>
                           <p className="font-mono font-semibold text-sm text-white mt-0.5 leading-snug">
@@ -592,11 +592,11 @@ export function ServicesClient() {
                         </div>
 
                         {qty > 0 ? (
-                          <div className="shrink-0 inline-flex items-center gap-1 rounded-full border border-[#3B82F6] bg-[#3B82F6]/15 p-1">
+                          <div className="shrink-0 inline-flex items-center gap-1 rounded-full border border-white/30 bg-[#191715] p-1">
                             <button
                               type="button"
                               onClick={() => decrementItem(svc.id)}
-                              className="w-7 h-7 rounded-full flex items-center justify-center text-white hover:bg-[#3B82F6] transition-colors cursor-pointer"
+                              className="w-7 h-7 rounded-full flex items-center justify-center text-white hover:bg-white hover:text-[#191715] transition-colors cursor-pointer"
                               aria-label={`Remove one ${svc.name}`}
                             >
                               <Minus className="w-3.5 h-3.5" />
@@ -607,7 +607,7 @@ export function ServicesClient() {
                             <button
                               type="button"
                               onClick={() => addItem(svc.id)}
-                              className="w-7 h-7 rounded-full flex items-center justify-center text-white hover:bg-[#3B82F6] transition-colors cursor-pointer"
+                              className="w-7 h-7 rounded-full flex items-center justify-center text-white hover:bg-white hover:text-[#191715] transition-colors cursor-pointer"
                               aria-label={`Add one more ${svc.name}`}
                             >
                               <Plus className="w-3.5 h-3.5" />
@@ -617,7 +617,7 @@ export function ServicesClient() {
                           <button
                             type="button"
                             onClick={() => addItem(svc.id)}
-                            className="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-white text-black hover:bg-[#3B82F6] hover:text-white px-4 py-2.5 text-xs font-semibold transition-colors cursor-pointer"
+                            className="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-[#EAE8E4] text-[#191715] hover:bg-white hover:text-[#191715] px-4 py-2.5 text-xs font-semibold transition-colors cursor-pointer"
                           >
                             <Plus className="w-3.5 h-3.5" />
                             <span>{isCustom ? "Add to quote" : "Add to cart"}</span>
@@ -633,7 +633,7 @@ export function ServicesClient() {
         )}
 
         {/* Footnote on government fees & pass-through costs */}
-        <div className="rounded-2xl border border-white/10 bg-[#0B0B0D] p-6 text-xs sm:text-sm text-[#8E8E93] leading-relaxed flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="rounded-lg border border-white/10 bg-[#141311] p-6 text-xs sm:text-sm text-[#9E988F] leading-relaxed flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <p>
             <strong className="text-white">Transparent fee policy:</strong>{" "}
             Government fees (US LLC filing assistance; NTN, PSEB, company
@@ -641,7 +641,7 @@ export function ServicesClient() {
             and China sourcing order commission (5%, minimum PKR 2,500 / USD 25)
             are kept strictly separate from fixed studio fees.
           </p>
-          <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#60A5FA] shrink-0">
+          <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#EAE8E4] shrink-0">
             Format: PKR / USD
           </span>
         </div>
@@ -652,12 +652,12 @@ export function ServicesClient() {
       ================================================================= */}
       <section
         id="quote-builder"
-        className="bg-[#0B0B0D] hairline-t py-24 sm:py-32 scroll-mt-20"
+        className="bg-[#141311] hairline-t py-24 sm:py-32 scroll-mt-20"
       >
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 space-y-12">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="space-y-3">
-              <p className="micro-label text-[#60A5FA]">
+              <p className="micro-label text-[#EAE8E4]">
                 Interactive Quote &amp; Work Guidance
               </p>
               <h2
@@ -669,7 +669,7 @@ export function ServicesClient() {
                 &amp; tailored roadmap.
               </h2>
             </div>
-            <p className="text-sm text-[#8E8E93] max-w-md leading-relaxed">
+            <p className="text-sm text-[#9E988F] max-w-md leading-relaxed">
               Review your selected services, link companion add-ons, get a
               live preparation checklist based on your market and stage, and send
               one complete quote request.
@@ -680,10 +680,10 @@ export function ServicesClient() {
             {/* LEFT COLUMN: Cart Review + Smart Work Guidance */}
             <div className="lg:col-span-6 space-y-6">
               {/* Selected Services Box */}
-              <div className="rounded-2xl border border-white/10 bg-[#111114] p-6 space-y-5">
+              <div className="rounded-lg border border-white/10 bg-[#191715] p-6 space-y-5">
                 <div className="flex items-center justify-between gap-4">
                   <div className="flex items-center gap-2.5">
-                    <ShoppingCart className="w-4 h-4 text-[#3B82F6]" />
+                    <ShoppingCart className="w-4 h-4 text-[#EAE8E4]" />
                     <h3 className="font-display font-bold text-lg text-white">
                       Selected Services ({hydrated ? totals.totalItems : 0})
                     </h3>
@@ -692,7 +692,7 @@ export function ServicesClient() {
                     <button
                       type="button"
                       onClick={clearCart}
-                      className="text-xs text-[#8E8E93] hover:text-red-400 transition-colors cursor-pointer"
+                      className="text-xs text-[#9E988F] hover:text-red-400 transition-colors cursor-pointer"
                     >
                       Clear all
                     </button>
@@ -700,11 +700,11 @@ export function ServicesClient() {
                 </div>
 
                 {!hydrated || items.length === 0 ? (
-                  <div className="rounded-xl border border-dashed border-white/15 bg-black/40 p-6 text-center space-y-3">
+                  <div className="rounded-xl border border-dashed border-white/15 bg-[#0A0908]/60 p-6 text-center space-y-3">
                     <p className="text-sm text-white font-medium">
                       Your quote cart is currently empty
                     </p>
-                    <p className="text-xs text-[#8E8E93]">
+                    <p className="text-xs text-[#9E988F]">
                       Click &ldquo;+ Add to cart&rdquo; on any service above, or
                       pick a quick recommendation below to build your estimate.
                     </p>
@@ -717,19 +717,19 @@ export function ServicesClient() {
                       return (
                         <div
                           key={svc.id}
-                          className="rounded-xl border border-white/10 bg-black/50 p-3.5 flex items-center justify-between gap-3"
+                          className="rounded-xl border border-white/10 bg-[#0A0908]/70 p-3.5 flex items-center justify-between gap-3"
                         >
                           <div className="min-w-0">
                             <p className="text-sm font-medium text-white truncate">
                               {svc.name}
                             </p>
-                            <p className="text-xs font-mono text-[#8E8E93] mt-0.5">
+                            <p className="text-xs font-mono text-[#9E988F] mt-0.5">
                               {svc.priceLabel}: {formatServicePrice(svc, currency)}
                             </p>
                           </div>
 
                           <div className="flex items-center gap-2 shrink-0">
-                            <div className="inline-flex items-center rounded-full border border-white/15 bg-[#111114] p-0.5">
+                            <div className="inline-flex items-center rounded-full border border-white/15 bg-[#191715] p-0.5">
                               <button
                                 type="button"
                                 onClick={() => decrementItem(svc.id)}
@@ -753,7 +753,7 @@ export function ServicesClient() {
                             <button
                               type="button"
                               onClick={() => removeItem(svc.id)}
-                              className="p-1.5 text-[#8E8E93] hover:text-red-400 transition-colors cursor-pointer"
+                              className="p-1.5 text-[#9E988F] hover:text-red-400 transition-colors cursor-pointer"
                               aria-label={`Remove ${svc.name}`}
                             >
                               <Trash2 className="w-3.5 h-3.5" />
@@ -770,7 +770,7 @@ export function ServicesClient() {
                   <div className="pt-4 hairline-t space-y-2 text-sm">
                     {(totals.oneTimePkr > 0 || totals.oneTimeUsd > 0) && (
                       <div className="flex items-baseline justify-between gap-4">
-                        <span className="text-[#8E8E93]">
+                        <span className="text-[#9E988F]">
                           One-time Launch subtotal
                         </span>
                         <span className="font-mono font-semibold text-white text-right">
@@ -784,8 +784,8 @@ export function ServicesClient() {
                     )}
                     {(totals.monthlyPkr > 0 || totals.monthlyUsd > 0) && (
                       <div className="flex items-baseline justify-between gap-4 text-xs">
-                        <span className="text-[#8E8E93]">Monthly recurring</span>
-                        <span className="font-mono text-[#D1D1D6]">
+                        <span className="text-[#9E988F]">Monthly recurring</span>
+                        <span className="font-mono text-[#EAE8E4]">
                           PKR {formatNumber(totals.monthlyPkr)} / USD{" "}
                           {formatNumber(totals.monthlyUsd)} / mo
                         </span>
@@ -793,7 +793,7 @@ export function ServicesClient() {
                     )}
                     {totals.customQuoteCount > 0 && (
                       <div className="flex items-baseline justify-between gap-4 text-xs">
-                        <span className="text-[#8E8E93]">
+                        <span className="text-[#9E988F]">
                           Custom quote services
                         </span>
                         <span className="text-amber-300 font-medium">
@@ -804,14 +804,14 @@ export function ServicesClient() {
                     {totals.variableFeeNotes.length > 0 && (
                       <div className="pt-2 space-y-1">
                         {totals.variableFeeNotes.map((n) => (
-                          <p key={n} className="text-[11px] text-[#8E8E93]">
+                          <p key={n} className="text-[11px] text-[#9E988F]">
                             • {n}
                           </p>
                         ))}
                       </div>
                     )}
                     {totals.hasPkrOnlyItems && (
-                      <p className="text-[11px] text-[#8E8E93]">
+                      <p className="text-[11px] text-[#9E988F]">
                         * Includes PKR-only registration fee (NTN, PSEB, company
                         registration help: PKR 2,500 + government fees).
                       </p>
@@ -822,9 +822,9 @@ export function ServicesClient() {
 
               {/* Recommended Add-Ons */}
               {guidance.recommendedServices.length > 0 && (
-                <div className="rounded-2xl border border-white/10 bg-[#111114] p-6 space-y-4">
+                <div className="rounded-lg border border-white/10 bg-[#191715] p-6 space-y-4">
                   <div className="flex items-center gap-2.5">
-                    <Sparkles className="w-4 h-4 text-[#60A5FA]" />
+                    <Sparkles className="w-4 h-4 text-[#EAE8E4]" />
                     <h3 className="font-display font-bold text-base text-white">
                       Recommended to Link With Your Scope
                     </h3>
@@ -835,15 +835,15 @@ export function ServicesClient() {
                         key={rec.id}
                         type="button"
                         onClick={() => addItem(rec.id)}
-                        className="text-left rounded-xl border border-white/10 bg-black/50 hover:border-[#3B82F6] p-3.5 transition-colors cursor-pointer group"
+                        className="text-left rounded-xl border border-white/10 bg-[#0A0908]/70 hover:border-white p-3.5 transition-colors cursor-pointer group"
                       >
                         <div className="flex items-start justify-between gap-2">
-                          <span className="text-xs font-medium text-white group-hover:text-[#60A5FA] transition-colors">
+                          <span className="text-xs font-medium text-white group-hover:text-[#EAE8E4] transition-colors">
                             {rec.name}
                           </span>
-                          <Plus className="w-3.5 h-3.5 text-white/60 group-hover:text-[#60A5FA] shrink-0" />
+                          <Plus className="w-3.5 h-3.5 text-white/60 group-hover:text-[#EAE8E4] shrink-0" />
                         </div>
-                        <p className="text-[11px] font-mono text-[#8E8E93] mt-1">
+                        <p className="text-[11px] font-mono text-[#9E988F] mt-1">
                           {formatServicePrice(rec, currency)}
                         </p>
                       </button>
@@ -853,14 +853,14 @@ export function ServicesClient() {
               )}
 
               {/* Live Client Work Guidance */}
-              <div className="rounded-2xl border border-[#3B82F6]/30 bg-gradient-to-br from-[#3B82F6]/[0.08] via-[#111114] to-[#111114] p-6 space-y-6">
+              <div className="rounded-lg border border-white/25 bg-[#191715] p-6 space-y-6">
                 <div className="flex items-center gap-2.5">
-                  <Compass className="w-4 h-4 text-[#60A5FA]" />
+                  <Compass className="w-4 h-4 text-[#EAE8E4]" />
                   <div>
                     <h3 className="font-display font-bold text-base text-white">
                       Work Guidance for {market} • {stage}
                     </h3>
-                    <p className="text-xs text-[#8E8E93]">
+                    <p className="text-xs text-[#9E988F]">
                       Updates automatically as you add services or change client
                       info
                     </p>
@@ -869,10 +869,10 @@ export function ServicesClient() {
 
                 <div className="space-y-2.5">
                   <p className="micro-label text-white">Recommended Flow</p>
-                  <ul className="space-y-2 text-xs sm:text-sm text-[#D1D1D6] leading-relaxed">
+                  <ul className="space-y-2 text-xs sm:text-sm text-[#EAE8E4] leading-relaxed">
                     {guidance.roadmapNotes.map((note) => (
                       <li key={note} className="flex items-start gap-2.5">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#3B82F6] mt-2 shrink-0" />
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#EAE8E4] mt-2 shrink-0" />
                         <span>{note}</span>
                       </li>
                     ))}
@@ -881,15 +881,15 @@ export function ServicesClient() {
 
                 <div className="pt-4 hairline-t space-y-2.5">
                   <div className="flex items-center gap-2">
-                    <ClipboardCheck className="w-3.5 h-3.5 text-[#60A5FA]" />
+                    <ClipboardCheck className="w-3.5 h-3.5 text-[#EAE8E4]" />
                     <p className="micro-label text-white">
                       What to Prepare Before Kickoff
                     </p>
                   </div>
-                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-[#D1D1D6]">
+                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-[#EAE8E4]">
                     {guidance.prepChecklist.map((item) => (
                       <li key={item} className="flex items-start gap-2">
-                        <Check className="w-3.5 h-3.5 text-[#60A5FA] mt-0.5 shrink-0" />
+                        <Check className="w-3.5 h-3.5 text-[#EAE8E4] mt-0.5 shrink-0" />
                         <span>{item}</span>
                       </li>
                     ))}
@@ -902,16 +902,16 @@ export function ServicesClient() {
             <div className="lg:col-span-6 lg:sticky lg:top-28">
               <form
                 onSubmit={handleSubmitQuote}
-                className="rounded-2xl border border-white/10 bg-[#111114] p-6 sm:p-8 space-y-6"
+                className="rounded-lg border border-white/10 bg-[#191715] p-6 sm:p-8 space-y-6"
               >
                 <div className="space-y-1.5">
-                  <p className="micro-label text-[#60A5FA]">
+                  <p className="micro-label text-[#EAE8E4]">
                     Client Info &amp; Queries
                   </p>
                   <h3 className="font-display font-bold text-2xl text-white">
                     Send your quote &amp; get started
                   </h3>
-                  <p className="text-xs text-[#8E8E93]">
+                  <p className="text-xs text-[#9E988F]">
                     Share your details and questions. Your selected cart items
                     are attached automatically.
                   </p>
@@ -921,7 +921,7 @@ export function ServicesClient() {
                   <div className="space-y-1.5">
                     <label
                       htmlFor="q-name"
-                      className="text-xs font-medium text-[#D1D1D6]"
+                      className="text-xs font-medium text-[#EAE8E4]"
                     >
                       Full name *
                     </label>
@@ -932,13 +932,13 @@ export function ServicesClient() {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Your name"
-                      className="w-full rounded-xl border border-white/15 bg-black/60 px-4 py-3 text-sm text-white placeholder:text-[#8E8E93] focus:outline-none focus:border-[#3B82F6]"
+                      className="w-full rounded-xl border border-white/15 bg-[#0A0908]/75 px-4 py-3 text-sm text-white placeholder:text-[#9E988F] focus:outline-none focus:border-white"
                     />
                   </div>
                   <div className="space-y-1.5">
                     <label
                       htmlFor="q-email"
-                      className="text-xs font-medium text-[#D1D1D6]"
+                      className="text-xs font-medium text-[#EAE8E4]"
                     >
                       Email address *
                     </label>
@@ -949,7 +949,7 @@ export function ServicesClient() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="you@brand.com"
-                      className="w-full rounded-xl border border-white/15 bg-black/60 px-4 py-3 text-sm text-white placeholder:text-[#8E8E93] focus:outline-none focus:border-[#3B82F6]"
+                      className="w-full rounded-xl border border-white/15 bg-[#0A0908]/75 px-4 py-3 text-sm text-white placeholder:text-[#9E988F] focus:outline-none focus:border-white"
                     />
                   </div>
                 </div>
@@ -958,7 +958,7 @@ export function ServicesClient() {
                   <div className="space-y-1.5">
                     <label
                       htmlFor="q-phone"
-                      className="text-xs font-medium text-[#D1D1D6]"
+                      className="text-xs font-medium text-[#EAE8E4]"
                     >
                       WhatsApp / Phone
                     </label>
@@ -968,13 +968,13 @@ export function ServicesClient() {
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder="+92 / +44 / +971..."
-                      className="w-full rounded-xl border border-white/15 bg-black/60 px-4 py-3 text-sm text-white placeholder:text-[#8E8E93] focus:outline-none focus:border-[#3B82F6]"
+                      className="w-full rounded-xl border border-white/15 bg-[#0A0908]/75 px-4 py-3 text-sm text-white placeholder:text-[#9E988F] focus:outline-none focus:border-white"
                     />
                   </div>
                   <div className="space-y-1.5">
                     <label
                       htmlFor="q-company"
-                      className="text-xs font-medium text-[#D1D1D6]"
+                      className="text-xs font-medium text-[#EAE8E4]"
                     >
                       Brand / Company
                     </label>
@@ -984,7 +984,7 @@ export function ServicesClient() {
                       value={company}
                       onChange={(e) => setCompany(e.target.value)}
                       placeholder="Your business name"
-                      className="w-full rounded-xl border border-white/15 bg-black/60 px-4 py-3 text-sm text-white placeholder:text-[#8E8E93] focus:outline-none focus:border-[#3B82F6]"
+                      className="w-full rounded-xl border border-white/15 bg-[#0A0908]/75 px-4 py-3 text-sm text-white placeholder:text-[#9E988F] focus:outline-none focus:border-white"
                     />
                   </div>
                 </div>
@@ -993,7 +993,7 @@ export function ServicesClient() {
                   <div className="space-y-1.5">
                     <label
                       htmlFor="q-market"
-                      className="text-xs font-medium text-[#D1D1D6]"
+                      className="text-xs font-medium text-[#EAE8E4]"
                     >
                       Target market
                     </label>
@@ -1001,7 +1001,7 @@ export function ServicesClient() {
                       id="q-market"
                       value={market}
                       onChange={(e) => setMarket(e.target.value)}
-                      className="w-full rounded-xl border border-white/15 bg-black/90 px-4 py-3 text-sm text-white focus:outline-none focus:border-[#3B82F6]"
+                      className="w-full rounded-xl border border-white/15 bg-[#0A0908]/95 px-4 py-3 text-sm text-white focus:outline-none focus:border-white"
                     >
                       <option value="Pakistan">Pakistan</option>
                       <option value="UAE / GCC">UAE / GCC</option>
@@ -1015,7 +1015,7 @@ export function ServicesClient() {
                   <div className="space-y-1.5">
                     <label
                       htmlFor="q-stage"
-                      className="text-xs font-medium text-[#D1D1D6]"
+                      className="text-xs font-medium text-[#EAE8E4]"
                     >
                       Business stage
                     </label>
@@ -1023,7 +1023,7 @@ export function ServicesClient() {
                       id="q-stage"
                       value={stage}
                       onChange={(e) => setStage(e.target.value)}
-                      className="w-full rounded-xl border border-white/15 bg-black/90 px-4 py-3 text-sm text-white focus:outline-none focus:border-[#3B82F6]"
+                      className="w-full rounded-xl border border-white/15 bg-[#0A0908]/95 px-4 py-3 text-sm text-white focus:outline-none focus:border-white"
                     >
                       <option value="Idea stage">Idea stage</option>
                       <option value="Launching soon">Launching soon</option>
@@ -1039,7 +1039,7 @@ export function ServicesClient() {
                   <div className="space-y-1.5">
                     <label
                       htmlFor="q-timeline"
-                      className="text-xs font-medium text-[#D1D1D6]"
+                      className="text-xs font-medium text-[#EAE8E4]"
                     >
                       Desired timeline
                     </label>
@@ -1047,7 +1047,7 @@ export function ServicesClient() {
                       id="q-timeline"
                       value={timeline}
                       onChange={(e) => setTimeline(e.target.value)}
-                      className="w-full rounded-xl border border-white/15 bg-black/90 px-4 py-3 text-sm text-white focus:outline-none focus:border-[#3B82F6]"
+                      className="w-full rounded-xl border border-white/15 bg-[#0A0908]/95 px-4 py-3 text-sm text-white focus:outline-none focus:border-white"
                     >
                       <option value="ASAP (1–7 days)">ASAP (1–7 days)</option>
                       <option value="2–4 weeks">2–4 weeks</option>
@@ -1058,7 +1058,7 @@ export function ServicesClient() {
                   <div className="space-y-1.5">
                     <label
                       htmlFor="q-budget"
-                      className="text-xs font-medium text-[#D1D1D6]"
+                      className="text-xs font-medium text-[#EAE8E4]"
                     >
                       Budget preference
                     </label>
@@ -1066,7 +1066,7 @@ export function ServicesClient() {
                       id="q-budget"
                       value={budget}
                       onChange={(e) => setBudget(e.target.value)}
-                      className="w-full rounded-xl border border-white/15 bg-black/90 px-4 py-3 text-sm text-white focus:outline-none focus:border-[#3B82F6]"
+                      className="w-full rounded-xl border border-white/15 bg-[#0A0908]/95 px-4 py-3 text-sm text-white focus:outline-none focus:border-white"
                     >
                       <option value="Flexible / Match Launch Prices">
                         Match Launch Prices
@@ -1100,7 +1100,7 @@ export function ServicesClient() {
                 <div className="space-y-1.5">
                   <label
                     htmlFor="q-notes"
-                    className="text-xs font-medium text-[#D1D1D6]"
+                    className="text-xs font-medium text-[#EAE8E4]"
                   >
                     Queries, goals, or links (domain, store, social)
                   </label>
@@ -1110,14 +1110,14 @@ export function ServicesClient() {
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
                     placeholder="Ask anything about deliverables, government fees, custom features, or share links to your existing site/social accounts..."
-                    className="w-full rounded-xl border border-white/15 bg-black/60 px-4 py-3 text-sm text-white placeholder:text-[#8E8E93] focus:outline-none focus:border-[#3B82F6] resize-y"
+                    className="w-full rounded-xl border border-white/15 bg-[#0A0908]/75 px-4 py-3 text-sm text-white placeholder:text-[#9E988F] focus:outline-none focus:border-white resize-y"
                   />
                 </div>
 
                 <button
                   type="submit"
                   disabled={submitState === "submitting"}
-                  className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-white text-black hover:bg-[#3B82F6] hover:text-white px-6 py-4 text-sm font-bold uppercase tracking-[0.1em] transition-colors disabled:opacity-60 cursor-pointer"
+                  className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#EAE8E4] text-[#191715] hover:bg-white hover:text-[#191715] px-6 py-4 text-sm font-bold uppercase tracking-[0.1em] transition-colors disabled:opacity-60 cursor-pointer"
                 >
                   {submitState === "submitting" ? (
                     <>
@@ -1146,14 +1146,14 @@ export function ServicesClient() {
 
                 {/* Instant Share / Checkout Links */}
                 <div className="pt-4 hairline-t space-y-3">
-                  <p className="text-[11px] uppercase tracking-[0.14em] text-[#8E8E93]">
+                  <p className="text-[11px] uppercase tracking-[0.14em] text-[#9E988F]">
                     Or proceed directly
                   </p>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                     <button
                       type="button"
                       onClick={handleCopySummary}
-                      className="inline-flex items-center justify-center gap-1.5 rounded-full border border-white/15 bg-black/50 hover:border-white/35 px-3 py-2.5 text-xs font-medium text-white transition-colors cursor-pointer"
+                      className="inline-flex items-center justify-center gap-1.5 rounded-full border border-white/15 bg-[#0A0908]/70 hover:border-white/35 px-3 py-2.5 text-xs font-medium text-white transition-colors cursor-pointer"
                     >
                       {copied ? (
                         <>
@@ -1169,16 +1169,16 @@ export function ServicesClient() {
                     </button>
                     <a
                       href={mailtoHref}
-                      className="inline-flex items-center justify-center gap-1.5 rounded-full border border-white/15 bg-black/50 hover:border-[#3B82F6] px-3 py-2.5 text-xs font-medium text-white transition-colors"
+                      className="inline-flex items-center justify-center gap-1.5 rounded-full border border-white/15 bg-[#0A0908]/70 hover:border-white px-3 py-2.5 text-xs font-medium text-white transition-colors"
                     >
-                      <Mail className="w-3.5 h-3.5 text-[#60A5FA]" />
+                      <Mail className="w-3.5 h-3.5 text-[#EAE8E4]" />
                       <span>Email Brief</span>
                     </a>
                     <Link
                       href="/cart"
-                      className="inline-flex items-center justify-center gap-1.5 rounded-full border border-white/15 bg-black/50 hover:border-[#3B82F6] px-3 py-2.5 text-xs font-medium text-white transition-colors"
+                      className="inline-flex items-center justify-center gap-1.5 rounded-full border border-white/15 bg-[#0A0908]/70 hover:border-white px-3 py-2.5 text-xs font-medium text-white transition-colors"
                     >
-                      <ShoppingCart className="w-3.5 h-3.5 text-[#60A5FA]" />
+                      <ShoppingCart className="w-3.5 h-3.5 text-[#EAE8E4]" />
                       <span>Go to /cart</span>
                     </Link>
                   </div>
@@ -1192,13 +1192,13 @@ export function ServicesClient() {
       {/* Sticky Bottom Quick-Cart Bar when user has items (positioned left so FloatingWhatsApp never collides) */}
       {hydrated && totals.totalItems > 0 && (
         <div className="fixed bottom-6 left-4 right-20 sm:left-8 sm:right-auto z-30 pointer-events-none">
-          <div className="pointer-events-auto w-full sm:w-auto sm:min-w-[420px] max-w-xl rounded-full border border-white/20 bg-black/90 backdrop-blur-xl shadow-2xl px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
+          <div className="pointer-events-auto w-full sm:w-auto sm:min-w-[420px] max-w-xl rounded-full border border-white/20 bg-[#0A0908]/95 backdrop-blur-xl shadow-2xl px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
             <div className="min-w-0">
               <p className="text-xs font-semibold text-white truncate">
                 {totals.totalItems}{" "}
                 {totals.totalItems === 1 ? "service" : "services"} in cart
               </p>
-              <p className="text-[11px] font-mono text-[#60A5FA] truncate">
+              <p className="text-[11px] font-mono text-[#EAE8E4] truncate">
                 {totals.oneTimePkr > 0 || totals.oneTimeUsd > 0
                   ? currency === "USD" && totals.oneTimeUsd > 0
                     ? `USD ${formatNumber(totals.oneTimeUsd)}`
@@ -1219,7 +1219,7 @@ export function ServicesClient() {
               </button>
               <Link
                 href="/cart"
-                className="inline-flex items-center gap-1.5 rounded-full bg-white text-black hover:bg-[#3B82F6] hover:text-white px-4 py-2 text-xs font-semibold transition-colors"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#EAE8E4] text-[#191715] hover:bg-white hover:text-[#191715] px-4 py-2 text-xs font-semibold transition-colors"
               >
                 <span>Cart &amp; Order</span>
                 <ArrowRight className="w-3.5 h-3.5" />

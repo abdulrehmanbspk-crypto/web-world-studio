@@ -12,7 +12,7 @@ export function FloatingWhatsApp() {
       onClick={() => trackEvent.contactWhatsApp()}
       aria-label={`Chat on WhatsApp (${CONTACT_CONFIG.phoneDisplay})`}
       title={`WhatsApp ${CONTACT_CONFIG.phoneDisplay}`}
-      className="fixed bottom-6 right-5 sm:right-7 z-40 group inline-flex items-center gap-2.5 rounded-full bg-[#0B0B0D]/90 backdrop-blur-md border border-white/15 hover:border-[#25D366]/70 shadow-[0_8px_32px_rgba(0,0,0,0.65)] pl-2.5 pr-3.5 sm:pr-4 py-2 transition-all duration-300 hover:-translate-y-0.5"
+      className="fixed bottom-6 right-5 sm:right-7 z-40 group inline-flex items-center gap-2.5 rounded-full bg-[#141311]/90 backdrop-blur-md border border-white/15 hover:border-[#25D366]/70 shadow-[0_8px_32px_rgba(0,0,0,0.65)] pl-2.5 pr-3.5 sm:pr-4 py-2 transition-all duration-300 hover:-translate-y-0.5"
     >
       {/* Original WhatsApp Icon SVG */}
       <span className="w-9 h-9 rounded-full bg-[#25D366] flex items-center justify-center shrink-0 shadow-[0_0_20px_rgba(37,211,102,0.35)]">
@@ -25,7 +25,7 @@ export function FloatingWhatsApp() {
         </svg>
       </span>
       <span className="hidden sm:flex flex-col text-left leading-tight">
-        <span className="text-[10px] uppercase tracking-[0.14em] text-[#8E8E93] group-hover:text-[#25D366] transition-colors">
+        <span className="text-[10px] uppercase tracking-[0.14em] text-[#9E988F] group-hover:text-[#25D366] transition-colors">
           WhatsApp
         </span>
         <span className="text-xs font-medium text-white">Chat Now</span>
